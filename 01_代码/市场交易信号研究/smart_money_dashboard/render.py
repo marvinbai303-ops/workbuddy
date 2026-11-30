@@ -142,15 +142,24 @@ _mcl_prev = D['series']['mcl'][-2][1]
 if S['mcl_last'] >= 0:
     _mcl_note = 'MCL 为正，参与面动量尚可。'
 elif S['mcl_last'] > _mcl_prev:
-    _mcl_note = f'MCL 仍为负，但较前值 {num(_mcl_prev)} 回升 {S["mcl_last"] - _mcl_prev:+.0f}，恶化速度放缓，尚未修复。'
+    _mcl_chg = S['mcl_last'] - _mcl_prev
+    _mcl_note = (f'MCL 仍为负，但较前值 {num(_mcl_prev)} 回升 {_mcl_chg:+.0f}，'
+                 + ('单日修复幅度为本轮最大级别，动量拐点已现；' if _mcl_chg >= 100
+                    else '恶化速度放缓；')
+                 + '广度 EMA19 仍在 EMA39 下方，趋势层未确认修复。')
 else:
     _mcl_note = 'MCL 从正转负后继续走低，参与面动量未修复。'
 
 CONCL = f'''<section class="concl">
   <div class="concl-i"><span>01</span><p><b>温度 {T['total']:.0f}，落在“{T['label']}”。</b>两个模块的时点不同：广度取 {ASOF} 收盘（涨家占比分位 {T['pct_p']:.0f}、MCL 分位 {T['pct_mcl']:.0f}），成交分布取 <b>{CUR_L}</b>（{CUR['kind'] == 'noon' and '午盘' or '日终'}口径）。{_TIME_NOTE}</p></div>
   <div class="concl-i"><span>02</span><p><b>{CUR_L} 的成交分布：{quadrant(CUR['p'], CUR['G'])[0]}。</b>涨家占比 {CUR['p']:.1f}%、涨额占比 {CUR['q']:.1f}%、额价差 {CUR['G']:+.2f}pp、成交额 TRIN {CUR['trin_e']:.2f}。{quadrant(CUR['p'], CUR['G'])[1]}；判断标准是成交额份额有没有跟上家数份额。</p></div>
-  <div class="concl-i"><span>03</span><p><b>{_h3}：{ASOF} 收盘涨家占比 {_p_now:.1f}%（前值 {_p_prev:.1f}%，{_p_chg:+.1f}pp）、MCL {num(S['mcl_last'])}{('（午盘预览 ' + num(PREV['mcl']) + '）') if PREV else ''}。</b>{_mcl_note}趋势层仍弱：{MA['last_date']} 站上 MA20 的只有 <b>{P20['pct']:.1f}%</b>、MA250 之上 <b>{P250['pct']:.1f}%</b>。单日极值不可外推——近 {len(D['series']['p_series'])} 日涨家占比单日平均变动 27pp，必须配 20 日均值读。</p></div>
+  <div class="concl-i"><span>03</span><p><b>{_h3}：{ASOF} 收盘涨家占比 {_p_now:.1f}%（前值 {_p_prev:.1f}%，{_p_chg:+.1f}pp）、MCL {num(S['mcl_last'])}{('（午盘预览 ' + num(PREV['mcl']) + '）') if PREV else ''}。</b>{_mcl_note}结构层更慢：{MA['last_date']} 站上 MA20 的只有 <b>{P20['pct']:.1f}%</b>、MA250 之上 <b>{P250['pct']:.1f}%</b>。单日极值不可外推——近 {len(D['series']['p_series'])} 日涨家占比单日平均变动 27pp，必须配 20 日均值读。</p></div>
 </section>'''
+
+def _fut_word(v):
+    """基差符号 → 中文。升水/贴水不可写死：2026-11-27 三品种由深贴水一日转升水。"""
+    return '升水' if v > 0 else ('贴水' if v < 0 else '平水')
+
 
 def _fut_deep_note(limits=10.0):
     """按三品种各自的分位描述贴水深度，不预设三品种同向。"""
@@ -158,12 +167,36 @@ def _fut_deep_note(limits=10.0):
     deep = [k for k in ks if D['fut'][k]['pct'] <= limits]
     rest = [k for k in ks if k not in deep]
     if not deep:
+        hi = [k for k in ks if D['fut'][k]['pct'] >= 90]
+        if hi:
+            return f'三品种分位均未进入一年最深 {limits:.0f}%；{"/".join(hi)} 反而贴近 100，贴水已被抹平。'
         return f'三品种分位均未进入一年最深 {limits:.0f}%。'
     if not rest:
         return f'三品种均处一年最深 {limits:.0f}% 区间。'
     rest_txt = '、'.join('{:.0f}'.format(D['fut'][k]['pct']) for k in rest)
-    return '{deep} 处一年最深 {lim:.0f}% 区间；{rest} 分位 {rt}，贴水相对偏浅。'.format(
+    return '{deep} 处一年最深 {lim:.0f}% 区间；{rest} 分位 {rt}，基差相对居中。'.format(
         deep='/'.join(deep), lim=limits, rest='/'.join(rest), rt=rest_txt)
+
+
+def _fut_dir_sentence():
+    """三品种基差方向 + 分位极值的派生结论（升水/贴水两侧都要能说）。"""
+    ks = ['IF', 'IC', 'IM']
+    parts = []
+    for k in ks:
+        f = D['fut'][k]
+        parts.append(f'{k} {_fut_word(f["basis"])} {abs(f["basis"]):.1f} 点')
+    pcts = '、'.join('{k} {p:.0f}'.format(k=k, p=D['fut'][k]['pct']) for k in ks)
+    head = '、'.join(parts)
+    hi = [k for k in ks if D['fut'][k]['pct'] >= 90]
+    lo = [k for k in ks if D['fut'][k]['pct'] <= 10]
+    if hi:
+        tail = (f'{"/".join(hi)} 分位逼近 100＝过去一年最深的贴水已被抹平，'
+                f'对冲盘退潮快于价格修复，这种位置通常出现在逼空或套保集中平仓之后。')
+    elif len(lo) == 3:
+        tail = '三者分位同时贴近 0＝贴水处在一年最深区间，对冲需求仍在加码。'
+    else:
+        tail = 'IC/IM 的贴水历来比 IF 深，因为中性策略与雪球等产品的对冲盘集中在中小盘。'
+    return f'{head}；分位 {pcts}（0＝一年来贴水最深、100＝升水最极端）。{tail}'
 
 CARDS = [
  ('MCL 麦克连摆','100','公式与原始定义一致',
@@ -176,7 +209,7 @@ CARDS = [
  ('成交额 TRIN','95','量版原式＋金额口径',f'{CUR["trin_e"]:.3f}','倍数',f'{1/CUR["trin_e"]:.2f}×','#1f6b52',f'上涨组平均成交额是下跌组的 {1/CUR["trin_e"]:.2f} 倍。'),
  ('额价差 G','90','终端输出确认',f'{CUR["G"]:+.2f}<i>pp</i>','占上限',f'{100*CUR["G"]/T["g_max"]:.0f}%','#c08b3e',f'q−p；占该 p 下理论上限的 {100*CUR["G"]/T["g_max"]:.0f}%。'),
  ('VW-MACD（沪深300）','100',f'参数 12/26/9 · {SER["vw_close"][-1][0][5:]} 收盘',num(S["vw_hist_last"],1,True),'柱体分位',f'{S["vw_hist_pct"]:.0f}','#c08b3e',_VW_NOTE),
- ('IF 年化基差','100',f'主力合约 · 200日分位 · {D["fut"]["IF"]["date"][5:]} 收盘',f'{D["fut"]["IF"]["ann"]:+.1f}<i>%</i>','分位',f'{D["fut"]["IF"]["pct"]:.0f}','#31556e',f'贴水 {abs(D["fut"]["IF"]["basis"]):.1f} 点；IC {D["fut"]["IC"]["ann"]:+.1f}%（分位 {D["fut"]["IC"]["pct"]:.0f}）、IM {D["fut"]["IM"]["ann"]:+.1f}%（分位 {D["fut"]["IM"]["pct"]:.0f}）。' + _fut_deep_note()),
+ ('IF 年化基差','100',f'主力合约 · 200日分位 · {D["fut"]["IF"]["date"][5:]} 收盘',f'{D["fut"]["IF"]["ann"]:+.1f}<i>%</i>','分位',f'{D["fut"]["IF"]["pct"]:.0f}','#31556e',f'{_fut_word(D["fut"]["IF"]["basis"])} {abs(D["fut"]["IF"]["basis"]):.1f} 点；IC {D["fut"]["IC"]["ann"]:+.1f}%（分位 {D["fut"]["IC"]["pct"]:.0f}）、IM {D["fut"]["IM"]["ann"]:+.1f}%（分位 {D["fut"]["IM"]["pct"]:.0f}）。' + _fut_deep_note()),
  ('三只宽基 ETF / MA20','100','指定三只代码',f'{S["etf_ratio_last"]:.2f}','分位',f'{S["etf_ratio_pct"]:.0f}','#3c8f6e',(f'合计额 {D["series"]["etf_amt"][-1][1]:.0f} 亿，为 20 日均额的 {S["etf_ratio_last"]:.2f} 倍；' + ('宽基无增量，不能证明“国家队”。' if S["etf_ratio_last"] < 1 else '宽基放量，但仍推不出资金身份。'))),
  ('换手率&gt;5% 占比','75','定义可数学化',f'{TRJ["pct"]:.2f}<i>%</i>','分位',f'{TRJ["pct_rank"]:.0f}','#b3372c',f'{TRJ["date"][5:]} 收盘 {TRJ["n5"]:,}/{TRJ["nb"]:,}；20 日均值 {_tr_ma}。'),
 ]
@@ -439,16 +472,16 @@ S_FUT = f'''<section class="sec ind" id="s7">{s_head('06','股指期货基差与
 <div class="chart" id="c-fut" style="height:300px"></div>
 <div class="table-wrap"><table class="tb"><thead><tr><th>品种</th><th>主力合约</th><th>剩余自然日</th><th>期货</th><th>现货</th><th>基差(点)</th><th>基差率</th><th>年化</th><th>200日分位</th><th>5日变化</th></tr></thead>
 <tbody>{fut_rows}</tbody></table></div>
-<p class="cap">三品种全部为贴水，且贴水处在近一年的底部区间：IF 的分位 {FIF["pct"]:.0f}、IC {FIC["pct"]:.0f}、IM {FIM["pct"]:.0f}（0＝一年来最深）。IC/IM 的贴水历来比 IF 深，因为中性策略与雪球等产品的对冲盘集中在中小盘；<b>三个品种之间的相对高低比绝对水平更有信息量</b>。</p>
+<p class="cap">{_fut_dir_sentence()}<b>三个品种之间的相对高低比绝对水平更有信息量</b>。</p>
 <div class="cols">
   <div><h4>公式与口径</h4>{formula(['基差(点)   = 期货主力收盘 − 指数收盘','基差率     = 基差 ÷ 指数收盘','年化基差率 = 基差率 × 365 ÷ 剩余自然日','分位       = 过去 200 个交易日的中位秩','主力       = 当日成交量最大、且剩余 5–130 日的合约'])}
   <p>年化用<b>自然日 365</b>，不是交易日 250；分母是“到期日 − 当日”的自然日差。期货取日线收盘，现货取同日指数收盘。剩余自然日不足 10 日的合约不做年化：分母太小时，同样的基差点数会被放大成几倍的假信号。</p></div>
   <div><h4>怎么读</h4><ul>
     <li><b>负值＝贴水</b>：期货比现货便宜。持有期货到期可少付这部分，本质是空头/对冲方愿意付的“保险费”。</li>
     <li><b>年化</b>把不同到期日拉平：同样是 −50 点，剩 30 天是 −14%/年，剩 90 天只有 −4.7%/年。</li>
-    <li><b>分位</b>看相对位置：当前 IF 的分位是 {FIF["pct"]:.0f}（0＝一年来最深），说明贴水不只是绝对数字大，而是比过去一年都极端。</li>
+    <li><b>分位</b>看相对位置：当前 IF 的分位是 {FIF["pct"]:.0f}（0＝一年来贴水最深、100＝升水最极端）。{'读数逼近 100，说明过去一年最深的贴水已被抹平，基差修复到极端位置。' if FIF["pct"] >= 90 else ('读数贴近 0，说明贴水比过去一年都极端。' if FIF["pct"] <= 10 else '读数居中，基差处在近一年的常规区间。')}</li>
     <li>贴水收敛（年化从 −17% 回到 −5%）＝空头平仓或套保盘撤退，常与反弹同步；贴水继续加深＝对冲需求还在加码。</li>
-    <li>三个品种背离时看结构：IM 贴水明显浅于 IC＝资金对小微盘的悲观程度反而更低。</li>
+    <li>三个品种背离时看结构：IM 贴水浅于 IC＝资金对小微盘的悲观程度反而更低；反过来 IM 贴水更深，则说明小盘的对冲需求更重。</li>
   </ul></div>
   <div><h4>怎么用 · 边界</h4><ul>
     <li><b>不是方向指标</b>：深度贴水可以维持数月，单看它做多空会被埋。</li>

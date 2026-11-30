@@ -44,24 +44,24 @@ HOLD = {"009993", "017745", "162214", "013841", "016371", "017489", "017612"}
 # 池子结构：组 -> [(细分赛道, [基金代码], [指数代码后置])]，组内先基金后指数
 STRUCT = [
     ("科技组", "AI 算力 / 应用", [
-        ("全球科技 β（海外映射）", [], ["932381.CSI", "SOX.GI", "KS11.GI", "NDX.GI"]),
         ("AI硬件-国产算力", ["009993", "014497", "017745", "017470", "019633", "019427",
-                            "014193", "162214", "166109", "007343", "013841", "019438"],
-         ["950162.SH", "932580.CSI", "931743.CSI"]),
-        ("AI应用", ["001628", "004260", "012182", "018048", "012620", "017735"],
-         ["980107.SZ", "987036.SZ", "930967.CSI"]),
-        ("AI硬件-海外算力", ["016371", "013722", "017489", "011369", "007818", "017612",
+                            "014194", "162214", "166110", "007343", "013841", "019438"],
+         ["931743.CSI"]),
+        ("AI应用", ["015395", "018463", "012183", "018049", "012620", "017736"],
+         ["980107.SZ"]),
+        ("AI硬件-海外算力", ["016371", "013722", "017489", "011370", "007818", "017612",
                             "011126", "019018", "023452"],
-         ["932666.CSI", "931160.CSI", "970083.SZ"]),
+         ["931160.CSI"]),
+        ("全球科技 β（海外映射）", [], ["932381.CSI", "SOX.GI", "KS11.GI", "NDX.GI"]),
     ]),
     ("医药组", "创新药 / CXO", [
-        ("CXO + 创新药", ["005303", "008923", "006228", "110023", "000960", "005805",
-                          "000711", "015121", "015916", "020232", "019916"],
+        ("CXO + 创新药", ["005304", "008924", "006229", "019020", "000960", "011453",
+                          "000711", "015121", "015916", "020232", "019917"],
          ["931409.CSI", "931750.CSI"]),
     ]),
     ("制造组", "机器人 + 商业航天", [
         ("机器人", ["018125", "019458", "004233", "018241"], ["H30590.CSI"]),
-        ("商业航天", ["015790", "025491", "002067", "013566"], ["CN5082.SZ"]),
+        ("商业航天", ["015790", "025491", "026834", "013566"], ["CN5082.SZ"]),
     ]),
 ]
 
@@ -76,7 +76,13 @@ IND_BETA = {
 }
 
 # ────────────────────────── 取数 ──────────────────────────
-def load(src):
+META_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "基金元数据.json")
+
+
+def load(src=None):
+    if os.path.exists(META_JSON):
+        d = json.load(open(META_JSON, encoding="utf-8"))
+        return {f["code"]: dict(f) for f in d["funds"]}
     wb = openpyxl.load_workbook(src, data_only=True)
     ws = wb[SHEET]
     rows = {}
@@ -230,18 +236,29 @@ tr.idx td.nm{color:#4C6377;font-weight:400;font-size:11.9px}
 tr.idx .beta{display:inline-block;width:13px;height:13px;line-height:13px;text-align:center;border-radius:50%;
  background:#DEE7F0;color:#3E5C77;font-size:9px;margin-right:5px;vertical-align:1px}
 .cd{font-size:8.8px;color:#A3B4C4;margin-left:4px;letter-spacing:.1px}
-tr.grp td{height:35px;border-bottom:1px solid #DCE7F1;
- background:linear-gradient(90deg,#DFEAF5 0%,#F6FAFD 65%,#FCFDFE 100%)}
-tr.grp td:first-child{box-shadow:inset 4px 0 0 #1F5C8B}
-tr.grp td.gn{text-align:left;font-size:15px;font-weight:700;color:#0E2A44}
-tr.grp td.gn em{font-style:normal;font-size:10px;color:#1F5C8B;letter-spacing:1.4px;margin-right:8px;vertical-align:2px;font-weight:700}
+tr.grp td{height:38px;background:#FBFDFE;border-top:2px solid #12304B;border-bottom:1px solid #E3EBF3}
+tr.grp td.gn{text-align:left;font-size:15.5px;font-weight:700;color:#0E2A44}
+tr.grp td.gn em{font-style:normal;font-size:10px;color:#fff;background:#1F5C8B;padding:1px 5px;border-radius:2px;
+ letter-spacing:1px;margin-right:9px;vertical-align:2px;font-weight:700}
 tr.grp td.gn .gd{font-weight:400;font-size:10.4px;color:#7D92A6;margin-left:9px;letter-spacing:.2px}
-tr.grp td.gmeta{font-size:9.6px;color:#7D92A6;letter-spacing:.2px;text-align:right;padding-right:4px}
-tr.grp td.gval{font-size:12.2px;font-weight:700}
-tr.sub td{background:#F7FAFD;border-bottom:1px solid #E6EEF6;height:24px;text-align:left;font-size:10.7px;
- color:#2C4B67;letter-spacing:.4px;padding-left:6px}
-tr.sub i{display:inline-block;width:4px;height:4px;background:#2E6F9E;margin:0 7px 0 2px;vertical-align:2px}
-tr.sub em{font-style:normal;color:#A3B4C4;font-size:9.2px;margin-left:8px}
+tr.grp td.gmeta{font-size:9.2px;color:#9AAFC2;letter-spacing:.2px;text-align:right;padding-right:6px}
+tr.grp td.gval{font-size:12.2px;font-weight:700;letter-spacing:-.2px}
+tr.grp .gk{font-size:8.6px;font-weight:400;color:#9AAFC2;margin-right:3px;letter-spacing:0}
+tr.cols td{background:#EDF2F7;color:#5C7996;font-size:8.3px;font-weight:600;height:18px;
+ border-bottom:1px solid #DCE6F0;letter-spacing:.2px;padding-top:1px}
+tr.cols td.cl{text-align:left}
+tr.cols2 td{background:#F6F9FC;color:#93A7BB;font-size:7.8px;font-weight:600;height:15px;
+ border-bottom:1px solid #E6EEF7;letter-spacing:.2px}
+tr.cols2 td.cl{text-align:left}
+tr.cols2 td.cr{text-align:right}
+tr.cols td.cr{text-align:right}
+tr.sub td{background:#E1EDF8;border-bottom:1px solid #CBDCEB;
+ height:27px;text-align:left;font-size:11.8px;font-weight:700;color:#0E2A44;letter-spacing:.4px;padding:0 8px 0 9px}
+tr.sub td:first-child{border-left:4px solid #1F5C8B}
+tr.sub td.subeq{text-align:right;font-size:11.4px;letter-spacing:0;padding-right:8px}
+tr.sub i{display:none}
+tr.sub .meta{font-weight:400;color:#7D92A6;font-size:9.4px;margin-left:9px;letter-spacing:.2px}
+tr.sub .eqv{float:right;font-weight:700;font-size:10.6px;letter-spacing:0;margin-right:2px}
 .na{color:#C9D6E2}
 .ft{margin:14px 34px 0;padding:14px 0 24px;border-top:1px solid #DCE7F1}
 .ft p{font-size:10px;color:#7D92A6;line-height:1.78;letter-spacing:.1px}
@@ -267,14 +284,33 @@ def render(groups, stats, meta, out_base, span_txt, asof):
         gv = stats[g["name"]]["wk"][0]
         rows.append(
             f'<tr class="grp"><td class="gn"><em>{gi:02d}</em>{g["name"]}'
-            f'<span class="gd">{g["desc"]}</span></td><td class="gmeta"></td><td></td>'
+            f'<span class="gd">{g["desc"]}</span></td><td></td><td class="gmeta">{len(g["funds"])} 只 · 等权</td>'
             f'<td class="n gval {"up" if gv > 0 else "dn"}">{gv:+.2f}%</td>'
             f'<td colspan="8"></td></tr>')
-        for sb in g["subs"]:
+        rows.append('<tr class="cols">' +
+                    ''.join(f'<td class="{"cl" if i < 3 else "cr"}">{lab}</td>'
+                            for i, lab in enumerate(["基金 / 指数", "季报方向", "经理 / 贝塔"] +
+                                                    [c[4] for c in COLS])) + '</tr>')
+        for si, sb in enumerate(g["subs"]):
             nf, ni = len(sb["funds"]), len(sb["idx"])
-            meta_txt = f"{nf}只基金" if nf else f"{ni}条指数"
-            rows.append(f'<tr class="sub"><td colspan="12"><i></i>{sb["name"]}'
-                        f'<em>{meta_txt}</em></td></tr>')
+            if nf:
+                vals = [x["v"]["wk"] for x in sb["funds"] if "wk" in x["v"]]
+                eqv = sum(vals) / len(vals) if vals else None
+                meta_txt = f"{nf} 只"
+                meta_html = meta_txt + " · 上周等权"
+                eqv_txt = (f'<span class="{"up" if eqv > 0 else "dn"}">{eqv:+.2f}%</span>'
+                           if eqv is not None else '<span class="na">—</span>')
+            else:
+                meta_txt, eqv_txt = f"{ni} 条指数", ""
+                meta_html = meta_txt
+            rows.append(f'<tr class="sub"><td colspan="3"><i></i>{sb["name"]}'
+                        f'<span class="meta">{meta_html}</span></td>'
+                        f'<td class="n subeq">{eqv_txt}</td><td colspan="8"></td></tr>')
+            if si > 0:
+                rows.append('<tr class="cols2">' +
+                            ''.join(f'<td class="{"cl" if i < 3 else "cr"}">{lab}</td>'
+                                    for i, lab in enumerate(["基金 / 指数", "季报方向", "经理 / 贝塔"] +
+                                                            [c[4] for c in COLS])) + '</tr>')
             for it in sb["funds"]:
                 cls = "hold" if it["hold"] else ""
                 nm = f'<b>{it["name"]}</b>' if it["hold"] else it["name"]
@@ -330,7 +366,7 @@ def render(groups, stats, meta, out_base, span_txt, asof):
 <div class="sec"><h2>产品明细 ｜ 组内按上周收益降序</h2>
   <div class="lg"><i>红字</i>=持仓基金<s></s>灰底 β = 细分赛道指数</div></div>
 <table>
-<thead><tr><th style="width:216px">基金 / 指数</th><th style="width:88px">季报方向</th>
+<thead><tr><th style="width:240px">基金 / 指数</th><th style="width:88px">季报方向</th>
 <th style="width:80px">经理 / 贝塔</th>{heads}</tr></thead>
 <tbody>{"".join(rows)}</tbody></table>
 </div></body></html>"""
@@ -370,7 +406,7 @@ def main():
     p = render(groups, stats, meta, out, span, asof)
     print("saved:", p)
     print("funds=%d hold=%d up=%d" % (meta["n_all"], meta["n_hold"], meta["n_up"]))
-    print({k: round(v[0], 2) for k, v in stats["hold"].items()})
+    print({k: (round(v[0], 2) if v[0] is not None else None) for k, v in stats["hold"].items()})
 
 if __name__ == "__main__":
     main()

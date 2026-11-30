@@ -4,10 +4,18 @@
 =====================================================================
 本脚本不自己联网，只负责解析 + 计算 + 渲染。取数由上层（Agent/MCP）完成，落到 --raw 目录：
 
-  raw/fund_*.json   盈米 BatchGetFundNavHistory 的原始返回（可多份，自动合并）
+  数据源优先级（硬规则）：
+    基金净值 —— 扶摇（同花顺金融数据 CLI，hithink-finance）主取 → 盈米（盈米基金 MCP）次之 → Wind 复核
+    指数行情 —— iFinD 主取 → Wind 复核
+    （扶摇 CLI 的 index 接口只认 6 位 .SH/.SZ/.BJ/.TI；中证 .CSI、国证 .CNI、境外 .GI 一律不支持，指数只能走 iFinD + Wind）
+
+  raw/fund_*.json   盈米 BatchGetFundNavHistory 的原始返回（可多份，自动合并，优先级最高）
                     结构：[{ "fundCode":"009993", "data":{ "data":[ {"navDate":"2025年11月25日",
                             "nav":1.2591, "dailyReturn":"2.49%"}, ... ] } }]
-  raw/idx_<代码>.json  Wind get_index_kline 的原始返回，文件名里带代码，例如 idx_931160.CSI.json
+  raw/ths_fund_<代码>.json  扶摇 CLI `fund nav --range fyear` 的导出
+                    结构：[{ "nav_date":1795622400000, "unit_nav":1.7526, "adj_nav":1.7526 }, ...]
+  raw/idx_<代码>.values.json  iFinD 区间涨跌幅（主源），dict：wk/mtd/ytd/rally/jul/s922/y2025/y2024/y2023
+  raw/idx_<代码>.json         Wind get_index_kline 原始返回（复核用；有 values 时以 values 为准）
                     结构：{ "data": { "rows": [ ["2026-11-20T00:00:00.000+08:00", 开, 收, 高, 低, ...], ... ] } }
 
 用法：
@@ -19,7 +27,7 @@
   · 取不到实时数据的标的，回落到工作簿缓存值，并在 stdout 的 WARN 里列出。
   · 基金实时覆盖 < 80% 时以 exit 1 退出，避免把旧数据当新数据发出去。
 """
-import argparse, datetime as dt, glob, json, os, re, sys
+import argparse, datetime as dt, glob, json, os, re, subprocess, sys
 import openpyxl
 import importlib.util, pathlib
 
@@ -29,6 +37,9 @@ base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
 
 EVENT_922 = (9, 22)          # 「9.22至今」的事件起点，可按需改
+
+# Wind 代码别名：国证指数在 Wind 里是 .CNI 后缀，池内仍用 .SZ 展示
+ALIAS = {"980107.CNI": "980107.SZ", "CN5082.CNI": "CN5082.SZ"}
 
 
 # ───────────────────── 区间定义 ─────────────────────
@@ -133,10 +144,32 @@ def parse_funds(raw_dir):
     return out
 
 
+def parse_ths_funds(raw_dir):
+    """扶摇（同花顺金融数据 CLI）fund nav 导出：raw/ths_fund_<代码>.json
+       结构 [{ "nav_date": 1795622400000, "unit_nav": 1.7526, "adj_nav": 1.7526 }, ...]"""
+    out = {}
+    for f in glob.glob(os.path.join(raw_dir, "ths_fund_*.json")):
+        code = os.path.basename(f)[len("ths_fund_"):-5].split(".")[0]
+        data = _load_json(f)
+        if isinstance(data, dict):
+            data = (data.get("data") or {}).get("item") or []
+        ser = {}
+        for r in data or []:
+            ms = r.get("nav_date")
+            v = r.get("adj_nav") or r.get("unit_nav")
+            if not ms or v is None:
+                continue
+            ser[dt.datetime.fromtimestamp(ms / 1000).date()] = float(v)
+        if ser:
+            out[code] = ser
+    return out
+
+
 def parse_idx(raw_dir):
     out = {}
     for f in glob.glob(os.path.join(raw_dir, "idx_*.json")):
         code = os.path.basename(f)[4:-5]
+        code = ALIAS.get(code, code)
         data = _load_json(f) or {}
         rows = (((data.get("data") or {}).get("rows")) or [])
         ser = {}
@@ -150,6 +183,18 @@ def parse_idx(raw_dir):
                 continue
         if ser:
             out[code] = ser
+    return out
+
+
+def parse_idx_values(raw_dir):
+    """iFinD 主取的区间涨跌幅（dict: 窗口key -> 数值），文件名 raw/idx_<代码>.values.json"""
+    out = {}
+    for f in glob.glob(os.path.join(raw_dir, "idx_*.values.json")):
+        code = os.path.basename(f)[4:-len(".values.json")]
+        code = ALIAS.get(code, code)
+        d = _load_json(f)
+        if isinstance(d, dict):
+            out[code] = d
     return out
 
 
@@ -171,6 +216,45 @@ def ret(ser, a, b):
     return (ser[end_d] / v0 - 1) * 100 if v0 else None
 
 
+# ───────────────────── 交易日与对齐校验 ─────────────────────
+def trading_days(mon, fri):
+    """用扶摇 000300.SH 的日线数上周的实际交易日（沪深300 有 bar 即交易日）"""
+    s_ms = int(dt.datetime.combine(mon, dt.time()).timestamp() * 1000)
+    e_ms = int(dt.datetime.combine(fri, dt.time(23, 59, 59)).timestamp() * 1000)
+    try:
+        out = subprocess.run(["hithink-finance", "index", "history", "--thscode", "000300.SH",
+                              "--start-ms", str(s_ms), "--end-ms", str(e_ms), "--format", "json"],
+                             capture_output=True, text=True, timeout=60).stdout
+        d = json.loads(out)
+        items = ((d.get("data") or {}).get("item")) or []
+        days = sorted({dt.datetime.fromtimestamp(i["date_ms"] / 1000).date() for i in items})
+        return days, "fuyao"
+    except Exception:
+        days = [mon + dt.timedelta(days=k) for k in range(5) if (mon + dt.timedelta(days=k)).weekday() < 5]
+        return days, "fallback-weekday"
+
+
+def last_upto(ser, d):
+    xs = [x for x in ser if x <= d]
+    return max(xs) if xs else None
+
+
+def align_report(used, funds, idxs, fri):
+    """检查每个标的「≤截止日的最后一条数据」是否落在同一天"""
+    ends, kind = {}, {}
+    for c in used:
+        ser = idxs.get(c) or funds.get(c)
+        if not ser:
+            continue
+        ends[c] = last_upto(ser, fri)
+        kind[c] = "指数" if not c.isdigit() else "基金"
+    if not ends:
+        return None
+    target = max(v for v in ends.values() if v)
+    lag = sorted([c for c, v in ends.items() if v != target])
+    return target, lag, kind, ends
+
+
 # ───────────────────── 主流程 ─────────────────────
 def main():
     ap = argparse.ArgumentParser()
@@ -179,10 +263,19 @@ def main():
     ap.add_argument("--xlsx", default="")
     ap.add_argument("--out", default="")
     ap.add_argument("--allow-partial", action="store_true")
+    ap.add_argument("--precheck", action="store_true", help="只做交易日预检，不取数不出图")
     a = ap.parse_args()
 
     asof = dt.date.fromisoformat(a.asof)
     W = windows(asof)
+    mon, fri = W["wk"][0], W["wk"][1]
+
+    if a.precheck:                       # 交易日预检：上周是否满 5 个交易日
+        days, src = trading_days(mon, fri)
+        flag = "FULL5" if len(days) == 5 else "SHORT"
+        print(f"PRECHECK {mon}..{fri} trading_days={len(days)} {flag} source={src}")
+        print("DATES " + " ".join(str(d) for d in days))
+        return 0 if len(days) == 5 else 4
     base.COLS = as_cols(W)
     base.YTD_LABEL = W["ytd"][2]
 
@@ -190,12 +283,22 @@ def main():
     if not xlsx:
         cand = sorted(HERE.glob("元数据_*.xlsx"))
         xlsx = str(cand[-1]) if cand else base.SRC
-    print("META", xlsx)
-    rows = load_rows(xlsx)
+    print("META", base.META_JSON if os.path.exists(base.META_JSON) else xlsx)
+    rows = base.load(xlsx)
+    # 缓存里的年度键是 y2025/y2024/y2023，窗口键是 y1/y2/y3，按运行年份对齐
+    for rec in rows.values():
+        for i in (1, 2, 3):
+            yk = f"y{asof.year - i}"
+            if yk in rec and f"y{i}" not in rec:
+                rec[f"y{i}"] = rec.pop(yk)
     used = {c for _, _, subs in base.STRUCT for _, fs, ix in subs for c in list(fs) + list(ix)}
     rows = {c: r for c, r in rows.items() if c in used}
     funds = parse_funds(a.raw)
     idxs = parse_idx(a.raw)
+    idxvals = parse_idx_values(a.raw)
+    ths = parse_ths_funds(a.raw)
+    for c, v in ths.items():          # 扶摇为主：覆盖盈米；盈米仅在扶摇缺数时兜底
+        funds[c] = v
 
     fresh_f, fresh_i, warn = 0, 0, []
     for code, rec in rows.items():
@@ -209,7 +312,12 @@ def main():
                 ok = True
             elif ser is None:
                 pass          # 保留工作簿缓存值
-        if ser is None:
+        if is_index and code in idxvals:          # iFinD 区间值为准，覆盖序列计算结果
+            for k, v in idxvals[code].items():
+                if k in rec and isinstance(v, (int, float)):
+                    rec[k] = round(float(v), 2)
+                    ok = True
+        if ser is None and code not in idxvals:
             warn.append(f"{code} {rec['name']} 无实时数据，沿用工作簿值")
         elif ok:
             fresh_i += is_index
@@ -224,6 +332,34 @@ def main():
     if cov_f < 0.8 and not a.allow_partial:
         print("ERROR 基金实时覆盖率不足 80%，已中止，避免发出旧数据。")
         return 1
+
+    # 对齐校验：所有标的「≤截止日的最后一条数据」必须同一天
+    used = {c for _, _, subs in base.STRUCT for _, fs, ix in subs for c in list(fs) + list(ix)}
+    ar = align_report(used, funds, idxs, fri)
+    if ar:
+        target, lag, kind, ends = ar
+        n_fund = sum(1 for c in used if c.isdigit())
+        n_idx = len(used) - n_fund
+        lf = [c for c in lag if kind[c] == "基金"]
+        li = [c for c in lag if kind[c] == "指数"]
+        cf = sum(1 for c in ends if kind[c] == "基金")     # 有序列、真正被校验的只数
+        ci = sum(1 for c in ends if kind[c] == "指数")
+        nv = n_idx - ci                                    # 走 iFinD 区间值、无序列的指数
+        missing = [c for c in used if not (idxs.get(c) or funds.get(c)) and c not in idxvals]
+        extra = f"（另 {nv} 条指数为 iFinD 区间值，按查询截止日天然对齐）" if nv else ""
+        if missing:
+            extra += f" missing={len(missing)}"
+        print(f"ALIGN as_of={fri} target_last={target} "
+              f"funds={cf-len(lf)}/{cf} indices={ci-len(li)}/{ci}{extra} lag={len(lag)}")
+        for c in lag[:12]:
+            print(f"LAG {c} {rows.get(c, {}).get('name', '')} last={last_upto(idxs.get(c) or funds.get(c), fri)}")
+        for c in missing[:12]:
+            print(f"MISSING {c} {rows.get(c, {}).get('name', '')}")
+        if (lag or missing) and not a.allow_partial:
+            print("ERROR 数据未全部拉齐到同一天（见 LAG/MISSING），已中止。请补齐后重跑，或加 --allow-partial 强制出图。")
+            return 2
+    else:
+        print("ALIGN 无序列数据可校验（全部为 iFinD 区间值）")
 
     groups, stats, meta = base.build(rows)
     s, e = W["wk"][0], W["wk"][1]
