@@ -273,8 +273,13 @@ def main():
     if a.precheck:                       # 交易日预检：上周是否满 5 个交易日
         days, src = trading_days(mon, fri)
         flag = "FULL5" if len(days) == 5 else "SHORT"
-        print(f"PRECHECK {mon}..{fri} trading_days={len(days)} {flag} source={src}")
+        last = max(days) if days else None
+        print(f"PRECHECK {mon}..{fri} trading_days={len(days)} {flag} source={src} last_bar={last}")
         print("DATES " + " ".join(str(d) for d in days))
+        if flag == "SHORT":
+            if last and last < fri:
+                print(f"HINT 最后一条行情只到 {last}（未到 {fri}）：可能只是数据未更新，先稍后重跑预检；"
+                      f"若多次仍如此再按假期处理。")
         return 0 if len(days) == 5 else 4
     base.COLS = as_cols(W)
     base.YTD_LABEL = W["ytd"][2]
@@ -338,6 +343,13 @@ def main():
     ar = align_report(used, funds, idxs, fri)
     if ar:
         target, lag, kind, ends = ar
+        cal, _ = trading_days(mon, fri)
+        expected = cal[-1] if cal else fri
+        if target < expected:
+            print(f"ERROR 数据只到 {target}，本周应到 {expected}（行情尚未更新），已中止。")
+            print("ALIGN 未通过：整体滞后，不是个别标的缺数。")
+            if not a.allow_partial:
+                return 2
         n_fund = sum(1 for c in used if c.isdigit())
         n_idx = len(used) - n_fund
         lf = [c for c in lag if kind[c] == "基金"]

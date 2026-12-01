@@ -44,23 +44,23 @@ HOLD = {"009993", "017745", "162214", "013841", "016371", "017489", "017612"}
 # 池子结构：组 -> [(细分赛道, [基金代码], [指数代码后置])]，组内先基金后指数
 STRUCT = [
     ("科技组", "AI 算力 / 应用", [
-        ("AI硬件-国产算力", ["009993", "014497", "017745", "017470", "019633", "019427",
-                            "014194", "162214", "166110", "007343", "013841", "019438"],
-         ["931743.CSI"]),
-        ("AI应用", ["015395", "018463", "012183", "018049", "012620", "017736"],
-         ["980107.SZ"]),
-        ("AI硬件-海外算力", ["016371", "013722", "017489", "011370", "007818", "017612",
+        ("AI硬件-国产算力", ["009993", "014497", "017745", "019427", "162214", "166110",
+                            "013841", "019438"],
+         ["931743.CSI", "950162.SH"]),
+        ("AI应用", ["015395", "018463", "012183", "018049", "017736"],
+         ["399971.SZ", "930601.CSI"]),
+        ("AI硬件-海外算力", ["002170", "016371", "013722", "017489", "011370", "017612",
                             "011126", "019018", "023452"],
          ["931160.CSI"]),
         ("全球科技 β（海外映射）", [], ["932381.CSI", "SOX.GI", "KS11.GI", "NDX.GI"]),
     ]),
     ("医药组", "创新药 / CXO", [
-        ("CXO + 创新药", ["005304", "008924", "006229", "019020", "000960", "011453",
-                          "000711", "015121", "015916", "020232", "019917"],
+        ("CXO + 创新药", ["008924", "019020", "000960", "011453", "000711", "024344",
+                          "015916", "020232"],
          ["931409.CSI", "931750.CSI"]),
     ]),
     ("制造组", "机器人 + 商业航天", [
-        ("机器人", ["018125", "019458", "004233", "018241"], ["H30590.CSI"]),
+        ("机器人", ["018125", "019458", "018241", "025942", "024648"], ["H30590.CSI"]),
         ("商业航天", ["015790", "025491", "026834", "013566"], ["CN5082.SZ"]),
     ]),
 ]
@@ -69,7 +69,7 @@ STRUCT = [
 IND_BETA = {
     "932381.CSI": "宽基β", "SOX.GI": "海外算力β", "KS11.GI": "存储/半导体β", "NDX.GI": "美股科技β",
     "950162.SH": "国产算力β", "932580.CSI": "国产存储β", "931743.CSI": "设备材料β",
-    "980107.SZ": "AI应用β", "987036.SZ": "港股AI应用β", "930967.CSI": "港股AI硬件β",
+    "950162.SH": "国产算力β", "399971.SZ": "AI应用β", "930601.CSI": "AI软件β", "987036.SZ": "港股AI应用β", "930967.CSI": "港股AI硬件β",
     "932666.CSI": "PCBβ", "931160.CSI": "光模块/通信β", "970083.SZ": "算力宽基β",
     "931409.CSI": "创新药β", "931750.CSI": "CXOβ", "H30590.CSI": "机器人β",
     "CN5082.SZ": "商业航天β",
@@ -113,7 +113,7 @@ def covered(tenure, start):
 def build(rows):
     def rec(code, is_index):
         d = rows[code]
-        out = {"code": code, "name": d["name"], "tag": d["tag"], "pmg": d["pmg"],
+        out = {"code": code, "name": d["name"], "tag": d.get("tag"), "pmg": d.get("pmg"),
                "hold": code in HOLD, "index": is_index,
                "beta": IND_BETA.get(code) if is_index else None, "v": {}}
         for k, _, s, e, _, _ in COLS:
@@ -159,8 +159,8 @@ def sub_label(s, e):
 def tagcls(t):
     if not t:
         return "x"
-    if t.startswith("AI硬件-国产"):
-        return "k1"
+    if t.startswith("AI硬件"):
+        return "k3" if "海外" in t else "k1"
     if t.startswith("AI应用"):
         return "k2"
     if "海外" in t:
@@ -339,19 +339,37 @@ def render(groups, stats, meta, out_base, span_txt, asof):
         f'<div class="card"><div class="cl">{t}</div><div class="cv {cc(v)}">{val}</div>'
         f'<div class="cs">{sub}</div></div>' for t, val, sub, v in cards)
 
-    med = statistics.median([x["v"]["wk"] for g in groups for s in g["subs"] for x in s["funds"]])
+    med = statistics.median([x["v"]["wk"] for g in groups for s in g["subs"] for x in s["funds"] if "wk" in x["v"]])
     win_txt = "、".join(
         f"{lab.replace('年', '')} 全年" if sub == "全年"
         else f"{lab} {s[5:7]}/{s[8:10]}–{e[5:7]}/{e[8:10]}"
         for _, _, s, e, lab, sub in COLS)
+
     d_hold = stats["hold"]["wk"][0] - stats["all"]["wk"][0]
     d_ytd = stats["hold"]["ytd"][0] - stats["all"]["ytd"][0]
-    notes = (f'<li><b>全池无一只上涨。</b>{meta["n_all"]}只基金上周全部收跌，等权 {eq("wk")}，'
-             f'中位数 {med:+.2f}%；制造组（机器人＋商业航天）跌幅最深 {stats["制造组"]["wk"][0]:+.2f}%，'
-             f'科技组 {stats["科技组"]["wk"][0]:+.2f}%，医药组相对抗跌 {stats["医药组"]["wk"][0]:+.2f}%。</li>'
-             f'<li><b>持仓组合占优。</b>{meta["n_hold"]}只持仓等权 {eqh("wk")}，跑赢全池 {d_hold:+.1f}pp；'
-             f'{YTD_LABEL} 持仓 {eqh("ytd")} vs 全池 {eq("ytd")}，超额 {d_ytd:+.1f}pp，'
-             f'主要来自 4–6 月冲顶段（持仓 {eqh("rally")} vs 全池 {eq("rally")}）。</li>')
+    n, up = meta["n_all"], meta["n_up"]
+
+    if up == 0:
+        head = f"<b>全池无一只上涨。</b>{n}只基金上周全部收跌，等权 {eq('wk')}，中位数 {med:+.2f}%；"
+    elif up == n:
+        head = f"<b>全池无一只下跌。</b>{n}只基金上周全部收涨，等权 {eq('wk')}，中位数 {med:+.2f}%；"
+    else:
+        head = f"<b>{up}/{n} 只上涨。</b>基金池等权 {eq('wk')}，中位数 {med:+.2f}%；"
+
+    gv = [(g["name"], stats[g["name"]]["wk"][0]) for g in groups]
+    worst = min(gv, key=lambda x: x[1]); best = max(gv, key=lambda x: x[1])
+    w1 = "跌幅最深" if worst[1] < 0 else "涨幅最小"
+    w2 = "相对抗跌" if best[1] < 0 else "领涨"
+    head += f"{worst[0]} {w1} {worst[1]:+.2f}%，{best[0]} {w2} {best[1]:+.2f}%。"
+
+    if d_hold >= 0:
+        body = (f"<b>持仓组合占优。</b>{meta['n_hold']}只持仓等权 {eqh('wk')}，跑赢全池 {d_hold:+.1f}pp；")
+    else:
+        body = (f"<b>持仓组合跑输。</b>{meta['n_hold']}只持仓等权 {eqh('wk')}，落后全池 {d_hold:+.1f}pp；")
+    body += (f"{YTD_LABEL} 持仓 {eqh('ytd')} vs 全池 {eq('ytd')}，超额 {d_ytd:+.1f}pp，"
+             f"主要来自 4–6 月冲顶段（持仓 {eqh('rally')} vs 全池 {eq('rally')}）。")
+
+    notes = f"<li>{head}</li><li>{body}</li>"
 
     html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>{CSS}</style></head>
 <body><div class="poster">
