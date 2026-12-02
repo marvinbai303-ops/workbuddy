@@ -1,27 +1,65 @@
 # -*- coding: utf-8 -*-
 """守正&指增基金观察池 · 周更流水线
 
-两段式，因为中证/国证指数（932000.CSI、930950.CSI、000985.CSI）扶摇不支持、只能走 iFinD MCP：
+池子成员读 ../更-产业趋势&指增基金池.xlsx 的「指增池」表（一行一只基金，子池名称/说明、基准、
+基准取数源、纳入、取数后缀都在表里维护）。
+
+两段式，因为中证/国证指数（932000.CSI 等）扶摇不支持、只能走 iFinD MCP：
 
   python3 指增周更.py prep [--asof 2026-11-30]
       推导上周区间，写 指增raw/week.json，并打印需要从 iFinD 取的指数清单
-  （Agent 调 iFinD MCP：三个指数日收盘，保存为 指增raw/ifind_idx.csv）
+  （Agent 调 iFinD MCP：指数日收盘，保存为 指增raw/ifind_idx.csv）
   python3 指增周更.py run
-      扶摇取 44 只基金净值 + 4 条指数行情 → 合并 iFinD → 算收益/超额 → 出图
+      扶摇取池内基金净值 + 扶摇口径指数行情 → 合并 iFinD → 算收益/超额 → 出图
 
 数据源优先级：扶摇（同花顺 CLI）为主，iFinD 补 .CSI 指数，Wind 用于抽样复核。
 """
 import argparse, csv, datetime as dt, json, os, subprocess, sys, time, pathlib
 import concurrent.futures as cf
+import openpyxl
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE / "指增raw"
-POOL = RAW / "blocks.json"
+POOL_XLSX = HERE.parent / "更-产业趋势&指增基金池.xlsx"
+POOL_SHEET = "指增池"
 IFIND_CSV = RAW / "ifind_idx.csv"
-IFIND_CODES = ["000985.CSI", "932000.CSI", "000510.CSI", "701013.TI"]   # 扶摇不支持的指数（.CSI 与 701013.TI）
+ZZQZ = "000985.CSI"                    # 顶部「中证全指」卡片，固定走 iFinD
+# 下面两份只是「缺省取数源」：Excel E 列填了就以 Excel 为准
+IFIND_CODES = ["000985.CSI", "932000.CSI", "000510.CSI", "701013.TI"]
 FLY_CODES = ["000300.SH", "000905.SH", "000852.SH", "883418.TI"]
-KEEP = ["000300.SH", "000905.SH", "000852.SH", "932000.CSI", "883418.TI", "000510.CSI", "701013.TI"]
-SZ_FUND = {"159552", "165531"}          # 场内份额，扶摇要用 .SZ 后缀
+POOL_COLS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M")
+OFF = ("×", "x", "X", "—", "-", "–", "否", "0", "N", "n", "no")
+
+
+def _txt(v):
+    if v is None:
+        return ""
+    if isinstance(v, (dt.date, dt.datetime)):
+        return v.strftime("%Y-%m-%d")
+    return str(v).strip()
+
+
+def load_pool(path=None):
+    """读「指增池」表 → 子池列表（已剔除「纳入=×」的行与空子池）"""
+    ws = openpyxl.load_workbook(path or POOL_XLSX, data_only=True)[POOL_SHEET]
+    blocks, by_bench = [], {}
+    for r in range(2, ws.max_row + 1):
+        g = {c: ws[f"{c}{r}"].value for c in POOL_COLS}
+        code, bench = _txt(g["G"]), _txt(g["C"])
+        if not code or not bench or _txt(g["F"]) in OFF:
+            continue
+        if bench not in by_bench:
+            src = "iFinD" if "ifind" in _txt(g["E"]).lower() else "扶摇"
+            by_bench[bench] = {"bench": bench, "bench_name": _txt(g["D"]),
+                               "name": _txt(g["A"]) or _txt(g["D"]), "desc": _txt(g["B"]),
+                               "source": src, "funds": []}
+            blocks.append(by_bench[bench])
+        suf = _txt(g["K"]) or ".OF"
+        by_bench[bench]["funds"].append(
+            {"code": code, "raw_code": code + (suf if suf.startswith(".") else "." + suf),
+             "name": _txt(g["H"]), "pm": _txt(g["I"]) or None,
+             "tenure": _txt(g["J"]) or None, "a_code": _txt(g["L"]) or None})
+    return [b for b in blocks if b["funds"]]
 
 
 def d(x):
@@ -110,7 +148,8 @@ def load_ifind():
     return out
 
 
-def refresh_sizes(codes, max_age_days=14):
+def refresh_sizes(codes, sufs=None, max_age_days=14):
+    sufs = sufs or {}
     p = RAW / "size.json"
     old = json.load(open(p)) if p.exists() else {}
     fresh = p.exists() and (time.time() - p.stat().st_mtime) / 86400 < max_age_days
@@ -123,7 +162,7 @@ def refresh_sizes(codes, max_age_days=14):
     codes = missing if fresh else codes
 
     def one(c):
-        suf = ".SZ" if c in ("159552", "165531") else ".OF"
+        suf = sufs.get(c, ".OF")
         out = subprocess.run(["hithink-finance", "fund", "profile", "--thscode", c + suf,
                               "--format", "json"], capture_output=True, text=True, timeout=90).stdout
         try:
@@ -158,7 +197,11 @@ def main():
         print(f"WEEK {s} .. {e}")
         print("IFIND 需要以下指数日收盘（保存 CSV 到 指增raw/ifind_idx.csv，"
               "列：证券代码,证券简称,日期,收盘价；日期格式 YYYYMMDD）")
-        for c in IFIND_CODES:
+        try:
+            need = sorted({b["bench"] for b in load_pool() if b["source"] == "iFinD"} | {ZZQZ})
+        except Exception:
+            need = IFIND_CODES
+        for c in need:
             print(f"  - {c}  {s:%Y-%m-%d} .. {e:%Y-%m-%d}（建议从 {s - dt.timedelta(days=400)} 起取，"
                   f"便于区间基点回溯）")
         return 0
@@ -166,14 +209,12 @@ def main():
     # ---------- run ----------
     w = json.load(open(RAW / "week.json"))
     assert w["week_end"] == meta["week_end"], "week.json 与本机日期不一致，请先跑 prep"
-    pool = json.load(open(POOL))
-    pool["blocks"] = [b for b in pool["blocks"] if b["bench"] in KEEP]
-    for b in pool["blocks"]:
-        for f in b["funds"]:
-            if f["code"] in SZ_FUND:
-                f["raw_code"] = f["code"] + ".SZ"
-    codes = [(f["code"], f["raw_code"]) for b in pool["blocks"] for f in b["funds"]]
-    print(f"POOL {len(codes)} 只 / {len(pool['blocks'])} 个子池")
+    blocks = load_pool()
+    codes = [(f["code"], f["raw_code"]) for b in blocks for f in b["funds"]]
+    sufs = {f["code"]: f["raw_code"][-3:] for b in blocks for f in b["funds"]}
+    fly_codes = [b["bench"] for b in blocks if b["source"] != "iFinD"]
+    ifind_codes = sorted({b["bench"] for b in blocks if b["source"] == "iFinD"} | {ZZQZ})
+    print(f"POOL {len(codes)} 只 / {len(blocks)} 个子池  fly={len(fly_codes)} ifind={len(ifind_codes)}")
 
     funds = {}
     with cf.ThreadPoolExecutor(6) as ex:
@@ -184,19 +225,19 @@ def main():
     print(f"NAV {len(funds)}/{len(codes)}" + (f"  MISS={miss}" if miss else ""))
 
     idx = {}
-    for c in FLY_CODES:
+    for c in fly_codes:
         ser = fly_index(c, s - dt.timedelta(days=400), e)
         if ser:
             idx[c] = ser
-    for c in IFIND_CODES:
+    for c in ifind_codes:
         ser = load_ifind().get(c)
         if ser:
             idx[c] = ser
-    lacking = [c for c in FLY_CODES + IFIND_CODES if c not in idx]
+    lacking = [c for c in fly_codes + ifind_codes if c not in idx]
     if lacking:
         print(f"ERROR 缺指数数据 {lacking}；.CSI 走 iFinD，请确认 指增raw/ifind_idx.csv")
         return 3
-    print(f"IDX {len(idx)}/{len(FLY_CODES)+len(IFIND_CODES)}")
+    print(f"IDX {len(idx)}/{len(fly_codes)+len(ifind_codes)}")
 
     # 对齐检查：所有序列「≤周五的最后一条」应落在同一交易日
     cal = sorted(idx["000300.SH"])
@@ -207,12 +248,12 @@ def main():
         print(f"ERROR 行情只到 {last_bar}，未到 {e}，可能未更新；中止。")
         return 4
 
-    sizes = refresh_sizes([c for c, _ in codes])
+    sizes = refresh_sizes([c for c, _ in codes], sufs)
 
     out = {"asof": e.isoformat(), "zzqz": {"code": "000985.CSI", "name": "中证全指",
                                            "wk": round(ret(idx["000985.CSI"], W["wk"][0], e), 2)},
            "blocks": []}
-    for b in pool["blocks"]:
+    for b in blocks:
         bm = b["bench"]
         br = {k: ret(idx[bm], st, en) for k, (st, en) in W.items()}
         rows = []
@@ -227,6 +268,8 @@ def main():
         out["blocks"].append({"bench": {"code": bm, "name": b["bench_name"],
                                         "r": {k: (round(v, 2) if v is not None else None)
                                               for k, v in br.items()}},
+                              "name": b.get("name") or b["bench_name"],
+                              "desc": b.get("desc") or "",
                               "funds": rows})
 
     json.dump(out, open(RAW / "computed.json", "w"), ensure_ascii=False, indent=1)

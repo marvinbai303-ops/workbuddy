@@ -8,10 +8,15 @@
     python3 生成观察池海报.py 新的基金池.xlsx 输出名.png
 
 依赖：openpyxl、Pillow、本机 Google Chrome（无头渲染）。
-工作表约定：sheet 名「产业趋势池」，第 3 行表头，第 4 行起每个非空代码一行。
-    D=代码  E=名称  F=基金经理/贝塔  G=季报方向(重仓方向)  H..Y=各区间收益  Z=任职日期
+
+数据来源（按优先级）：
+  1. ../更-产业趋势&指增基金池.xlsx 的「产业趋势池」表 —— 池子唯一维护入口，一行一个标的
+     A=组 B=细分赛道 C=类型(基金/指数) D=代码 E=名称 F=基金经理·贝塔
+     G=季报方向 H=任职日期 I=持仓(√) J=纳入(空/√ 进图，×留档) K=备注
+  2. 读不到 Excel 时回落到 基金元数据.json + 下面的 STRUCT 常量（旧版兼容）
+  区间业绩不写在这张表里，由 周更.py 现场取数；取不到时用 基金元数据.json 的缓存值兜底。
 """
-import sys, os, json, subprocess, datetime, statistics, tempfile
+import sys, os, json, re, subprocess, datetime, statistics, tempfile
 import openpyxl
 from PIL import Image
 
@@ -77,29 +82,93 @@ IND_BETA = {
 
 # ────────────────────────── 取数 ──────────────────────────
 META_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "基金元数据.json")
+POOL_XLSX = os.path.join(ROOT, "更-产业趋势&指增基金池.xlsx")
+POOL_SHEET = "产业趋势池"
+POOL_COLS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"]
+EXCEL_COLS = ["wk", "mtd", "ytd", "rally", "jul", "s922", "y1", "y2", "y3"]
 
 
-def load(src=None):
-    if os.path.exists(META_JSON):
-        d = json.load(open(META_JSON, encoding="utf-8"))
-        return {f["code"]: dict(f) for f in d["funds"]}
-    wb = openpyxl.load_workbook(src, data_only=True)
-    ws = wb[SHEET]
-    rows = {}
-    for r in range(4, ws.max_row + 1):
-        code = (ws[f"D{r}"].value or "").strip()
+def _txt(v):
+    if v is None:
+        return ""
+    if isinstance(v, (datetime.date, datetime.datetime)):
+        return v.strftime("%Y-%m-%d")
+    return str(v).strip()
+
+
+def _on(v):
+    """纳入判断：留空视为纳入，只有明确写否才排除"""
+    return _txt(v) not in ("×", "x", "X", "—", "-", "–", "否", "0", "N", "n", "no")
+
+
+def _cache():
+    """区间缓存值：只在现场取不到数时兜底，池子成员不从这里读"""
+    if not os.path.exists(META_JSON):
+        return {}
+    d = json.load(open(META_JSON, encoding="utf-8"))
+    out = {}
+    for f in d.get("funds", []):
+        out[f["code"]] = {k: v for k, v in f.items()
+                          if k in EXCEL_COLS or re.match(r"^y\d{4}$", k)}
+    return out
+
+
+def load_pool(src=None):
+    """读「产业趋势池」表 → rows（全量）。同时刷新模块级 STRUCT / HOLD。"""
+    global STRUCT, HOLD
+    path = src or POOL_XLSX
+    ws = openpyxl.load_workbook(path, data_only=True)[POOL_SHEET]
+    cache = _cache()
+    rows, struct, hold = {}, [], set()
+    for r in range(2, ws.max_row + 1):
+        v = {c: ws[f"{c}{r}"].value for c in POOL_COLS}
+        code = _txt(v["D"])
         if not code:
             continue
         code = code[:-3] if code.upper().endswith(".OF") else code
-        tag = (ws[f"G{r}"].value or "").strip().replace("--", "-") or None
-        rec = {"code": code, "name": (ws[f"E{r}"].value or "").strip(),
-               "tag": tag, "pmg": (ws[f"F{r}"].value or "").strip() or None,
-               "tenure": ws[f"Z{r}"].value}
-        for k, col, *_ in COLS:
-            v = ws[f"{col}{r}"].value
-            rec[k] = float(v) if isinstance(v, (int, float)) else None
+        is_idx = _txt(v["C"]) == "指数"
+        group, sub = _txt(v["A"]) or "未分组", _txt(v["B"]) or "未分类"
+        rec = {"code": code, "name": _txt(v["E"]), "type": "指数" if is_idx else "基金",
+               "tag": (_txt(v["G"]).replace("--", "-") or None) if not is_idx else None,
+               "pmg": _txt(v["F"]) or None,
+               "beta": (_txt(v["F"]) or None) if is_idx else None,
+               "tenure": _txt(v["H"]) or None,
+               "hold": _txt(v["I"]) == "√", "note": _txt(v["K"]) or None,
+               "enabled": _on(v["J"])}
+        for k in EXCEL_COLS:
+            rec.setdefault(k, None)
+        rec.update({k: x for k, x in cache.get(code, {}).items() if x is not None})
         rows[code] = rec
+        if rec["hold"]:
+            hold.add(code)
+        if not rec["enabled"]:
+            continue
+        gdesc = _txt(v["L"])
+        if not struct or struct[-1][0] != group:
+            struct.append([group, gdesc, []])
+        elif gdesc:
+            struct[-1][1] = gdesc
+        subs = struct[-1][2]
+        tgt = next((s for s in subs if s["name"] == sub), None)
+        if tgt is None:
+            tgt = {"name": sub, "funds": [], "idx": []}
+            subs.append(tgt)
+        tgt["funds" if not is_idx else "idx"].append(code)
+    STRUCT = [(g, d, [(s["name"], s["funds"], s["idx"]) for s in subs])
+              for g, d, subs in struct]
+    HOLD = hold
     return rows
+
+
+def load(src=None):
+    """优先读 更-产业趋势&指增基金池.xlsx；读不到时回落到 基金元数据.json（旧版兼容）"""
+    path = src if (src and src.endswith(".xlsx")) else None
+    if (path and os.path.exists(path)) or (not path and os.path.exists(POOL_XLSX)):
+        return load_pool(path or POOL_XLSX)
+    if os.path.exists(META_JSON):
+        d = json.load(open(META_JSON, encoding="utf-8"))
+        return {f["code"]: dict(f) for f in d["funds"]}
+    raise FileNotFoundError(f"找不到池子文件：{POOL_XLSX} 或 {META_JSON}")
 
 def covered(tenure, start):
     if not tenure:
@@ -115,7 +184,7 @@ def build(rows):
         d = rows[code]
         out = {"code": code, "name": d["name"], "tag": d.get("tag"), "pmg": d.get("pmg"),
                "hold": code in HOLD, "index": is_index,
-               "beta": IND_BETA.get(code) if is_index else None, "v": {}}
+               "beta": (d.get("beta") or IND_BETA.get(code)) if is_index else None, "v": {}}
         for k, _, s, e, _, _ in COLS:
             v = d.get(k)
             if v is None or (not is_index and not covered(d["tenure"], s)):

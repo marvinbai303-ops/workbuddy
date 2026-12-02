@@ -13,8 +13,9 @@ base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
 
 TITLE = "守正&指增基金观察池"
-SUBTITLE = ("七大子池 ｜ 复权净值口径 ｜ <b>超额 = 子池收益 − 对应指数</b> ｜ "
-            "灰底 β 行为基准指数")
+SUBTITLE_TPL = ("{n} 大子池 ｜ 复权净值口径 ｜ <b>超额 = 子池收益 − 对应指数</b> ｜ "
+                "灰底 β 行为基准指数")
+# 子池名称/说明以 更-产业趋势&指增基金池.xlsx 为准（经 computed.json 传过来），下列仅为旧版兜底
 GROUP_DESC = {"000300.SH": "大盘宽基", "000905.SH": "中盘宽基", "000852.SH": "小盘宽基",
               "932000.CSI": "小微盘", "000510.CSI": "A500宽基", "883418.TI": "微盘量化",
               "701013.TI": "全市场选股"}
@@ -86,6 +87,8 @@ def main():
     rows_html, cards, tot, tot_win = [], [], 0, 0
     for gi, b in enumerate(blocks, 1):
         bench = b["bench"]
+        gname = b.get("name") or GROUP_NAME.get(bench["code"], bench["name"])
+        gdesc = b.get("desc") or GROUP_DESC.get(bench["code"], "")
         bfs = sorted([f for f in b["funds"] if f["ex"]["wk"] is not None],
                      key=lambda x: -x["ex"]["wk"])
         rest = [f for f in b["funds"] if f["ex"]["wk"] is None]
@@ -96,12 +99,13 @@ def main():
         tot += n
         tot_win += win
 
-        cards.append({"code": bench["code"], "name": GROUP_NAME[bench["code"]],
+        cards.append({"code": bench["code"], "name": gname,
                       "n": n, "win": win, "eq": eq})
 
         rows_html.append(
-            f'<tr class="grp"><td class="gn" colspan="4"><em>{gi:02d}</em>{GROUP_NAME[bench["code"]]}'
-            f'<span class="gd">{bench["name"]} · {bench["code"]}</span></td>'
+            f'<tr class="grp"><td class="gn" colspan="4"><em>{gi:02d}</em>{gname}'
+            f'<span class="gd">{bench["name"]} · {bench["code"]}'
+            f'{" · " + gdesc if gdesc else ""}</span></td>'
             f'<td class="gb" colspan="4">{n} 只 ｜ 基准 {fmt(bench["r"]["wk"])}</td>'
             f'<td class="n gval" colspan="4">超额等权 {fmt(eq)}</td></tr>')
         rows_html.append('<tr class="cols">' +
@@ -186,7 +190,7 @@ def main():
 <div class="mast">
   <div class="kick"><i></i>WEEKLY · 指增观察池</div>
   <h1>{TITLE.replace("&", "&amp;")}<span>{w["span"]}</span></h1>
-  <div class="sub">{SUBTITLE}</div>
+  <div class="sub">{SUBTITLE_TPL.format(n=len(blocks))}</div>
   <div class="stamp">数据截止<strong>{w["asof"]}</strong></div>
 </div>
 <div class="cards">{cardhtml}</div>

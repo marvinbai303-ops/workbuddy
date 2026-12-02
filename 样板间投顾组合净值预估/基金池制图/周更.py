@@ -19,7 +19,8 @@
                     结构：{ "data": { "rows": [ ["2026-11-20T00:00:00.000+08:00", 开, 收, 高, 低, ...], ... ] } }
 
 用法：
-  python3 周更.py --asof 2026-11-27 --raw ./raw --xlsx ../产业趋势基金池.xlsx
+  python3 周更.py --asof 2026-11-27 --raw ./raw            # 池子读 ../更-产业趋势&指增基金池.xlsx「产业趋势池」
+  python3 周更.py --asof 2026-11-27 --raw ./raw --xlsx 别的池子.xlsx
   python3 周更.py --asof 2026-11-27 --raw ./raw --allow-partial    # 覆盖率不足也照样出图（自测用）
 
 约定：
@@ -47,13 +48,15 @@ def windows(asof: dt.date):
     mon_this = asof - dt.timedelta(days=asof.weekday())
     fri = mon_this - dt.timedelta(days=3)          # 上一个完整周的周五
     mon = fri - dt.timedelta(days=4)
-    y = asof.year
+    # 月份 / 年度一律取「截止日」所在的那个月、那一年：月初头几天运行时，
+    # 上一个完整周还在上个月，用 asof 会算出 12.01–11.27 这种空区间。
+    y = fri.year
     ev = dt.date(y, *EVENT_922)
     if ev > fri:                      # 年初运行时，事件起点算上一年
         ev = dt.date(y - 1, *EVENT_922)
     W = {
         "wk":    (mon, fri, "上周", ""),
-        "mtd":   (dt.date(y, asof.month, 1), fri, "本月以来", ""),
+        "mtd":   (dt.date(y, fri.month, 1), fri, "本月以来", ""),
         "ytd":   (dt.date(y, 1, 1), fri, f"{y}YTD", ""),
         "rally": (dt.date(y, 4, 1), dt.date(y, 6, 30), "4-6月冲顶", ""),
         "jul":   (dt.date(y, 6, 30), dt.date(y, 7, 30), "7月大跌", ""),
@@ -264,7 +267,16 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--allow-partial", action="store_true")
     ap.add_argument("--precheck", action="store_true", help="只做交易日预检，不取数不出图")
+    ap.add_argument("--codes", choices=["fund", "index"], default=None,
+                    help="只按 更-产业趋势&指增基金池.xlsx 打印池内基金/指数代码清单后退出，供定时任务取数")
     a = ap.parse_args()
+
+    if a.codes:                          # 池子成员只认 Excel，避免沿用脚本里的静态常量
+        base.load_pool(a.xlsx or None)
+        pick = 1 if a.codes == "fund" else 2
+        codes = [c for _, _, subs in base.STRUCT for s in subs for c in s[pick]]
+        print(" ".join(codes))
+        return 0
 
     asof = dt.date.fromisoformat(a.asof)
     W = windows(asof)
@@ -284,17 +296,14 @@ def main():
     base.COLS = as_cols(W)
     base.YTD_LABEL = W["ytd"][2]
 
-    xlsx = a.xlsx
-    if not xlsx:
-        cand = sorted(HERE.glob("元数据_*.xlsx"))
-        xlsx = str(cand[-1]) if cand else base.SRC
-    print("META", base.META_JSON if os.path.exists(base.META_JSON) else xlsx)
+    xlsx = a.xlsx or base.POOL_XLSX
+    print("POOL", xlsx, f"[{base.POOL_SHEET}]")
     rows = base.load(xlsx)
     # 缓存里的年度键是 y2025/y2024/y2023，窗口键是 y1/y2/y3，按运行年份对齐
     for rec in rows.values():
         for i in (1, 2, 3):
             yk = f"y{asof.year - i}"
-            if yk in rec and f"y{i}" not in rec:
+            if rec.get(yk) is not None and rec.get(f"y{i}") is None:
                 rec[f"y{i}"] = rec.pop(yk)
     used = {c for _, _, subs in base.STRUCT for _, fs, ix in subs for c in list(fs) + list(ix)}
     rows = {c: r for c, r in rows.items() if c in used}
