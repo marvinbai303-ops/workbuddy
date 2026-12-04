@@ -27,8 +27,13 @@ ZZQZ = "000985.CSI"                    # 顶部「中证全指」卡片，固定
 # 下面两份只是「缺省取数源」：Excel E 列填了就以 Excel 为准
 IFIND_CODES = ["000985.CSI", "932000.CSI", "000510.CSI", "701013.TI"]
 FLY_CODES = ["000300.SH", "000905.SH", "000852.SH", "883418.TI"]
-POOL_COLS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M")
+# 表头 → 内部字段：按名称定位列，允许增删列/调序，不写死列号与行数
+HDR = {"子池名称": "name", "子池说明": "desc", "基准代码": "bench", "基准名称": "bench_name",
+       "基准取数源": "source", "纳入": "include", "代码": "code", "名称": "fund_name",
+       "基金经理": "pm", "任职日期": "tenure", "取数后缀": "suffix",
+       "A类代码": "a_code", "备注": "note"}
 OFF = ("×", "x", "X", "—", "-", "–", "否", "0", "N", "n", "no")
+SUF = (".OF", ".SH", ".SZ", ".BJ")
 
 
 def _txt(v):
@@ -39,26 +44,59 @@ def _txt(v):
     return str(v).strip()
 
 
+def _colmap(ws):
+    m = {}
+    for c in range(1, ws.max_column + 1):
+        h = str(ws.cell(1, c).value or "").replace(" ", "").strip()
+        k = HDR.get(h)
+        if k and k not in m:
+            m[k] = c
+    return m
+
+
 def load_pool(path=None):
-    """读「指增池」表 → 子池列表（已剔除「纳入=×」的行与空子池）"""
+    """读「指增池」表 → 子池列表（行数不设上限，加一行即一只基金）
+
+    · 按表头名定位列，列增删/调序不影响；没有「纳入」列或留空 = 全部进图。
+    · G 列代码可带后缀（003958.OF），也可只写 6 位由 K 列补；两者都认。
+    · 子池按「基准代码」首次出现顺序生成，空子池自动丢弃。
+    """
     ws = openpyxl.load_workbook(path or POOL_XLSX, data_only=True)[POOL_SHEET]
+    cm = _colmap(ws)
+    for need, lab in (("bench", "基准代码"), ("code", "代码")):
+        if need not in cm:
+            raise RuntimeError(f"「{POOL_SHEET}」表缺少必填列：{lab}")
+
+    def cell(r, key):
+        return _txt(ws.cell(r, cm[key]).value) if key in cm else ""
+
     blocks, by_bench = [], {}
     for r in range(2, ws.max_row + 1):
-        g = {c: ws[f"{c}{r}"].value for c in POOL_COLS}
-        code, bench = _txt(g["G"]), _txt(g["C"])
-        if not code or not bench or _txt(g["F"]) in OFF:
+        code_raw, bench = cell(r, "code"), cell(r, "bench")
+        if not code_raw or not bench or cell(r, "include") in OFF:
             continue
+        base, _, tail = code_raw.partition(".")
+        gsuf = "." + tail.upper() if tail else ""
+        suf = gsuf if gsuf in SUF else cell(r, "suffix").upper()
+        if suf and not suf.startswith("."):
+            suf = "." + suf
+        if suf not in SUF:
+            suf = ".OF"
         if bench not in by_bench:
-            src = "iFinD" if "ifind" in _txt(g["E"]).lower() else "扶摇"
-            by_bench[bench] = {"bench": bench, "bench_name": _txt(g["D"]),
-                               "name": _txt(g["A"]) or _txt(g["D"]), "desc": _txt(g["B"]),
-                               "source": src, "funds": []}
+            src = cell(r, "source")
+            if not src:
+                src = "iFinD" if bench.upper().endswith((".CSI", ".CNI", ".GI")) else "扶摇"
+            by_bench[bench] = {"bench": bench, "bench_name": cell(r, "bench_name"),
+                               "name": cell(r, "name") or cell(r, "bench_name"),
+                               "desc": cell(r, "desc"),
+                               "source": "iFinD" if "ifind" in src.lower() else "扶摇",
+                               "funds": []}
             blocks.append(by_bench[bench])
-        suf = _txt(g["K"]) or ".OF"
-        by_bench[bench]["funds"].append(
-            {"code": code, "raw_code": code + (suf if suf.startswith(".") else "." + suf),
-             "name": _txt(g["H"]), "pm": _txt(g["I"]) or None,
-             "tenure": _txt(g["J"]) or None, "a_code": _txt(g["L"]) or None})
+        by_bench[bench]["funds"].append({
+            "code": base, "raw_code": base + suf,
+            "name": cell(r, "fund_name"), "pm": cell(r, "pm") or None,
+            "tenure": cell(r, "tenure") or None,
+            "a_code": cell(r, "a_code") or None, "note": cell(r, "note") or None})
     return [b for b in blocks if b["funds"]]
 
 
@@ -233,6 +271,14 @@ def main():
         ser = load_ifind().get(c)
         if ser:
             idx[c] = ser
+    # 兜底：表里标 iFinD 但 CSV 缺数、而扶摇又能取的（6 位 .SH/.SZ/.BJ/.TI），用扶摇补齐
+    for c in [x for x in ifind_codes if x not in idx]:
+        head, _, suf = c.partition(".")
+        if len(head) == 6 and head.isdigit() and suf.upper() in ("SH", "SZ", "BJ", "TI"):
+            ser = fly_index(c, s - dt.timedelta(days=400), e)
+            if ser:
+                idx[c] = ser
+                print(f"WARN {c} 表内标 iFinD 但 CSV 无此码，已用扶摇补齐（建议把取数源改成扶摇）")
     lacking = [c for c in fly_codes + ifind_codes if c not in idx]
     if lacking:
         print(f"ERROR 缺指数数据 {lacking}；.CSI 走 iFinD，请确认 指增raw/ifind_idx.csv")

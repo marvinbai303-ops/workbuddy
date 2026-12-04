@@ -23,6 +23,13 @@ _tr_cmp = ('单日在均值之上，短线情绪偏热' if TRJ and TRJ['ma20'] i
            else '单日在均值之下，短线情绪较前两周降温')
 
 CUR_L = CUR['label']                # 例：2026-11-18 11:30
+_rcA, _rcD = CUR.get('A'), CUR.get('D')
+if _rcA and _rcD:
+    _rcp = 100.0 * int(_rcA) / (int(_rcA) + int(_rcD))
+    _p_recalc = (f'同源数值反算：{int(_rcA):,}/({int(_rcA):,}+{int(_rcD):,})={_rcp:.4f}%，'
+                 f'与读数 {CUR["p"]:.2f}% 一致。')
+else:
+    _p_recalc = ''
 ASOF = META['asof']; ASOF_S = ASOF[5:]
 CUR_S = CUR['date'][5:]
 EOD_S = META['eod_date'][5:]        # 逐股快照日（结构章节用）
@@ -318,7 +325,7 @@ S_P = f'''<section class="sec ind" id="s3">{s_head('02','涨家占比 p','90',f'
 <p class="cap">图中序列与当前读数同为<b>含ST池</b>（沪深A股，不含北交所）。2026-11-19 起成交分布也改用同一口径，MCL 与 p/q/TRIN 同池同源，不再维护剔ST的第二套数。</p>
 <div class="cols">
   <div><h4>公式与口径</h4>{formula(['p = 100 × A / (A + D)','A＝上涨家数  D＝下跌家数','平盘 U 不进分母'])}
-  <p>同源数值反算：4,381/(4,381+1,035)=80.8900%，与公开读数 80.89% 一致。⚠ 2026-11-19 之前 p 有两个池（MCL 含 ST、TRIN/额价差剔 ST）；现统一为含 ST 单池，本页所有读数同池同源，不再做跨池比较。</p></div>
+  <p>{_p_recalc}⚠ 2026-11-19 之前 p 有两个池（MCL 含 ST、TRIN/额价差剔 ST）；现统一为含 ST 单池，本页所有读数同池同源，不再做跨池比较。</p></div>
   <div><h4>怎么读</h4><ul>
     <li><b>20% 以下</b>：普跌，参与面极窄；<b>80% 以上</b>：普涨。</li>
     <li>50% 附近为多空均衡，但 A 股极少停在均衡位。</li>

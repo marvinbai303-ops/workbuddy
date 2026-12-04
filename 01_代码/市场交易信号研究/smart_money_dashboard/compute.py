@@ -435,15 +435,25 @@ money_temp = 50.0 + 50.0 * (g / g_max if g_max else 0)
 total_temp = 0.5 * breadth_temp + 0.5 * money_temp
 pct_p_cur = midrank_pct(p_win, p_cur)
 
-def temp_label(t):
+def temp_label(t, g=None):
+    """分档名只由温度决定，说明句还要看额价差符号：
+    同一档里 g<0（成交额没跟上家数）与 g>0（成交额跟随）是两种完全不同的盘面，
+    写死一句「成交额开始向上涨组倾斜」会在广度强、资金弱的日子说反。"""
     if t < 20: return ('冰点', '极低参与面，成交额也不向上涨组集中')
-    if t < 35: return ('偏冷', '参与面收缩，资金分布接近中性或轻度防守')
+    if t < 35:
+        return ('偏冷', '参与面收缩，资金分布接近中性或轻度防守' if g is None or g >= 0
+                else '参与面收缩，成交额进一步向下跌组集中')
     if t < 50: return ('中性偏冷', '参与面弱，但成交分布仍有结构性支撑')
-    if t < 65: return ('中性偏热', '参与面尚可，成交额开始向上涨组倾斜')
-    if t < 80: return ('偏热', '参与面扩散且成交额跟随')
+    if t < 65:
+        return ('中性偏热', '参与面尚可，成交额开始向上涨组倾斜' if g is None or g >= 0
+                else '参与面尚可，但成交额未向上涨组倾斜')
+    if t < 80:
+        return ('偏热', '参与面扩散且成交额跟随' if g is None or g >= 0
+                else '参与面扩散，但成交额未跟上')
     return ('过热', '广度与成交同时极端，通常对应情绪高位')
 
-label, label_desc = temp_label(total_temp)
+
+label, label_desc = temp_label(total_temp, g)
 
 FUT_SUM = {}
 for _k, _v in FUT_LAST.items():
