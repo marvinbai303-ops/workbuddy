@@ -147,7 +147,10 @@ _h3 = ('广度单日反转' if _p_chg >= 20 else '广度回升' if _p_chg >= 5
        else '广度仍在收缩' if _p_now < 40 else '广度持稳')
 _mcl_prev = D['series']['mcl'][-2][1]
 if S['mcl_last'] >= 0:
-    _mcl_note = 'MCL 为正，参与面动量尚可。'
+    _mcl_drop = S['mcl_last'] - _mcl_prev
+    _mcl_note = ('MCL 为正，参与面动量尚可。' if _mcl_drop > -100 else
+                 f'MCL 虽仍为正（{num(S["mcl_last"])}），但单日回落 {abs(_mcl_drop):.0f}，'
+                 '广度动量已明显转弱，正读数更多是前期高位的余温。')
 elif S['mcl_last'] > _mcl_prev:
     _mcl_chg = S['mcl_last'] - _mcl_prev
     _mcl_note = (f'MCL 仍为负，但较前值 {num(_mcl_prev)} 回升 {_mcl_chg:+.0f}，'
