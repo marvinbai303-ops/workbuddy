@@ -158,7 +158,10 @@ elif S['mcl_last'] > _mcl_prev:
                     else '恶化速度放缓；')
                  + '广度 EMA19 仍在 EMA39 下方，趋势层未确认修复。')
 else:
-    _mcl_note = 'MCL 从正转负后继续走低，参与面动量未修复。'
+    _mcl_fall = S['mcl_last'] - _mcl_prev
+    _mcl_note = (f'MCL 由正转负（单日 {num(_mcl_fall, 0, sign=True)}），参与面动量刚刚失守，'
+                 '广度 EMA19 下穿 EMA39 需再观察一日。' if _mcl_prev >= 0 else
+                 f'MCL 为负且较前值继续走低（单日 {num(_mcl_fall, 0, sign=True)}），参与面动量未修复。')
 
 CONCL = f'''<section class="concl">
   <div class="concl-i"><span>01</span><p><b>温度 {T['total']:.0f}，落在“{T['label']}”。</b>两个模块的时点不同：广度取 {ASOF} 收盘（涨家占比分位 {T['pct_p']:.0f}、MCL 分位 {T['pct_mcl']:.0f}），成交分布取 <b>{CUR_L}</b>（{CUR['kind'] == 'noon' and '午盘' or '日终'}口径）。{_TIME_NOTE}</p></div>
@@ -205,12 +208,15 @@ def _fut_dir_sentence():
     elif len(lo) == 3:
         tail = '三者分位同时贴近 0＝贴水处在一年最深区间，对冲需求仍在加码。'
     else:
-        tail = 'IC/IM 的贴水历来比 IF 深，因为中性策略与雪球等产品的对冲盘集中在中小盘。'
+        _dk = min(ks, key=lambda k: D['fut'][k]['ann'])
+        tail = (f'{_dk} 的年化贴水在三品种中最深（{D["fut"][_dk]["ann"]:.2f}%），'
+                '其余品种分位居中，既未到一年极端、也未回到升水；'
+                '分化通常来自对冲盘在品种间的挪仓，而非整体情绪转向。')
     return f'{head}；分位 {pcts}（0＝一年来贴水最深、100＝升水最极端）。{tail}'
 
 CARDS = [
  ('MCL 麦克连摆','100','公式与原始定义一致',
-  (num(PREV['mcl']) if PREV else num(S["mcl_last"])), '午盘预览' if PREV else '分位',
+  (num(PREV['mcl']) if PREV else num(S["mcl_last"])), '基准收盘' if PREV else '分位',
   (num(S["mcl_last"]) if PREV else f'{T["pct_mcl"]:.0f}'), '#b3372c',
   (f'11:30 一步递推（基准 {PREV["base_date"]} 收盘 {num(PREV["base_mcl"])}）；收盘后以实际收盘重算。') if PREV
   else f'{ASOF} 收盘值。'),
@@ -316,7 +322,7 @@ S_MCL = f'''<section class="sec ind" id="s2">{s_head('01','MCL 麦克连摆','10
   <div><h4>怎么用 · 边界</h4><ul>
     <li>只回答“广度动量往哪个方向走、有没有拐”，不单独当买卖信号。</li>
     <li>与涨家占比配对：<b>p 定水平，MCL 定方向</b>。两者同时走弱才是广度实质性恶化。</li>
-    <li>含 ST 池与剔 ST 的 TRIN/额价差不是同一个股票池，<b>不能互相校验</b>，也别把两条序列拼起来。</li>
+    <li>MCL 与 p/q/TRIN/额价差自 2026-11-19 起<b>同为含 ST 单池</b>，可互相反算；但 11-19 之前的旧读数属另一口径，只比方向、不做数值对齐。</li>
     <li>初始化与预热是工程约定，原始口径未说明；页面上的“37%”是历史分位，不是 MCL=37。</li>
   </ul></div>
 </div></section>'''
