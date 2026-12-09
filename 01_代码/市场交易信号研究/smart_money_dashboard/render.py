@@ -69,6 +69,13 @@ CR = {k: v for k, v in D['size']['cr'].items()}
 def temp_color(t):
     return '#1f6b52' if t < 20 else '#3c8f6e' if t < 35 else '#5c7f96' if t < 50 else '#c08b3e' if t < 65 else '#c85f2e' if t < 80 else '#b3372c'
 TC = temp_color(T['total'])
+
+def _band_of(v):
+    return ('冰点' if v < 20 else '偏冷' if v < 35 else '中性偏冷' if v < 50
+            else '中性偏热' if v < 65 else '偏热' if v < 80 else '过热')
+# 温度显示：四舍五入后若跨出所属档位（如 64.8→65 但仍在「中性偏热」），保留一位小数，避免读数与档位自相矛盾
+_T_DISP = (f"{T['total']:.0f}" if _band_of(round(T['total'])) == T['label']
+           else f"{T['total']:.1f}")
 P20TXT = '—' if T['pct_p20'] is None else f"{T['pct_p20']:.0f}"   # 均线广度尚未积累够窗口时为 —
 
 # VW-MACD 柱体方向随数据走：正柱讲「衰减」，负柱讲「重新走弱」，不得写死
@@ -77,7 +84,10 @@ _VW_STREAK = S['vw_hist_streak']
 _VW_WEEK_NEG = SER['vww_hist'][-1][1] < 0
 _VW_NOTE = (f'日线柱连 {_VW_STREAK} 日为正、跌势动能衰减' if _VWH > 0
             else f'日线柱连 {_VW_STREAK} 日转负、动能重新走弱')
-_VW_NOTE += f'；DIF/DEA 仍在零轴下，{"周线柱仍为负" if _VW_WEEK_NEG else "周线柱已转正"}。'
+_ZEROTXT = ('DIF/DEA 仍在零轴下' if S['vw_dif_last'] < 0 and S['vw_dea_last'] < 0
+            else 'DIF/DEA 已回到零轴上方' if S['vw_dif_last'] > 0 and S['vw_dea_last'] > 0
+            else 'DIF/DEA 分居零轴两侧')
+_VW_NOTE += f'；{_ZEROTXT}，{"周线柱仍为负" if _VW_WEEK_NEG else "周线柱已转正"}。'
 _VW_BULLET = (f'日线柱已连续 {_VW_STREAK} 日为正、读到 {num(_VWH,1,True)}（分位 {S["vw_hist_pct"]:.0f}），下跌动能在衰减。'
               if _VWH > 0 else
               f'日线柱已连续 {_VW_STREAK} 日落在零轴下方、读到 {num(_VWH,1,True)}（分位 {S["vw_hist_pct"]:.0f}），前一日的正柱未能延续，动能重新走弱。')
@@ -125,7 +135,7 @@ HERO = f'''
     </div>
     <div class="mktline">两市合计成交额 <b>{AMT["amt"]/1e12:.2f} 万亿</b>
       <span>沪深京口径 · {AMT["date"][5:]} 收盘 · 较 20 日均额 {(lambda v: ('+' if v > 0 else '−') + f'{abs(v):.1f}')(100*(AMT["amt"]/AMT["ma20"]-1))}%</span></div>
-    <div class="hero-big" style="color:{TC}">{T['total']:.0f}<span>分</span></div>
+    <div class="hero-big" style="color:{TC}">{_T_DISP}<span>分</span></div>
     <p class="hero-desc">{T['desc']}。由两个等权模块合成：<b>参与面</b>（广度）× <b>成交分布</b>（资金）。
     广度温度自本轮起改为三分项等权（涨家占比分位 / MCL 分位 / P20 分位）；两分项的旧口径为 <b>{T['breadth_v1']:.0f}</b>，可对照。</p>
     <div class="hero-axes">
@@ -148,9 +158,18 @@ _h3 = ('广度单日反转' if _p_chg >= 20 else '广度回升' if _p_chg >= 5
 _mcl_prev = D['series']['mcl'][-2][1]
 if S['mcl_last'] >= 0:
     _mcl_drop = S['mcl_last'] - _mcl_prev
-    _mcl_note = ('MCL 为正，参与面动量尚可。' if _mcl_drop > -100 else
-                 f'MCL 虽仍为正（{num(S["mcl_last"])}），但单日回落 {abs(_mcl_drop):.0f}，'
-                 '广度动量已明显转弱，正读数更多是前期高位的余温。')
+    if _mcl_prev < 0:
+        _mcl_note = (f'MCL 由负转正（{num(_mcl_prev)} → {num(S["mcl_last"])}，单日 {num(_mcl_drop, 0, True)}），'
+                     + ('单日扩张为本轮最大级别，广度动量拐点已现；但一日反转不足以确认趋势，需看能否连续为正。'
+                        if _mcl_drop >= 100 else '广度动量刚越过零轴，趋势层尚未确认。'))
+    elif _mcl_drop >= 100:
+        _mcl_note = (f'MCL 单日跳升 {num(_mcl_drop, 0, True)} 至 {num(S["mcl_last"])}，'
+                     '广度动量快速累积，注意这种斜率难以持续。')
+    elif _mcl_drop > -100:
+        _mcl_note = 'MCL 为正，参与面动量尚可。'
+    else:
+        _mcl_note = (f'MCL 虽仍为正（{num(S["mcl_last"])}），但单日回落 {abs(_mcl_drop):.0f}，'
+                     '广度动量已明显转弱，正读数更多是前期高位的余温。')
 elif S['mcl_last'] > _mcl_prev:
     _mcl_chg = S['mcl_last'] - _mcl_prev
     _mcl_note = (f'MCL 仍为负，但较前值 {num(_mcl_prev)} 回升 {_mcl_chg:+.0f}，'
@@ -164,7 +183,7 @@ else:
                  f'MCL 为负且较前值继续走低（单日 {num(_mcl_fall, 0, sign=True)}），参与面动量未修复。')
 
 CONCL = f'''<section class="concl">
-  <div class="concl-i"><span>01</span><p><b>温度 {T['total']:.0f}，落在“{T['label']}”。</b>两个模块的时点不同：广度取 {ASOF} 收盘（涨家占比分位 {T['pct_p']:.0f}、MCL 分位 {T['pct_mcl']:.0f}），成交分布取 <b>{CUR_L}</b>（{CUR['kind'] == 'noon' and '午盘' or '日终'}口径）。{_TIME_NOTE}</p></div>
+  <div class="concl-i"><span>01</span><p><b>温度 {_T_DISP}，落在“{T['label']}”。</b>两个模块的时点不同：广度取 {ASOF} 收盘（涨家占比分位 {T['pct_p']:.0f}、MCL 分位 {T['pct_mcl']:.0f}），成交分布取 <b>{CUR_L}</b>（{CUR['kind'] == 'noon' and '午盘' or '日终'}口径）。{_TIME_NOTE}</p></div>
   <div class="concl-i"><span>02</span><p><b>{CUR_L} 的成交分布：{quadrant(CUR['p'], CUR['G'])[0]}。</b>涨家占比 {CUR['p']:.1f}%、涨额占比 {CUR['q']:.1f}%、额价差 {CUR['G']:+.2f}pp、成交额 TRIN {CUR['trin_e']:.2f}。{quadrant(CUR['p'], CUR['G'])[1]}；判断标准是成交额份额有没有跟上家数份额。</p></div>
   <div class="concl-i"><span>03</span><p><b>{_h3}：{ASOF} 收盘涨家占比 {_p_now:.1f}%（前值 {_p_prev:.1f}%，{_p_chg:+.1f}pp）、MCL {num(S['mcl_last'])}{('（午盘预览 ' + num(PREV['mcl']) + '）') if PREV else ''}。</b>{_mcl_note}结构层更慢：{MA['last_date']} 站上 MA20 的只有 <b>{P20['pct']:.1f}%</b>、MA250 之上 <b>{P250['pct']:.1f}%</b>。单日极值不可外推——近 {len(D['series']['p_series'])} 日涨家占比单日平均变动 27pp，必须配 20 日均值读。</p></div>
 </section>'''
@@ -450,7 +469,7 @@ S_VW = f'''<section class="sec ind" id="s6">{s_head('05','VW-MACD（沪深300）
   <div><h4>公式与口径</h4>{formula(['VWMA_n = Σ(C×V) / ΣV   (最近 n 根K线)','DIF = VWMA12 − VWMA26','DEA = EMA9(DIF)','柱  = 2 × (DIF − DEA)'])}
   <p>原始公式 <code>VC1:=SUM(C*V,SHORT)/SUM(V,SHORT);</code>，参数 12/26/9。标的为<b>沪深300 000300.SH</b>：日线取自 iFinD 指数日线 2025-03-03 起共 417 根，多取的部分用于 EMA 预热；收盘与 Wind 逐日核对一致。26 根之前的 DIF 留空，DEA 自首个有效 DIF 起算。</p></div>
   <div><h4>怎么读</h4><ul>
-    <li><b>零轴</b>定多空基调：DIF {num(S["vw_dif_last"],1)}、DEA {num(S["vw_dea_last"],1)} 同时在零轴下方，中期仍是弱势结构。</li>
+    <li><b>零轴</b>定多空基调：DIF {num(S["vw_dif_last"],1)}、DEA {num(S["vw_dea_last"],1)} {_ZEROTXT}，{'中期仍是弱势结构' if S['vw_dif_last'] < 0 and S['vw_dea_last'] < 0 else '中期结构已转强' if S['vw_dif_last'] > 0 and S['vw_dea_last'] > 0 else '中期结构处在多空交界'}。</li>
     <li><b>柱体</b>定动能方向：{_VW_BULLET}</li>
     <li><b>级别要一致</b>：周线 DIF {num(S["vw_week_dif"],1)}、柱 {num(S["vw_week_last"],1)}；最近四根周柱为 {' / '.join(num(x[1],0) for x in SER['vww_hist'][-4:])}，{'仍未转正' if SER['vww_hist'][-1][1] < 0 else '已转正'}。<b>{'日线修复没有传导到周线。' if SER['vww_hist'][-1][1] < 0 else '周线与日线同向。'}</b></li>
     <li>价格新高而 DIF 不新高＝量价背离，这才是它相对普通 MACD 的信息量所在。</li>
