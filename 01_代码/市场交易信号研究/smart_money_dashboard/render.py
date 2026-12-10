@@ -193,19 +193,46 @@ def _fut_word(v):
     return '升水' if v > 0 else ('贴水' if v < 0 else '平水')
 
 
+# 主力合约剩余自然日不足 10 日时不做年化（分母太小会把基差点数放大成假信号），
+# 此时 CSV 的 ann_pct / pct_rank 为空，compute 出来的 ann / pct 为 None。
+# 2026-12-09 首次触发：IF/IC/IM 均剩 9 日。所有展示位必须能降级，不能直接 format(None)。
+def _fut_ann_ok(k):
+    return D['fut'][k]['ann'] is not None
+
+
+def _fut_ann_txt(k, digits=1, tag='i'):
+    """卡片/KPI 用的年化显示值；不可年化时退到当月基差率，并保持同样的小数位。"""
+    m = D['fut'][k]
+    if m['ann'] is not None:
+        return f'{m["ann"]:+.{digits}f}' + (f'<{tag}>%</{tag}>' if tag else '%')
+    return f'{m["rate"]:+.{digits + 1}f}' + (f'<{tag}>%</{tag}>' if tag else '%')
+
+
+def _fut_pct_txt(k):
+    m = D['fut'][k]
+    return f'{m["pct"]:.0f}' if m['pct'] is not None else '—'
+
+
+def _fut_ann_label(k):
+    """年化不可算时改标“基差率”，避免把当期基差率读成年度化水平。"""
+    return '年化基差' if _fut_ann_ok(k) else '基差率'
+
+
 def _fut_deep_note(limits=10.0):
     """按三品种各自的分位描述贴水深度，不预设三品种同向。"""
     ks = ['IF', 'IC', 'IM']
-    deep = [k for k in ks if D['fut'][k]['pct'] <= limits]
+    if not any(D['fut'][k]['pct'] is not None for k in ks):
+        return '主力合约距到期不足 10 个自然日，年化与 200 日分位本期不计算，只读基差方向与幅度。'
+    deep = [k for k in ks if D['fut'][k]['pct'] is not None and D['fut'][k]['pct'] <= limits]
     rest = [k for k in ks if k not in deep]
     if not deep:
-        hi = [k for k in ks if D['fut'][k]['pct'] >= 90]
+        hi = [k for k in ks if D['fut'][k]['pct'] is not None and D['fut'][k]['pct'] >= 90]
         if hi:
             return f'三品种分位均未进入一年最深 {limits:.0f}%；{"/".join(hi)} 反而贴近 100，贴水已被抹平。'
         return f'三品种分位均未进入一年最深 {limits:.0f}%。'
     if not rest:
         return f'三品种均处一年最深 {limits:.0f}% 区间。'
-    rest_txt = '、'.join('{:.0f}'.format(D['fut'][k]['pct']) for k in rest)
+    rest_txt = '、'.join(_fut_pct_txt(k) for k in rest)
     return '{deep} 处一年最深 {lim:.0f}% 区间；{rest} 分位 {rt}，基差相对居中。'.format(
         deep='/'.join(deep), lim=limits, rest='/'.join(rest), rt=rest_txt)
 
@@ -217,20 +244,28 @@ def _fut_dir_sentence():
     for k in ks:
         f = D['fut'][k]
         parts.append(f'{k} {_fut_word(f["basis"])} {abs(f["basis"]):.1f} 点')
-    pcts = '、'.join('{k} {p:.0f}'.format(k=k, p=D['fut'][k]['pct']) for k in ks)
     head = '、'.join(parts)
-    hi = [k for k in ks if D['fut'][k]['pct'] >= 90]
-    lo = [k for k in ks if D['fut'][k]['pct'] <= 10]
+    if not any(D['fut'][k]['pct'] is not None for k in ks):
+        return (f'{head}，三品种均为{_fut_word(D["fut"]["IF"]["basis"])}。'
+                '主力合约剩余自然日不足 10 日，年化口径不适用，本期不给分位；'
+                '贴近到期时的基差点数受交割收敛驱动，不能与季月合约的深度直接比。')
+    pcts = '、'.join('{k} {p}'.format(k=k, p=_fut_pct_txt(k)) for k in ks)
+    hi = [k for k in ks if D['fut'][k]['pct'] is not None and D['fut'][k]['pct'] >= 90]
+    lo = [k for k in ks if D['fut'][k]['pct'] is not None and D['fut'][k]['pct'] <= 10]
     if hi:
         tail = (f'{"/".join(hi)} 分位逼近 100＝过去一年最深的贴水已被抹平，'
                 f'对冲盘退潮快于价格修复，这种位置通常出现在逼空或套保集中平仓之后。')
     elif len(lo) == 3:
         tail = '三者分位同时贴近 0＝贴水处在一年最深区间，对冲需求仍在加码。'
     else:
-        _dk = min(ks, key=lambda k: D['fut'][k]['ann'])
-        tail = (f'{_dk} 的年化贴水在三品种中最深（{D["fut"][_dk]["ann"]:.2f}%），'
-                '其余品种分位居中，既未到一年极端、也未回到升水；'
-                '分化通常来自对冲盘在品种间的挪仓，而非整体情绪转向。')
+        _ok = [k for k in ks if D['fut'][k]['ann'] is not None]
+        if not _ok:
+            tail = '年化口径本期缺席，只以分位读相对位置。'
+        else:
+            _dk = min(_ok, key=lambda k: D['fut'][k]['ann'])
+            tail = (f'{_dk} 的年化贴水在三品种中最深（{D["fut"][_dk]["ann"]:.2f}%），'
+                    '其余品种分位居中，既未到一年极端、也未回到升水；'
+                    '分化通常来自对冲盘在品种间的挪仓，而非整体情绪转向。')
     return f'{head}；分位 {pcts}（0＝一年来贴水最深、100＝升水最极端）。{tail}'
 
 CARDS = [
@@ -244,7 +279,7 @@ CARDS = [
  ('成交额 TRIN','95','量版原式＋金额口径',f'{CUR["trin_e"]:.3f}','倍数',f'{1/CUR["trin_e"]:.2f}×','#1f6b52',f'上涨组平均成交额是下跌组的 {1/CUR["trin_e"]:.2f} 倍。'),
  ('额价差 G','90','终端输出确认',f'{CUR["G"]:+.2f}<i>pp</i>','占上限',f'{100*CUR["G"]/T["g_max"]:.0f}%','#c08b3e',f'q−p；占该 p 下理论上限的 {100*CUR["G"]/T["g_max"]:.0f}%。'),
  ('VW-MACD（沪深300）','100',f'参数 12/26/9 · {SER["vw_close"][-1][0][5:]} 收盘',num(S["vw_hist_last"],1,True),'柱体分位',f'{S["vw_hist_pct"]:.0f}','#c08b3e',_VW_NOTE),
- ('IF 年化基差','100',f'主力合约 · 200日分位 · {D["fut"]["IF"]["date"][5:]} 收盘',f'{D["fut"]["IF"]["ann"]:+.1f}<i>%</i>','分位',f'{D["fut"]["IF"]["pct"]:.0f}','#31556e',f'{_fut_word(D["fut"]["IF"]["basis"])} {abs(D["fut"]["IF"]["basis"]):.1f} 点；IC {D["fut"]["IC"]["ann"]:+.1f}%（分位 {D["fut"]["IC"]["pct"]:.0f}）、IM {D["fut"]["IM"]["ann"]:+.1f}%（分位 {D["fut"]["IM"]["pct"]:.0f}）。' + _fut_deep_note()),
+ ('IF '+_fut_ann_label('IF'),'100',f'主力合约 · {("200日分位" if _fut_ann_ok("IF") else "不足10日不年化")} · {D["fut"]["IF"]["date"][5:]} 收盘',_fut_ann_txt('IF'),'分位',_fut_pct_txt('IF'),'#31556e',f'{_fut_word(D["fut"]["IF"]["basis"])} {abs(D["fut"]["IF"]["basis"]):.1f} 点；IC {_fut_ann_txt("IC",1,None)}（分位 {_fut_pct_txt("IC")}）、IM {_fut_ann_txt("IM",1,None)}（分位 {_fut_pct_txt("IM")}）。' + _fut_deep_note()),
  ('三只宽基 ETF / MA20','100','指定三只代码',f'{S["etf_ratio_last"]:.2f}','分位',f'{S["etf_ratio_pct"]:.0f}','#3c8f6e',(f'合计额 {D["series"]["etf_amt"][-1][1]:.0f} 亿，为 20 日均额的 {S["etf_ratio_last"]:.2f} 倍；' + ('宽基无增量，不能证明“国家队”。' if S["etf_ratio_last"] < 1 else '宽基放量，但仍推不出资金身份。'))),
  ('换手率&gt;5% 占比','75','定义可数学化',f'{TRJ["pct"]:.2f}<i>%</i>','分位',f'{TRJ["pct_rank"]:.0f}','#b3372c',f'{TRJ["date"][5:]} 收盘 {TRJ["n5"]:,}/{TRJ["nb"]:,}；20 日均值 {_tr_ma}。'),
 ]
@@ -485,7 +520,9 @@ S_VW = f'''<section class="sec ind" id="s6">{s_head('05','VW-MACD（沪深300）
 # ---------------------------------------------------------------- 期货基差
 FUT = D['fut']
 FIF, FIC, FIM = FUT['IF'], FUT['IC'], FUT['IM']
-_fut_avg_pct = (FIF['pct'] + FIC['pct'] + FIM['pct']) / 3
+_fut_pct_vals = [FIF['pct'], FIC['pct'], FIM['pct']]
+_fut_avg_pct = (sum(_fut_pct_vals) / len(_fut_pct_vals)) if all(v is not None for v in _fut_pct_vals) else None
+_fut_no_ann = not all(_fut_ann_ok(k) for k in ('IF', 'IC', 'IM'))
 
 
 def _fut_row(tag, m, ref=None):
@@ -493,12 +530,15 @@ def _fut_row(tag, m, ref=None):
     _ref = ref or D['meta']['asof']
     _tag = tag if m['date'] == _ref else (
         f'{tag}<span style="color:#9a8f85;font-weight:400;font-size:11px"> · {m["date"][5:]} 值</span>')
+    _ann = (f'<td class="b {"neg" if m["ann"] < 0 else "pos"}">{m["ann"]:+.2f}%</td>'
+            if m['ann'] is not None else '<td class="b">—<span style="color:#9a8f85;font-size:11px"> 不足10日</span></td>')
+    _pct = f'<td>{m["pct"]:.0f}</td>' if m['pct'] is not None else '<td>—</td>'
+    _chg = f'<td>{m["chg5"]:+.1f}pp</td>' if (m['chg5'] is not None and m['ann'] is not None) else '<td>—</td>'
     return (f'<tr><td class="b">{_tag}</td><td>{m["contract"]}</td><td>{m["days"]}</td>'
             f'<td>{m["fut"]:,.1f}</td><td>{m["idx"]:,.1f}</td>'
             f'<td class="{"neg" if m["basis"] < 0 else "pos"}">{m["basis"]:+.2f}</td>'
             f'<td class="{"neg" if m["rate"] < 0 else "pos"}">{m["rate"]:+.2f}%</td>'
-            f'<td class="b {"neg" if m["ann"] < 0 else "pos"}">{m["ann"]:+.2f}%</td>'
-            f'<td>{m["pct"]:.0f}</td><td>{m["chg5"]:+.1f}pp</td></tr>')
+            f'{_ann}{_pct}{_chg}</tr>')
 
 
 fut_rows = (_fut_row('IF · 沪深300', FIF) + _fut_row('IC · 中证500', FIC)
@@ -511,8 +551,8 @@ _fut_stale_note = (
 ) if _fut_stale else ''
 
 S_FUT = f'''<section class="sec ind" id="s7">{s_head('06','股指期货基差与年化升贴水','100',f'{len(SER["fut_ann_IF"])}个交易日 · IF / IC / IM')}
-{kpi([('IF 年化', f'{FIF["ann"]:+.1f}%', '#31556e'), ('IC 年化', f'{FIC["ann"]:+.1f}%', '#5c7f96'),
-      ('IM 年化', f'{FIM["ann"]:+.1f}%', '#c08b3e'), ('三品种平均分位', f'{_fut_avg_pct:.0f}', '#b3372c')])}
+{kpi([(f'IF {_fut_ann_label("IF")}', _fut_ann_txt('IF',1,None), '#31556e'), (f'IC {_fut_ann_label("IC")}', _fut_ann_txt('IC',1,None), '#5c7f96'),
+      (f'IM {_fut_ann_label("IM")}', _fut_ann_txt('IM',1,None), '#c08b3e'), ('三品种平均分位', (f'{_fut_avg_pct:.0f}' if _fut_avg_pct is not None else '—'), '#b3372c')])}
 <div class="legend"><i class="ln" style="background:#31556e"></i>IF 沪深300<i class="ln" style="background:#5c7f96"></i>IC 中证500<i class="ln" style="background:#c08b3e"></i>IM 中证1000<span class="lg-note">负值＝期货贴水，零轴以上为升水</span></div>
 <div class="chart" id="c-fut" style="height:300px"></div>
 <div class="table-wrap"><table class="tb"><thead><tr><th>品种</th><th>主力合约</th><th>剩余自然日</th><th>期货</th><th>现货</th><th>基差(点)</th><th>基差率</th><th>年化</th><th>200日分位</th><th>5日变化</th></tr></thead>
@@ -524,7 +564,7 @@ S_FUT = f'''<section class="sec ind" id="s7">{s_head('06','股指期货基差与
   <div><h4>怎么读</h4><ul>
     <li><b>负值＝贴水</b>：期货比现货便宜。持有期货到期可少付这部分，本质是空头/对冲方愿意付的“保险费”。</li>
     <li><b>年化</b>把不同到期日拉平：同样是 −50 点，剩 30 天是 −14%/年，剩 90 天只有 −4.7%/年。</li>
-    <li><b>分位</b>看相对位置：当前 IF 的分位是 {FIF["pct"]:.0f}（0＝一年来贴水最深、100＝升水最极端）。{'读数逼近 100，说明过去一年最深的贴水已被抹平，基差修复到极端位置。' if FIF["pct"] >= 90 else ('读数贴近 0，说明贴水比过去一年都极端。' if FIF["pct"] <= 10 else '读数居中，基差处在近一年的常规区间。')}</li>
+    <li><b>分位</b>看相对位置：当前 IF 的分位是 {_fut_pct_txt('IF')}（0＝一年来贴水最深、100＝升水最极端）。{'本期主力合约剩 {d} 个自然日，未做年化也未算分位，分位栏留空。'.format(d=FIF["days"]) if FIF["pct"] is None else ('读数逼近 100，说明过去一年最深的贴水已被抹平，基差修复到极端位置。' if FIF["pct"] >= 90 else ('读数贴近 0，说明贴水比过去一年都极端。' if FIF["pct"] <= 10 else '读数居中，基差处在近一年的常规区间。'))}</li>
     <li>贴水收敛（年化从 −17% 回到 −5%）＝空头平仓或套保盘撤退，常与反弹同步；贴水继续加深＝对冲需求还在加码。</li>
     <li>三个品种背离时看结构：IM 贴水浅于 IC＝资金对小微盘的悲观程度反而更低；反过来 IM 贴水更深，则说明小盘的对冲需求更重。</li>
   </ul></div>
