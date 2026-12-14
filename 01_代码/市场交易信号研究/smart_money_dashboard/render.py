@@ -153,7 +153,9 @@ HERO = f'''
 _p_now = D['series']['p_series'][-1][1]
 _p_prev = D['series']['p_series'][-2][1]
 _p_chg = _p_now - _p_prev
+# 正负两侧阈值必须成对：只写正向分支时，单日 −29pp 仍会落到「持稳」（2026-12-11 实测）。
 _h3 = ('广度单日反转' if _p_chg >= 20 else '广度回升' if _p_chg >= 5
+       else '广度大幅回落' if _p_chg <= -20 else '广度回落' if _p_chg <= -5
        else '广度仍在收缩' if _p_now < 40 else '广度持稳')
 _mcl_prev = D['series']['mcl'][-2][1]
 if S['mcl_last'] >= 0:
@@ -245,8 +247,18 @@ def _fut_dir_sentence():
         f = D['fut'][k]
         parts.append(f'{k} {_fut_word(f["basis"])} {abs(f["basis"]):.1f} 点')
     head = '、'.join(parts)
+    # 汇总句不能直接套 IF 的方向：2026-12-11 出现 IF 贴水、IC/IM 升水的混档。
+    _sgn = [D['fut'][k]['basis'] for k in ks]
+    if all(v > 0 for v in _sgn):
+        _agg = '三品种均为升水'
+    elif all(v < 0 for v in _sgn):
+        _agg = '三品种均为贴水'
+    else:
+        _neg = [k for k in ks if D['fut'][k]['basis'] < 0]
+        _pos = [k for k in ks if D['fut'][k]['basis'] > 0]
+        _agg = '、'.join(_neg) + ' 贴水，' + '、'.join(_pos) + ' 升水，三品种方向分化'
     if not any(D['fut'][k]['pct'] is not None for k in ks):
-        return (f'{head}，三品种均为{_fut_word(D["fut"]["IF"]["basis"])}。'
+        return (f'{head}，{_agg}。'
                 '主力合约剩余自然日不足 10 日，年化口径不适用，本期不给分位；'
                 '贴近到期时的基差点数受交割收敛驱动，不能与季月合约的深度直接比。')
     pcts = '、'.join('{k} {p}'.format(k=k, p=_fut_pct_txt(k)) for k in ks)
