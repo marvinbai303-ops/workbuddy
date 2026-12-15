@@ -32,7 +32,9 @@
   - 该文件名**不是默认路径**（不是 `id_ed25519`），所以 ssh 不会自动使用，必须在仓库本地配置 `core.sshCommand` 显式指定 `-i`。
   - 本机**没有** `~/.ssh/config`。
 - **HTTPS 推送凭证**：本机已装 `gh` CLI 并认证为 `marvinbai303-ops`（scope：gist / read:org / repo / workflow）。走 HTTPS 时可在仓库本地设 `credential.helper = !gh auth git-credential` 免 PAT。
-- `.workbuddy/` 是 WorkBuddy 本地专用数据目录，**永远不提交到 git**。
+- `.workbuddy/` 是 WorkBuddy 本地专用数据目录，**默认不提交到 git**；唯一例外是 `09_WorkBuddy配置/` 下的跨机迁移镜像（账号 profile、实体 skills、各项目 `.workbuddy/memory`），已用 `.gitignore` 例外规则放行。凭据/会话/缓存仍永不提交。
+  - 镜像脚本 `tools/sync_workbuddy_config.py`：profile（~/.workbuddy/user-*，排除 user-display）、skills（仅实体目录，跳过 hithink-finance-* 符号链接）、memory（Documents_Workbuddy 与 WorkBuddy 两工作区项目记忆，排除 Worktrees）。恢复脚本 `tools/restore_workbuddy_config.sh`。
+  - 不同步：auth/keyblob/connectors/security/storage、binaries(1.4G)/app/plugins(270M)/extensions、cache/logs/traces/blobs/file-history、projects(388M) 与 workspace/sessions(147M) 会话记录、workbuddy.db。
 
 ## 用户业务背景
 
