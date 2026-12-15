@@ -235,7 +235,7 @@ def main() -> int:
     # ---- 3) memory ----
     for label, root, skip in (
         ("Documents_Workbuddy", os.path.abspath(args.docs), ("08_活跃工作区", "09_WorkBuddy配置")),
-        ("WorkBuddy", os.path.abspath(args.workbuddy), ()),
+        ("WorkBuddy", os.path.abspath(args.workbuddy), ("Worktrees",)),  # Worktrees 为 git worktree 副本，沿用 .gitignore 排除
     ):
         s = new_stats(); exp = set()
         if not os.path.isdir(root):
