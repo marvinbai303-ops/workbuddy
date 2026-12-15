@@ -545,7 +545,9 @@ def _fut_row(tag, m, ref=None):
     _ann = (f'<td class="b {"neg" if m["ann"] < 0 else "pos"}">{m["ann"]:+.2f}%</td>'
             if m['ann'] is not None else '<td class="b">—<span style="color:#9a8f85;font-size:11px"> 不足10日</span></td>')
     _pct = f'<td>{m["pct"]:.0f}</td>' if m['pct'] is not None else '<td>—</td>'
-    _chg = f'<td>{m["chg5"]:+.1f}pp</td>' if (m['chg5'] is not None and m['ann'] is not None) else '<td>—</td>'
+    _chg = ('<td>换月<span style="color:#9a8f85;font-size:11px"> 跨合约不可比</span></td>'
+            if (m.get('chg5_rolled') and m['chg5'] is not None and m['ann'] is not None)
+            else (f'<td>{m["chg5"]:+.1f}pp</td>' if (m['chg5'] is not None and m['ann'] is not None) else '<td>—</td>'))
     return (f'<tr><td class="b">{_tag}</td><td>{m["contract"]}</td><td>{m["days"]}</td>'
             f'<td>{m["fut"]:,.1f}</td><td>{m["idx"]:,.1f}</td>'
             f'<td class="{"neg" if m["basis"] < 0 else "pos"}">{m["basis"]:+.2f}</td>'
@@ -562,6 +564,13 @@ _fut_stale_note = (
     + '、'.join(_fut_stale) + ' 的有效报价，该品种沿用上一交易日收盘值，未视作已更新。</span>'
 ) if _fut_stale else ''
 
+_fut_rolled = [k for k, v in D['fut'].items() if v and v.get('chg5_rolled')]
+_fut_roll_note = (
+    '<span style="color:#9a8f85">主力当日换月（'
+    + '、'.join(f'{k} → {D["fut"][k]["contract"]}' for k in _fut_rolled)
+    + '）：表内「5日变化」两端分属不同合约，不显示差值，年化的水平变化不等于基差走阔或收窄。</span>'
+) if _fut_rolled else ''
+
 S_FUT = f'''<section class="sec ind" id="s7">{s_head('06','股指期货基差与年化升贴水','100',f'{len(SER["fut_ann_IF"])}个交易日 · IF / IC / IM')}
 {kpi([(f'IF {_fut_ann_label("IF")}', _fut_ann_txt('IF',1,None), '#31556e'), (f'IC {_fut_ann_label("IC")}', _fut_ann_txt('IC',1,None), '#5c7f96'),
       (f'IM {_fut_ann_label("IM")}', _fut_ann_txt('IM',1,None), '#c08b3e'), ('三品种平均分位', (f'{_fut_avg_pct:.0f}' if _fut_avg_pct is not None else '—'), '#b3372c')])}
@@ -569,7 +578,7 @@ S_FUT = f'''<section class="sec ind" id="s7">{s_head('06','股指期货基差与
 <div class="chart" id="c-fut" style="height:300px"></div>
 <div class="table-wrap"><table class="tb"><thead><tr><th>品种</th><th>主力合约</th><th>剩余自然日</th><th>期货</th><th>现货</th><th>基差(点)</th><th>基差率</th><th>年化</th><th>200日分位</th><th>5日变化</th></tr></thead>
 <tbody>{fut_rows}</tbody></table></div>
-<p class="cap">{_fut_dir_sentence()}<b>三个品种之间的相对高低比绝对水平更有信息量</b>。{_fut_stale_note}</p>
+<p class="cap">{_fut_dir_sentence()}<b>三个品种之间的相对高低比绝对水平更有信息量</b>。{_fut_roll_note}{_fut_stale_note}</p>
 <div class="cols">
   <div><h4>公式与口径</h4>{formula(['基差(点)   = 期货主力收盘 − 指数收盘','基差率     = 基差 ÷ 指数收盘','年化基差率 = 基差率 × 365 ÷ 剩余自然日','分位       = 过去 200 个交易日的中位秩','主力       = 当日成交量最大、且剩余 5–130 日的合约'])}
   <p>年化用<b>自然日 365</b>，不是交易日 250；分母是“到期日 − 当日”的自然日差。期货取日线收盘，现货取同日指数收盘。剩余自然日不足 10 日的合约不做年化：分母太小时，同样的基差点数会被放大成几倍的假信号。</p></div>

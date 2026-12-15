@@ -461,11 +461,14 @@ for _k, _v in FUT_LAST.items():
         FUT_SUM[_k] = None
         continue
     _vals = [x['ann'] for x in FUT[_k] if x['ann'] is not None]
+    # 5日变化是否跨主力换月：换月后两端年化分属不同合约，差值不可当趋势读（2026-12-14 首次触发）
+    _sec = [x for x in FUT[_k] if x['ann'] is not None]
+    _rolled = not (len(_sec) > 6 and _sec[-6]['contract'] == _sec[-1]['contract'])
     FUT_SUM[_k] = {
         'date': _v['date'], 'contract': _v['contract'], 'days': _v['days'],
         'fut': _v['fut'], 'idx': _v['idx'], 'basis': _v['basis'], 'rate': _v['rate'],
         'ann': _v['ann'], 'pct': _v['pct'],
-        'chg5': fut_chg(_k, 5), 'chg20': fut_chg(_k, 20),
+        'chg5': fut_chg(_k, 5), 'chg20': fut_chg(_k, 20), 'chg5_rolled': _rolled,
         'min': min(_vals), 'max': max(_vals),
         'neg_share': 100.0 * sum(1 for x in _vals if x < 0) / len(_vals),
     }
