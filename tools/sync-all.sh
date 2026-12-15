@@ -23,12 +23,19 @@ echo "=== WorkBuddy 同步  $(date '+%Y-%m-%d %H:%M:%S') ==="
 echo "仓库: $REPO"
 echo
 
-# ---------- 0. 镜像活跃工作区 ----------
+# ---------- 0. 镜像活跃工作区与个人配置 ----------
 echo "--- 镜像活跃工作区（~/WorkBuddy -> 08_活跃工作区）---"
 if [ -d "$HOME/WorkBuddy" ] && [ -f tools/sync_workbuddy_workspace.py ]; then
   python3 tools/sync_workbuddy_workspace.py 2>&1 | sed 's/^/    /'
 else
   echo "    ~/WorkBuddy 或镜像脚本不存在，跳过"
+fi
+echo
+echo "--- 镜像个人配置与记忆（~/.workbuddy + 两工作区 memory -> 09_WorkBuddy配置）---"
+if [ -d "$HOME/.workbuddy" ] && [ -f tools/sync_workbuddy_config.py ]; then
+  python3 tools/sync_workbuddy_config.py 2>&1 | sed 's/^/    /'
+else
+  echo "    ~/.workbuddy 或配置镜像脚本不存在，跳过"
 fi
 echo
 

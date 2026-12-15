@@ -1,0 +1,13 @@
+{
+  "name": "生物医药临床试验管线监控",
+  "installedAt": 1791694761913,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2102768549793116160",
+  "pay_mode": 0,
+  "description_zh": "为任意公司搭建临床试验管线监控：按次输出六类分类结构化报告，或生成周度自动化监控任务与监控工作台。",
+  "description_en": "Set up clinical-trial pipeline monitoring for any company: one-off classified reports, recurring weekly automation, and an interactive monitoring dashboard.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/2bfcad91-68c8-4fcd-9d2a-87dc1e2d4853/0072352a-c36a-4c56-ad27-e3572578471a.png",
+  "iconLocalPath": "/Users/yangguang/.workbuddy/skills/biotech-clinical-monitor/_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/2bfcad91-68c8-4fcd-9d2a-87dc1e2d4853/0072352a-c36a-4c56-ad27-e3572578471a.png"
+}

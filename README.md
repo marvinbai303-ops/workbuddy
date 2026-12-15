@@ -26,6 +26,7 @@
 | `06_报告与图表/` | 最终 HTML/PNG/Excel 成果 |
 | `07_中间产物/`（不入库） | 抽帧、拼图等派生物，2.1GB，本地保留 |
 | `08_活跃工作区/` | `~/WorkBuddy` 活跃工作区的硬链接镜像（`spaces/`、`2026-xx-xx-*` 会话目录、`etf_rotation`、`industry_thermometer`、`tech_brief` 等） |
+| `09_WorkBuddy配置/` | `~/.workbuddy` 可迁移配置的硬链接镜像：`profile/`（账号资料）、`skills/`（实体技能）、`memory/`（两个工作区各项目 `.workbuddy/memory` 项目记忆） |
 | `tools/` | 同步与恢复脚本 |
 
 ### 不入库的内容（git 无法承载或按约定本地保留）
@@ -33,7 +34,10 @@
 - `04_视频/`：视频素材，单文件与总量均超出托管限制
 - `07_中间产物/`：视频抽帧、总览拼图等可再生成的派生数据
 - `03_数据源/douyin_research/formula_audit/`：抽帧与 OCR 派生数据
-- `.workbuddy/`：WorkBuddy 本地专用数据（会话、记忆、凭据、缓存），按约定永不提交
+- `~/.workbuddy` 中的账号凭据与运行数据（`auth/`、`keyblob`、`connectors/`、`security/`、
+  `binaries/`、`app/`、`plugins/`、`cache/`、`logs/`、`traces/`、`projects/` 会话记录、
+  `workspace/sessions/`、`workbuddy.db` 等）不随仓库同步；只需同步的 `profile` / `skills` / `memory`
+  已镜像到 `09_WorkBuddy配置/`（详见该目录 `_说明.md`）
 - `.DS_Store`、`__pycache__`、`*.pyc`、Office 临时锁文件
 
 ## 日常同步（当前电脑）
@@ -47,7 +51,7 @@ cd ~/Documents/Workbuddy
 bash tools/sync-all.sh
 ```
 
-脚本流程：镜像 `~/WorkBuddy` → `08_活跃工作区/`（硬链接，不占额外磁盘）→ 提交本地改动 →
+脚本流程：镜像 `~/WorkBuddy` → `08_活跃工作区/`、镜像 `~/.workbuddy` 配置/技能/项目记忆 → `09_WorkBuddy配置/`（均为硬链接，不占额外磁盘）→ 提交本地改动 →
 拉取（任一远端成功即可）→ 推送全部远端 → 回读远程哈希校验。**任何情况都不强推**。
 
 退出码：`0` 全部成功；`1` 拉取失败或所有远端不可达；`2` 所有远端推送失败；`3` 部分远端失败或校验不一致。
@@ -67,6 +71,10 @@ git clone https://gitee.com/marvinbai/workbuddy.git ~/Documents/Workbuddy
 cd ~/Documents/Workbuddy
 bash tools/restore_workbuddy_workspace.sh          # 只补齐缺失文件
 # bash tools/restore_workbuddy_workspace.sh --force  # 强制覆盖同名文件
+
+# 2b. 恢复个人配置：账号资料、技能、两个工作区的项目记忆
+bash tools/restore_workbuddy_config.sh
+# bash tools/restore_workbuddy_config.sh --force  # 强制覆盖同名文件
 
 # 3. 配置第二云端（推荐：Gitee 为 origin，再加 GitHub 为 github 远端）
 git remote rename origin gitee
