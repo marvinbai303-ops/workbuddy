@@ -9,6 +9,9 @@ __pycache__/
 
 # ===== WorkBuddy 自身数据目录（本地专用，不同步到仓库）=====
 .workbuddy/
+# 例外：09_WorkBuddy配置/ 是跨电脑迁移用的镜像，其中的项目记忆(.workbuddy/memory)需要入库
+!09_WorkBuddy配置/memory/**/.workbuddy/
+!09_WorkBuddy配置/memory/**/.workbuddy/**
 
 # ===== 大体积资产与派生中间物（本地保留，不入库）=====
 # 视频素材：3.0GB，超出 GitHub 单文件 100MB 限制
