@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-15",
+ "B1": {
+  "date": "2026-12",
+  "market_cap_ths_yi": 1154299.9077,
+  "market_cap_nov_yi": 1176756.2719,
+  "gdp_2026Q3_yi": 375367.2,
+  "gdp_ttm_yi": 1458982.4999999998,
+  "gdp_ytd_yi": 1071071.2,
+  "ratio_vs_latest_quarter_pct": 307.5,
+  "ratio_vs_ttm_pct": 79.1,
+  "ratio_vs_ytd_annualized_pct": 80.8,
+  "ratio_nov_vs_latest_quarter_pct": 313.5,
+  "ratio_nov_vs_ttm_pct": 80.7
+ },
+ "B2": {
+  "5y": {
+   "pe": 20.11303621,
+   "pct_below": 73.31288343558282,
+   "pct_le": 73.38957055214725,
+   "n": 1304,
+   "min": 14.64843033,
+   "max": 24.9614783,
+   "median": 18.12530519
+  },
+  "10y": {
+   "pe": 20.11303621,
+   "pct_below": 67.13957055214725,
+   "pct_le": 67.17791411042946,
+   "n": 2608,
+   "min": 13.06665402,
+   "max": 25.3262249,
+   "median": 18.55623724
+  },
+  "date": "2026-12-14",
+  "index": "700082.TI 同花顺全A(沪深京等权)"
+ },
+ "B3": {
+  "date": "2026-12-14",
+  "pe_700001": 19.87044934,
+  "ey_pct": 5.033,
+  "y10_pct": 1.5077,
+  "spread_pp": 3.525,
+  "mean5y": 3.162,
+  "std5y": 0.494,
+  "lo1": 2.668,
+  "up1": 3.656,
+  "lo2": 2.174,
+  "up2": 4.15,
+  "z5y": 0.73,
+  "pct_5y": 76.2,
+  "pct_20y": 80.8
+ },
+ "B3_20y_pct": 80.75,
+ "B4": {
+  "source": "《财经》/Wind 季度“国家队买了谁”系列（张建锋）",
+  "series": [
+   {
+    "quarter": "2026Q1",
+    "shares_yi": 5746,
+    "mv_yi": 44100,
+    "n": 1038,
+    "url": "https://www.mycaijing.com/article/detail/568553?source_id=40"
+   },
+   {
+    "quarter": "2026Q2",
+    "shares_yi": 5553,
+    "mv_yi": 38800,
+    "n": 656,
+    "url": "http://yuanchuang.caijing.com.cn/2026/0903/5181825.shtml"
+   },
+   {
+    "quarter": "2026Q3",
+    "shares_yi": 5554,
+    "mv_yi": 43800,
+    "n": 647,
+    "url": "https://www.21jingji.com/article/20261103/herald/890497ddb94b30a65e4a8c8e66a51a75.html"
+   }
+  ],
+  "Q3_split_yi": {
+   "central_huijin": 35572,
+   "social_security": 5571,
+   "zhengjin": 2172,
+   "zhengjin_am": 368
+  },
+  "caveat": "前十大流通股东口径；深圳商报口径829家/43845亿，市值一致家数差异大"
+ },
+ "B6": {
+  "n_etfs": 20,
+  "full_list_source": "用户截图",
+  "first_full_date": "2024-12-18",
+  "full_n": 482,
+  "dynamic_start": "2021-02-09",
+  "method": "per-ETF time-series z (120/250d) of 1/5/20d log share change; equal-weight; band on composite (250d/60d ±1/2σ)",
+  "degenerate": "cross-sectional z equal-weighted ≡ 0",
+  "dynamic_ts250_r5": {
+   "name": "ts250_r5",
+   "n": 1287,
+   "start": "2021-08-20",
+   "end": "2026-12-14",
+   "corr_past20": -0.261,
+   "corr_ret": 0.002,
+   "corr_fwd5": 0.013,
+   "corr_fwd20": 0.06,
+   "corr_fwd60": 0.015,
+   "ols_fwd20_sig_t": 2.48,
+   "ols_fwd20_past20_t": 1.62,
+   "w250_k2": {
+    "up_days": 44,
+    "lo_days": 22,
+    "up_fwd5": 0.84,
+    "up_fwd20": 2.94,
+    "up_hit20": 81.8,
+    "lo_fwd5": -0.32,
+    "lo_fwd20": -1.25,
+    "lo_hit_down20": 72.7,
+    "cross_up_n": 12,
+    "cross_up_fwd20": 2.91,
+    "cross_dn_n": 7,
+    "cross_dn_fwd20": -0.8
+   },
+   "idx_pct_at_up2": 53.8,
+   "idx_pct_at_lo2": 69.6,
+   "idx_pct_all": 42.0
+  },
+  "fixed20_ts250_r5": {
+   "name": "ts250_r5 [20fund]",
+   "n": 482,
+   "start": "2024-12-18",
+   "end": "2026-12-14",
+   "corr_past20": -0.497,
+   "corr_ret": -0.027,
+   "corr_fwd5": 0.043,
+   "corr_fwd20": 0.043,
+   "corr_fwd60": -0.114,
+   "ols_fwd20_sig_t": 2.0,
+   "ols_fwd20_past20_t": 2.4,
+   "w250_k2": {
+    "up_days": 19,
+    "lo_days": 14,
+    "up_fwd5": 0.87,
+    "up_fwd20": 1.71,
+    "up_hit20": 78.9,
+    "lo_fwd5": -0.57,
+    "lo_fwd20": -1.0,
+    "lo_hit_down20": 71.4,
+    "cross_up_n": 5,
+    "cross_up_fwd20": 1.88,
+    "cross_dn_n": 2,
+    "cross_dn_fwd20": -2.74
+   },
+   "idx_pct_at_up2": 73.9,
+   "idx_pct_at_lo2": 94.2,
+   "idx_pct_all": 70.3
+  },
+  "current_2026-12-14": {
+   "ts250_r5": 0.25765,
+   "mean250": 0.02558,
+   "up2": 2.0959,
+   "lo2": -2.0448,
+   "state": "neutral"
+  }
+ },
+ "B7": {
+  "status": "挂起",
+  "reason": "行情可得但仅定性无阈值，领先关系不稳定"
+ },
+ "usage_this_round": {
+  "ifind_calls": 39,
+  "wind_calls": 1,
+  "fuyao_calls": 0,
+  "note": "iFinD 20只ETF份额22次(含2次重查)+PE/国债分段13次+统计/估值4次(含B4错配1次)"
+ }
+}

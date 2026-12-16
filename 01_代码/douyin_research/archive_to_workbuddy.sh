@@ -102,6 +102,7 @@ link_dir frames_test        "$LIB/07_中间产物/douyin_research/frames_test"
 link_dir frames_probe       "$LIB/07_中间产物/douyin_research/frames_probe"
 link_dir frames_v2          "$LIB/07_中间产物/douyin_research/frames_v2"
 link_dir frames_timing      "$LIB/07_中间产物/douyin_research/frames_timing"
+link_dir 环境层_PBOC_OMO     "$LIB/03_数据源/douyin_research/环境层_PBOC_OMO"
 
 # ---- 数据快照目录（按日期批次）----
 for d in core_indicators_2026-11-16 data_source_audit_2026-11-17 formula_audit \
@@ -144,7 +145,7 @@ done
 for s in "$SRC"/*/; do
   name="$(basename "$s")"
   case "$name" in
-    videos|audio|audio_new|transcripts|frames|sheets|work_crops|refine|visual_scan|visual_transcripts|times|batches|cats|drafts|frames_test|frames_probe|frames_v2|frames_timing) ;;
+    videos|audio|audio_new|transcripts|frames|sheets|work_crops|refine|visual_scan|visual_transcripts|times|batches|cats|drafts|frames_test|frames_probe|frames_v2|frames_timing|环境层_PBOC_OMO) ;;
     core_indicators_2026-11-16|data_source_audit_2026-11-17|formula_audit|full_validation_2026-11-17|ifind_batch_retry_2026-11-17|mcl_ifind_include_st_2026-11-17) ;;
     *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
     *) echo "  ⚠ 未映射目录：$name（不会归档，请补进 link_dir 规则）" ;;

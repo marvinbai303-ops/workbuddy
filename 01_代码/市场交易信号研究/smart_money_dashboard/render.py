@@ -167,6 +167,9 @@ if S['mcl_last'] >= 0:
     elif _mcl_drop >= 100:
         _mcl_note = (f'MCL 单日跳升 {num(_mcl_drop, 0, True)} 至 {num(S["mcl_last"])}，'
                      '广度动量快速累积，注意这种斜率难以持续。')
+    elif -100 < _mcl_drop <= -50:
+        _mcl_note = (f'MCL 单日回落 {abs(_mcl_drop):.0f} 至 {num(S["mcl_last"])}，绝对水平仍高，'
+                     '但广度动量在减速。')
     elif _mcl_drop > -100:
         _mcl_note = 'MCL 为正，参与面动量尚可。'
     else:
@@ -565,8 +568,13 @@ _fut_stale_note = (
 ) if _fut_stale else ''
 
 _fut_rolled = [k for k, v in D['fut'].items() if v and v.get('chg5_rolled')]
+# 换月日在 12-14 之后，5 日窗口仍跨两个合约，但换月不是"当日"：用实际起始日
+_roll_dates = sorted({D['fut'][k].get('roll_date') for k in _fut_rolled
+                      if D['fut'][k].get('roll_date')})
+_roll_when = ('当日' if _roll_dates == [D['meta']['asof']]
+              else '、'.join(x[5:] for x in _roll_dates) if _roll_dates else '')
 _fut_roll_note = (
-    '<span style="color:#9a8f85">主力当日换月（'
+    '<span style="color:#9a8f85">主力' + (_roll_when + ' ' if _roll_when else '') + '换月（'
     + '、'.join(f'{k} → {D["fut"][k]["contract"]}' for k in _fut_rolled)
     + '）：表内「5日变化」两端分属不同合约，不显示差值，年化的水平变化不等于基差走阔或收窄。</span>'
 ) if _fut_rolled else ''

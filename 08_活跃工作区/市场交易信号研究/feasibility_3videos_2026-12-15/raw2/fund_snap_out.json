@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "command": "fund.snapshot",
+  "data": {
+    "path": "/Users/yangguang/WorkBuddy/市场交易信号研究/feasibility_3videos_2026-12-15/raw2/fy_fund_snapshot.json",
+    "format": "json",
+    "count": 3
+  },
+  "meta": {
+    "source": "remote",
+    "request_id": "443bf2b00a3a4058a217e99dbe0b2f40",
+    "count": 3,
+    "truncated": false,
+    "schema_version": "1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "command": "futures.main",
+  "data": {
+    "path": "/Users/yangguang/WorkBuddy/市场交易信号研究/feasibility_3videos_2026-12-15/raw2/fy_fut_main.json",
+    "format": "json",
+    "count": 93
+  },
+  "meta": {
+    "source": "remote",
+    "request_id": "4d50f131d731457cb44ce5443912a315",
+    "count": 93,
+    "truncated": false,
+    "schema_version": "1"
+  }
+}

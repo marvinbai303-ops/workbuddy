@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "command": "market.calendar",
+  "data": {
+    "path": "/Users/yangguang/WorkBuddy/市场交易信号研究/feasibility_3videos_2026-12-15/raw2/fy_calendar.json",
+    "format": "json",
+    "count": 243
+  },
+  "meta": {
+    "source": "remote",
+    "request_id": "33e197b95dea4e6395e6a17916c74951",
+    "count": 243,
+    "truncated": false,
+    "schema_version": "1"
+  }
+}

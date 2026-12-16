@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "command": "index",
+  "error": {
+    "code": "CLI_BAD_ARGUMENT",
+    "category": "validation",
+    "message": "Invalid string: must match pattern /^\\d{6}\\.(SH|SZ|BJ|TI)$/iu",
+    "hint": "Run `hithink-finance index history --help` and correct the arguments.",
+    "retryable": false
+  },
+  "meta": {
+    "cli_version": "0.2.4",
+    "schema_version": "1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "command": "futures.basis-history",
+  "data": {
+    "path": "/Users/yangguang/WorkBuddy/市场交易信号研究/feasibility_3videos_2026-12-15/raw2/fy_if_basis.json",
+    "format": "json",
+    "count": 1212
+  },
+  "meta": {
+    "source": "remote",
+    "request_id": "c36c40796dcc4f03a186d9fa907da057",
+    "count": 1212,
+    "truncated": false,
+    "schema_version": "1"
+  }
+}

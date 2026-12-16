@@ -1,0 +1,206 @@
+{
+ "generated_for": "2026-01-01..2026-12-15",
+ "days": 236,
+ "ops_parsed": 324,
+ "duplicates_removed": 0,
+ "issues": [
+  [
+   "buyout_no_date",
+   "5493327",
+   "为维护银行体系流动性合理充裕，2024年10月人民银行以固定数量、利率招标、多重价位中标方式开展了5000亿元买断式逆回购操作。具体情况如下： 买断式 逆回购操作情况 期限 操作 量 6个月（ 182天） 5000亿元 中国人民银行公开市场"
+  ],
+  [
+   "buyout_no_date",
+   "5522514",
+   "为维护银行体系流动性合理充裕，2024年11月人民银行以固定数量、利率招标、多重价位中标方式开展了8000亿元买断式逆回购操作。具体情况如下： 买断式 逆回购操作情况 期限 操作 量 3个月（ 91天） 8000亿元 中国人民银行公开市场业"
+  ],
+  [
+   "buyout_no_date",
+   "5550599",
+   "为保持银行体系流动性充裕，2024年12月人民银行以固定数量、利率招标、多重价位中标方式开展了14000亿元买断式逆回购操作。具体情况如下： 买断式 逆回购操作情况 期限 操作 量 3个月（ 91天） 7000亿元 6个月（ 182天） 7"
+  ],
+  [
+   "buyout_no_date",
+   "5578989",
+   "为保持银行体系流动性充裕，2025年1月中国人民银行以固定数量、利率招标、多重价位中标方式开展了17000亿元买断式逆回购操作。具体情况如下： 买断式 逆回购操作情况 期限 操作 量 3个月（ 91天） 12000亿元 6个月（ 182天）"
+  ],
+  [
+   "buyout_no_date",
+   "5604411",
+   "为保持银行体系流动性充裕，2025年2月中国人民银行以固定数量、利率招标、多重价位中标方式开展了14000亿元买断式逆回购操作。具体情况如下： 买断式 逆回购操作情况 期限 操作 量 3个月（ 91天） 9000亿元 6个月（ 182天） "
+  ],
+  [
+   "buyout_no_date",
+   "5646939",
+   "为保持银行体系流动性充裕，2025年3月中国人民银行以固定数量、利率招标、多重价位中标方式开展了8000亿元买断式逆回购操作。具体情况如下： 买断式 逆回购操作情况 期限 操作 量 3个月（ 91天） 5000亿元 6个月（ 182天） 3"
+  ],
+  [
+   "buyout_no_date",
+   "5697611",
+   "为保持银行体系流动性充裕，2025年4月中国人民银行以固定数量、利率招标、多重价位中标方式开展了12000亿元买断式逆回购操作。具体情况如下： 买断式逆回购操作情况 期限 操作 量 3个月（ 91天） 7000亿元 6个月（ 182天） 5"
+  ],
+  [
+   "buyout_no_date",
+   "5730066",
+   "为保持银行体系流动性充裕，2025年5月中国人民银行以固定数量、利率招标、多重价位中标方式开展了7000亿元买断式逆回购操作。具体情况如下： 买断式逆回购操作情况 期限 操作 量 3个月（ 91天） 4000亿元 6个月（ 182天） 30"
+  ]
+ ],
+ "checks": {
+  "2026-12-02": {
+   "reverse_net": -11910,
+   "expected_reverse": -11910,
+   "match": true,
+   "omo_net_incl_buyout": -11910
+  },
+  "2026-12-03": {
+   "reverse_net": -2550,
+   "expected_reverse": -2550,
+   "match": true,
+   "omo_net_incl_buyout": -2550
+  },
+  "2026-12-04": {
+   "reverse_net": -2280,
+   "expected_reverse": -2280,
+   "match": true,
+   "omo_net_incl_buyout": 5720
+  },
+  "2026-12-08": {
+   "reverse_net": -1190,
+   "expected_reverse": -1190,
+   "match": true,
+   "omo_net_incl_buyout": -1190
+  },
+  "2026-11_monthly": {
+   "on_net": 835,
+   "expected_on": 835,
+   "other_term_incl_buyout": -5490,
+   "expected_other_term": -5490,
+   "term_reverse_7d14d": -2490,
+   "buyout_net": -3000,
+   "match": true
+  },
+  "mlf": {
+   "2026-01": 7000,
+   "2026-02": 3000,
+   "2026-03": 500,
+   "2026-04": -2000,
+   "2026-05": 1000,
+   "2026-06": 2000,
+   "2026-07": 1000,
+   "2026-08": -1000,
+   "2026-09": 2000,
+   "2026-10": -2000,
+   "2026-11": -2000
+  }
+ },
+ "latest5": [
+  {
+   "date": "2026-12-09",
+   "is_stock_trading_day": 1,
+   "reverse_new": 2425,
+   "reverse_mat": 1855,
+   "reverse_net": 570,
+   "buyout_new": 0,
+   "buyout_mat": 0,
+   "buyout_net": 0,
+   "omo_net": 570,
+   "reverse_new_on": 2425,
+   "reverse_new_7d": 0,
+   "reverse_new_14d": 0,
+   "reverse_mat_on": 1855,
+   "reverse_mat_7d": 0,
+   "reverse_mat_14d": 0,
+   "buyout_new_3m": 0,
+   "buyout_new_6m": 0,
+   "buyout_mat_3m": 0,
+   "buyout_mat_6m": 0
+  },
+  {
+   "date": "2026-12-10",
+   "is_stock_trading_day": 1,
+   "reverse_new": 2445,
+   "reverse_mat": 2425,
+   "reverse_net": 20,
+   "buyout_new": 0,
+   "buyout_mat": 0,
+   "buyout_net": 0,
+   "omo_net": 20,
+   "reverse_new_on": 2445,
+   "reverse_new_7d": 0,
+   "reverse_new_14d": 0,
+   "reverse_mat_on": 2425,
+   "reverse_mat_7d": 0,
+   "reverse_mat_14d": 0,
+   "buyout_new_3m": 0,
+   "buyout_new_6m": 0,
+   "buyout_mat_3m": 0,
+   "buyout_mat_6m": 0
+  },
+  {
+   "date": "2026-12-11",
+   "is_stock_trading_day": 1,
+   "reverse_new": 2560,
+   "reverse_mat": 2445,
+   "reverse_net": 115,
+   "buyout_new": 0,
+   "buyout_mat": 0,
+   "buyout_net": 0,
+   "omo_net": 115,
+   "reverse_new_on": 2560,
+   "reverse_new_7d": 0,
+   "reverse_new_14d": 0,
+   "reverse_mat_on": 2445,
+   "reverse_mat_7d": 0,
+   "reverse_mat_14d": 0,
+   "buyout_new_3m": 0,
+   "buyout_new_6m": 0,
+   "buyout_mat_3m": 0,
+   "buyout_mat_6m": 0
+  },
+  {
+   "date": "2026-12-14",
+   "is_stock_trading_day": 1,
+   "reverse_new": 3190,
+   "reverse_mat": 2560,
+   "reverse_net": 630,
+   "buyout_new": 0,
+   "buyout_mat": 0,
+   "buyout_net": 0,
+   "omo_net": 630,
+   "reverse_new_on": 3190,
+   "reverse_new_7d": 0,
+   "reverse_new_14d": 0,
+   "reverse_mat_on": 2560,
+   "reverse_mat_7d": 0,
+   "reverse_mat_14d": 0,
+   "buyout_new_3m": 0,
+   "buyout_new_6m": 0,
+   "buyout_mat_3m": 0,
+   "buyout_mat_6m": 0
+  },
+  {
+   "date": "2026-12-15",
+   "is_stock_trading_day": 1,
+   "reverse_new": 5815,
+   "reverse_mat": 3190,
+   "reverse_net": 2625,
+   "buyout_new": 5000,
+   "buyout_mat": 6000,
+   "buyout_net": -1000,
+   "omo_net": 1625,
+   "reverse_new_on": 1815,
+   "reverse_new_7d": 0,
+   "reverse_new_14d": 4000,
+   "reverse_mat_on": 3190,
+   "reverse_mat_7d": 0,
+   "reverse_mat_14d": 0,
+   "buyout_new_3m": 0,
+   "buyout_new_6m": 5000,
+   "buyout_mat_3m": 0,
+   "buyout_mat_6m": 6000
+  }
+ ],
+ "ytd_net": -11122,
+ "latest_net": 1625,
+ "zero_op_days": 23
+}
