@@ -9,5 +9,8 @@
  "ratio_vs_ttm_pct": 79.1,
  "ratio_vs_ytd_annualized_pct": 80.8,
  "ratio_nov_vs_latest_quarter_pct": 313.5,
- "ratio_nov_vs_ttm_pct": 80.7
+ "ratio_nov_vs_ttm_pct": 80.7,
+ "primary_ratio_pct": 79.1,
+ "primary_definition": "同花顺统计总市值 ÷ 近四季TTM GDP",
+ "single_quarter_ratio_reference_pct": 307.5
 }

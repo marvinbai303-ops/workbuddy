@@ -370,5 +370,49 @@
    "fuyao_calls": 0,
    "note": "iFinD 20只ETF份额22次(含2次重查)+PE/国债分段13次+统计/估值4次(含B4错配1次)"
   }
+ },
+ "addendum_2026-12-16_1545": {
+  "B1_ttm": {
+   "market_cap_2026_12_yi": 1154299.9077,
+   "gdp_ttm_yi": 1458982.5,
+   "ratio_pct": 79.1,
+   "market_cap_2026_11_yi": 1176756.2719,
+   "ratio_nov_pct": 80.7,
+   "single_quarter_reference_pct": 307.5
+  },
+  "B4_fixed_source": {
+   "name": "华泰证券策略研究《长线资金持仓透视》季度系列",
+   "analysts": "何康/王伟光/闫萌",
+   "definition": "汇金=汇金投资+汇金资管+证金公司及15个资管计划+外管局3平台；前十大股东+基金定期报告ETF；季报后1-2月",
+   "series": {
+    "25Q3": 43000,
+    "26Q1": 39000,
+    "26Q2": 33300,
+    "26Q2_shares_yi": 4931.68,
+    "26Q2_qoq_pct": -12.46,
+    "26Q3": null
+   },
+   "note": "26Q3 public article omits Huijin; record missing, no source switching"
+  },
+  "PCR_correction": {
+   "finding": "2026-09-30 screenshot 0.7491 = IO (CSI300 index option) all-contract OI PCR 89582/119586=0.749101; 09-29 IO 0.7240 below BB20-2s 0.7253 while HO 0.7227 above its 0.6801 -> matches video (300 pierced, 50 did not). Blogger 300PCR=IO OI PCR, 50PCR=HO OI PCR.",
+   "wrong_prior": "50ETF option single-day volume PCR 0.6796 / OI PCR 0.7417 (2026-12-14) — wrong product and statistic for blogger chart",
+   "current_2026_12_14": {
+    "IO_OI_PCR": 0.6269,
+    "IO_band": [
+     0.5945,
+     0.7427
+    ],
+    "HO_OI_PCR": 0.7666,
+    "HO_band": [
+     0.6463,
+     0.8623
+    ],
+    "signal": "no bottom signal (both inside bands)"
+   },
+   "caveat": "09-30 screenshot bands 0.8446/0.7297 vs computed 0.8588/0.7206 (sample std) or 0.8571/0.7223 (population): 1.2-1.4bp off; value and breach state reproduce, exact band not fully aligned; composite weights unresolved",
+   "data": "CFFEX daily option CSV 229 trading days 2026, 13MB, 0 MCP; files in 波动层_PCR校正_2026-12-16/",
+   "breadth_denominator": "dashboard p=A/(A+D) vs video A/(A+D+U); 11-16 22.08->21.70 (-0.38pp), 11-17 noon 65.99->63.14 (-2.85pp), 11-18 noon 16.74->16.37 (-0.37pp); TRIN unchanged; C4 volume ratio N unspecified, not in dashboard"
+  }
  }
 }

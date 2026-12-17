@@ -190,7 +190,7 @@ else:
 CONCL = f'''<section class="concl">
   <div class="concl-i"><span>01</span><p><b>温度 {_T_DISP}，落在“{T['label']}”。</b>两个模块的时点不同：广度取 {ASOF} 收盘（涨家占比分位 {T['pct_p']:.0f}、MCL 分位 {T['pct_mcl']:.0f}），成交分布取 <b>{CUR_L}</b>（{CUR['kind'] == 'noon' and '午盘' or '日终'}口径）。{_TIME_NOTE}</p></div>
   <div class="concl-i"><span>02</span><p><b>{CUR_L} 的成交分布：{quadrant(CUR['p'], CUR['G'])[0]}。</b>涨家占比 {CUR['p']:.1f}%、涨额占比 {CUR['q']:.1f}%、额价差 {CUR['G']:+.2f}pp、成交额 TRIN {CUR['trin_e']:.2f}。{quadrant(CUR['p'], CUR['G'])[1]}；判断标准是成交额份额有没有跟上家数份额。</p></div>
-  <div class="concl-i"><span>03</span><p><b>{_h3}：{ASOF} 收盘涨家占比 {_p_now:.1f}%（前值 {_p_prev:.1f}%，{_p_chg:+.1f}pp）、MCL {num(S['mcl_last'])}{('（午盘预览 ' + num(PREV['mcl']) + '）') if PREV else ''}。</b>{_mcl_note}结构层更慢：{MA['last_date']} 站上 MA20 的只有 <b>{P20['pct']:.1f}%</b>、MA250 之上 <b>{P250['pct']:.1f}%</b>。单日极值不可外推——近 {len(D['series']['p_series'])} 日涨家占比单日平均变动 27pp，必须配 20 日均值读。</p></div>
+  <div class="concl-i"><span>03</span><p><b>{_h3}：{ASOF} 收盘涨家占比 {_p_now:.1f}%（前值 {_p_prev:.1f}%，{_p_chg:+.1f}pp）、MCL {num(S['mcl_last'])}{('（午盘预览 ' + num(PREV['mcl']) + '）') if PREV else ''}。</b>{_mcl_note}结构层更慢：{MA['last_date']} 站上 MA20 的占 <b>{P20['pct']:.1f}%</b>、MA250 之上 <b>{P250['pct']:.1f}%</b>。单日极值不可外推——近 {len(D['series']['p_series'])} 日涨家占比单日平均变动 27pp，必须配 20 日均值读。</p></div>
 </section>'''
 
 def _fut_word(v):
@@ -434,8 +434,18 @@ ma_rows = ''.join(_ma_row(n, MP[str(n)]) for n in (20, 60, 250))
 _p20r = '—' if P20['pct_rank'] is None else f"{P20['pct_rank']:.0f}"
 _gap = P20['pct'] - P250['pct']
 _new = P20['den'] - P250['den']
-_ma_desc = ('短期修复领先长期，但两者都在低位。' if _gap > 0
-            else '短期已跌破长期趋势，属于新一轮破位。')
+_p250r = '—' if P250['pct_rank'] is None else f"{P250['pct_rank']:.0f}"
+if _gap > 0:
+    if P20['pct_rank'] is not None and P20['pct_rank'] >= 70 and P250['pct_rank'] is not None and P250['pct_rank'] <= 30:
+        _ma_desc = f'短期位置已偏高（P20 分位 {_p20r}）、长期仍低（P250 {P250["pct"]:.1f}%、分位 {_p250r}）：短期修复领先长期，长期趋势尚未确认。'
+    elif P20['pct_rank'] is not None and P20['pct_rank'] >= 70:
+        _ma_desc = f'短期位置偏高（P20 分位 {_p20r}），层间差来自短期走强而非长期改善。'
+    elif P250['pct_rank'] is not None and P250['pct_rank'] <= 30:
+        _ma_desc = f'短期修复领先长期，但长期趋势仍在低位（P250 分位 {_p250r}）。'
+    else:
+        _ma_desc = '短期修复领先长期。'
+else:
+    _ma_desc = '短期已跌破长期趋势，属于新一轮破位。'
 
 S_MA = f'''<section class="sec ind" id="s4">{s_head('03','站上均线比例 P20 / P60 / P250','100',f"{MA['days']}个交易日 · 逐日选股计数")}
 {kpi([(f'P20 · {MA["last_date"][5:]}',f'{P20["pct"]:.2f}%','#31556e'),('P60',f'{P60["pct"]:.2f}%','#5c7f96'),('P250',f'{P250["pct"]:.2f}%','#8d8779'),('P20 分位',_p20r,'#c08b3e')])}
