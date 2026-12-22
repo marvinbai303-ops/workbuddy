@@ -1,0 +1,68 @@
+{
+ "环境层": {
+  "best_raw_horizon": 120,
+  "best_raw_win_pct": 61.92,
+  "best_excess_horizon": 120,
+  "best_excess_pct": 12.66,
+  "best_excess_raw_win_pct": 61.92,
+  "bull_share_pct": 64.7
+ },
+ "结构层": {
+  "best_raw_horizon": 1,
+  "best_raw_win_pct": 48.32,
+  "best_excess_horizon": 1,
+  "best_excess_pct": -1.43,
+  "best_excess_raw_win_pct": 48.32,
+  "bull_share_pct": 60.9
+ },
+ "波动层": {
+  "best_raw_horizon": 120,
+  "best_raw_win_pct": 49.63,
+  "best_excess_horizon": 120,
+  "best_excess_pct": 0.44,
+  "best_excess_raw_win_pct": 49.63,
+  "bull_share_pct": 66.2
+ },
+ "三层多数": {
+  "best_raw_horizon": 120,
+  "best_raw_win_pct": 54.93,
+  "best_excess_horizon": 120,
+  "best_excess_pct": 5.99,
+  "best_excess_raw_win_pct": 54.93,
+  "bull_share_pct": 70.9
+ },
+ "latest": {
+  "date": "2026-12-14",
+  "env_vote": 1,
+  "str_vote": 1,
+  "vol_vote": 0,
+  "three_vote": 1,
+  "env_n": 8,
+  "env_bull": 5,
+  "str_n": 3,
+  "str_bull": 2,
+  "vol_n": 4,
+  "vol_bull": 2,
+  "env_flags": {
+   "E1_PE分位": 0,
+   "E2_10Y20日": 1,
+   "E3_DR007": 1,
+   "E4_USDCNH20日": 0,
+   "E5_CNHHIBOR": 1,
+   "E6_OMO20日": 0,
+   "E7_NCD1Y": 1,
+   "E8_中美利差": 1
+  },
+  "str_flags": {
+   "B2_等权PE分位": 0,
+   "B3_股债利差": 1,
+   "B6_ETF份额": 1
+  },
+  "vol_flags": {
+   "C1_广度p": 1,
+   "C2_额价差": 0,
+   "C3_TRIN": 0,
+   "C5_PCR": 1
+  }
+ }
+}

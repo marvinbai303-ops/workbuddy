@@ -1,0 +1,4 @@
+﻿pattern,n,mean_fwd5,mean_fwd20,mean_fwd60,n_fwd60
+ho_only,6,-0.61,-2.5,-11.76,4
+io_only,3,0.32,-4.51,-2.17,1
+none,220,-0.36,-1.45,-3.63,164

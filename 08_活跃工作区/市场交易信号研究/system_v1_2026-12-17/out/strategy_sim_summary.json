@@ -1,0 +1,20 @@
+{
+ "strategy": {
+  "total_pct": 3.05,
+  "ann_pct": 0.68,
+  "vol_pct": 11.97,
+  "sharpe": 0.06,
+  "maxdd_pct": -23.31
+ },
+ "buyhold": {
+  "total_pct": -3.3,
+  "ann_pct": -0.75,
+  "vol_pct": 17.46,
+  "sharpe": -0.04,
+  "maxdd_pct": -35.76
+ },
+ "avg_pos": 61.7,
+ "min_pos": 2.2,
+ "max_pos": 99.8,
+ "turnover_weekly_trades": 62
+}

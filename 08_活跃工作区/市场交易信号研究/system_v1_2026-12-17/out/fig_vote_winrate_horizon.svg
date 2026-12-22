@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="30" font-size="17" font-weight="700" fill="#1f2937">各层多数投票结论的方向胜率（2022-01~2026-06，n=1,074）</text>
+<line x1="70" y1="384.0" x2="950" y2="384.0" stroke="#e5e7eb"/><text x="62" y="388.0" font-size="10" text-anchor="end" fill="#6b7280">42%</text>
+<line x1="70" y1="328.7" x2="950" y2="328.7" stroke="#e5e7eb"/><text x="62" y="332.7" font-size="10" text-anchor="end" fill="#6b7280">46%</text>
+<line x1="70" y1="273.4" x2="950" y2="273.4" stroke="#e5e7eb"/><text x="62" y="277.4" font-size="10" text-anchor="end" fill="#6b7280">50%</text>
+<line x1="70" y1="218.1" x2="950" y2="218.1" stroke="#e5e7eb"/><text x="62" y="222.1" font-size="10" text-anchor="end" fill="#6b7280">54%</text>
+<line x1="70" y1="162.8" x2="950" y2="162.8" stroke="#e5e7eb"/><text x="62" y="166.8" font-size="10" text-anchor="end" fill="#6b7280">58%</text>
+<line x1="70" y1="107.5" x2="950" y2="107.5" stroke="#e5e7eb"/><text x="62" y="111.5" font-size="10" text-anchor="end" fill="#6b7280">62%</text>
+<line x1="70" y1="273.4" x2="950" y2="273.4" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="6 4"/><text x="946" y="268.4" font-size="10" text-anchor="end" fill="#6b7280">50% 随机线</text>
+<line x1="70.0" y1="66" x2="70.0" y2="384" stroke="#f3f4f6"/>
+<text x="70.0" y="404" font-size="11" text-anchor="middle" fill="#374151">T+1</text>
+<line x1="216.7" y1="66" x2="216.7" y2="384" stroke="#f3f4f6"/>
+<text x="216.7" y="404" font-size="11" text-anchor="middle" fill="#374151">T+3</text>
+<line x1="363.3" y1="66" x2="363.3" y2="384" stroke="#f3f4f6"/>
+<text x="363.3" y="404" font-size="11" text-anchor="middle" fill="#374151">T+5</text>
+<line x1="510.0" y1="66" x2="510.0" y2="384" stroke="#f3f4f6"/>
+<text x="510.0" y="404" font-size="11" text-anchor="middle" fill="#374151">T+10</text>
+<line x1="656.7" y1="66" x2="656.7" y2="384" stroke="#f3f4f6"/>
+<text x="656.7" y="404" font-size="11" text-anchor="middle" fill="#374151">T+20</text>
+<line x1="803.3" y1="66" x2="803.3" y2="384" stroke="#f3f4f6"/>
+<text x="803.3" y="404" font-size="11" text-anchor="middle" fill="#374151">T+60</text>
+<line x1="950.0" y1="66" x2="950.0" y2="384" stroke="#f3f4f6"/>
+<text x="950.0" y="404" font-size="11" text-anchor="middle" fill="#374151">T+120</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.2" points="70.0,215.46 216.7,198.73 363.3,197.44 510.0,202.59 656.7,218.04 803.3,167.83 950.0,108.61"/>
+<circle cx="70.0" cy="215.46" r="3.2" fill="#1f77b4"/>
+<circle cx="216.7" cy="198.73" r="3.2" fill="#1f77b4"/>
+<circle cx="363.3" cy="197.44" r="3.2" fill="#1f77b4"/>
+<circle cx="510.0" cy="202.59" r="3.2" fill="#1f77b4"/>
+<circle cx="656.7" cy="218.04" r="3.2" fill="#1f77b4"/>
+<circle cx="803.3" cy="167.83" r="3.2" fill="#1f77b4"/>
+<circle cx="950.0" cy="108.61" r="3.2" fill="#1f77b4"/>
+<text x="957.0" y="112.61" font-size="10" fill="#1f77b4">61.9</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2.2" points="70.0,296.56 216.7,326.17 363.3,350.63 510.0,366.08 656.7,368.65 803.3,344.20 950.0,339.05"/>
+<circle cx="70.0" cy="296.56" r="3.2" fill="#d62728"/>
+<circle cx="216.7" cy="326.17" r="3.2" fill="#d62728"/>
+<circle cx="363.3" cy="350.63" r="3.2" fill="#d62728"/>
+<circle cx="510.0" cy="366.08" r="3.2" fill="#d62728"/>
+<circle cx="656.7" cy="368.65" r="3.2" fill="#d62728"/>
+<circle cx="803.3" cy="344.20" r="3.2" fill="#d62728"/>
+<circle cx="950.0" cy="339.05" r="3.2" fill="#d62728"/>
+<text x="957.0" y="343.05" font-size="10" fill="#d62728">45.3</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2.2" points="70.0,310.72 216.7,293.99 363.3,295.28 510.0,303.00 656.7,321.02 803.3,324.89 950.0,278.54"/>
+<circle cx="70.0" cy="310.72" r="3.2" fill="#2ca02c"/>
+<circle cx="216.7" cy="293.99" r="3.2" fill="#2ca02c"/>
+<circle cx="363.3" cy="295.28" r="3.2" fill="#2ca02c"/>
+<circle cx="510.0" cy="303.00" r="3.2" fill="#2ca02c"/>
+<circle cx="656.7" cy="321.02" r="3.2" fill="#2ca02c"/>
+<circle cx="803.3" cy="324.89" r="3.2" fill="#2ca02c"/>
+<circle cx="950.0" cy="278.54" r="3.2" fill="#2ca02c"/>
+<text x="957.0" y="282.54" font-size="10" fill="#2ca02c">49.6</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="2.2" points="70.0,278.54 216.7,269.53 363.3,275.97 510.0,278.54 656.7,288.84 803.3,259.23 950.0,205.16"/>
+<circle cx="70.0" cy="278.54" r="3.2" fill="#9467bd"/>
+<circle cx="216.7" cy="269.53" r="3.2" fill="#9467bd"/>
+<circle cx="363.3" cy="275.97" r="3.2" fill="#9467bd"/>
+<circle cx="510.0" cy="278.54" r="3.2" fill="#9467bd"/>
+<circle cx="656.7" cy="288.84" r="3.2" fill="#9467bd"/>
+<circle cx="803.3" cy="259.23" r="3.2" fill="#9467bd"/>
+<circle cx="950.0" cy="205.16" r="3.2" fill="#9467bd"/>
+<text x="957.0" y="209.16" font-size="10" fill="#9467bd">54.9</text>
+<rect x="480" y="14" width="12" height="12" rx="2" fill="#1f77b4"/><text x="497" y="25" font-size="11" fill="#374151">环境层</text>
+<rect x="598" y="14" width="12" height="12" rx="2" fill="#d62728"/><text x="615" y="25" font-size="11" fill="#374151">结构层</text>
+<rect x="716" y="14" width="12" height="12" rx="2" fill="#2ca02c"/><text x="733" y="25" font-size="11" fill="#374151">波动层</text>
+<rect x="834" y="14" width="12" height="12" rx="2" fill="#9467bd"/><text x="851" y="25" font-size="11" fill="#374151">三层多数</text>
+<text x="70" y="428" font-size="10" fill="#9ca3af">胜率：看多且未来上涨，或看空且未来下跌；持平不计胜。虚线=50%；随机同向基准约48–50%。</text>
+</svg>
