@@ -179,6 +179,7 @@ elif S['mcl_last'] > _mcl_prev:
     _mcl_chg = S['mcl_last'] - _mcl_prev
     _mcl_note = (f'MCL 仍为负，但较前值 {num(_mcl_prev)} 回升 {_mcl_chg:+.0f}，'
                  + ('单日修复幅度为本轮最大级别，动量拐点已现；' if _mcl_chg >= 100
+                    else '单日修复明显，负值收窄；' if _mcl_chg >= 30
                     else '恶化速度放缓；')
                  + '广度 EMA19 仍在 EMA39 下方，趋势层未确认修复。')
 else:
@@ -295,7 +296,7 @@ CARDS = [
  ('额价差 G','90','终端输出确认',f'{CUR["G"]:+.2f}<i>pp</i>','占上限',f'{100*CUR["G"]/T["g_max"]:.0f}%','#c08b3e',f'q−p；占该 p 下理论上限的 {100*CUR["G"]/T["g_max"]:.0f}%。'),
  ('VW-MACD（沪深300）','100',f'参数 12/26/9 · {SER["vw_close"][-1][0][5:]} 收盘',num(S["vw_hist_last"],1,True),'柱体分位',f'{S["vw_hist_pct"]:.0f}','#c08b3e',_VW_NOTE),
  ('IF '+_fut_ann_label('IF'),'100',f'主力合约 · {("200日分位" if _fut_ann_ok("IF") else "不足10日不年化")} · {D["fut"]["IF"]["date"][5:]} 收盘',_fut_ann_txt('IF'),'分位',_fut_pct_txt('IF'),'#31556e',f'{_fut_word(D["fut"]["IF"]["basis"])} {abs(D["fut"]["IF"]["basis"]):.1f} 点；IC {_fut_ann_txt("IC",1,None)}（分位 {_fut_pct_txt("IC")}）、IM {_fut_ann_txt("IM",1,None)}（分位 {_fut_pct_txt("IM")}）。' + _fut_deep_note()),
- ('三只宽基 ETF / MA20','100','指定三只代码',f'{S["etf_ratio_last"]:.2f}','分位',f'{S["etf_ratio_pct"]:.0f}','#3c8f6e',(f'合计额 {D["series"]["etf_amt"][-1][1]:.0f} 亿，为 20 日均额的 {S["etf_ratio_last"]:.2f} 倍；' + ('宽基无增量，不能证明“国家队”。' if S["etf_ratio_last"] < 1 else '宽基放量，但仍推不出资金身份。'))),
+ ('三只宽基 ETF / MA20','100',f'指定三只代码 · {SER["etf_amt"][-1][0][5:]} 收盘',f'{S["etf_ratio_last"]:.2f}','分位',f'{S["etf_ratio_pct"]:.0f}','#3c8f6e',((f'⚠ {SER["etf_amt"][-1][0][5:]} 数值（当日未取到）：' if SER["etf_amt"][-1][0] != ASOF else '') + f'合计额 {D["series"]["etf_amt"][-1][1]:.0f} 亿，为 20 日均额的 {S["etf_ratio_last"]:.2f} 倍；' + ('宽基无增量，不能证明“国家队”。' if S["etf_ratio_last"] < 1 else '宽基放量，但仍推不出资金身份。'))),
  ('换手率&gt;5% 占比','75','定义可数学化',f'{TRJ["pct"]:.2f}<i>%</i>','分位',f'{TRJ["pct_rank"]:.0f}','#b3372c',f'{TRJ["date"][5:]} 收盘 {TRJ["n5"]:,}/{TRJ["nb"]:,}；20 日均值 {_tr_ma}。'),
 ]
 card_html = ''.join(f'''<article class="card"><div class="card-h"><h3>{n}</h3></div>
@@ -683,10 +684,13 @@ _amt_snap = _mkt_map.get(META['eod_date'])
 _amt_note = (f'同日沪深京两市合计 {_amt_snap * 1e4:,.0f} 亿元；差额来自池子口径（本节剔除 ST/停牌）与平盘个股。'
              if _amt_snap else '')
 
+_etf_last_d = SER['etf_amt'][-1][0]
+_nodep_note = (f"已更新到 {EREF['date']} 收盘" if _etf_last_d == EREF['date']
+               else f"除 ETF（停在 {_etf_last_d}，当日未取到新值）外均已更新到 {EREF['date']} 收盘")
 S_STRUCT = f'''<section class="sec" id="s10"><div class="sec-h"><span class="no">结构</span><div><h2>{META['eod_date']} 的钱去了哪里</h2>
 <span class="badge warn">{META['eod_date']} 逐股快照</span>
 <p>同一天拆开看：下跌是全面的，但不同市值组的跌幅与上涨比例差异明显。这一层解释了“指数跌幅小于个股中位跌幅”的背离。
-  <b>本节需要逐股明细，停在最近一次取到快照的 {META['eod_date']}</b>；取不到的日子里它不更新，其余模块照常。涨跌家数、均线广度、换手率占比与分布、ETF、期货基差都不依赖逐股明细，已更新到 {EREF['date']} 收盘。</p></div></div>
+  <b>本节需要逐股明细，停在最近一次取到快照的 {META['eod_date']}</b>；取不到的日子里它不更新，其余模块照常。涨跌家数、均线广度、换手率占比与分布、ETF、期货基差都不依赖逐股明细：{_nodep_note}</p></div></div>
 <div class="grid2 wide">
   <div><div class="sub-h">按流通市值五等分：上涨家数占比</div>{sq_rows}
     <p class="cap">最大的一组上涨占比 {SQ[0]['up_pct']:.1f}%，最小的一组仅 {SQ[-1]['up_pct']:.1f}%；中位涨跌幅从 {SQ[0]['med_ret']:+.2f}% 递减到 {SQ[-1]['med_ret']:+.2f}%。市值由“不复权收盘价 × 当日成交股数/换手率”推算，仅用于分组，不作精确市值。</p></div>
