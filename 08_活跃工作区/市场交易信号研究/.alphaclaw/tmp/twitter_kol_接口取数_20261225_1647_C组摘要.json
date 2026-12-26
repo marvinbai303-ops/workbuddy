@@ -1,0 +1,68 @@
+{
+ "group": "C",
+ "window_bj": [
+  "2026-12-24 16:47",
+  "2026-12-25 16:47"
+ ],
+ "coverage": [
+  {
+   "group": "C",
+   "name": "Lisa Su (AMD)",
+   "handle": "LisaSu",
+   "note": "已翻到窗口起点之前（1 页）",
+   "status": "confirmed_posts",
+   "count": 1,
+   "latest_post_bj": "2026-12-25 04:18"
+  },
+  {
+   "group": "C",
+   "name": "Cristiano Amon (Qualcomm)",
+   "handle": "cristianoamon",
+   "note": "已翻到窗口起点之前（1 页）（第 2 轮补跑成功）",
+   "status": "confirmed_none",
+   "count": 0,
+   "latest_post_bj": "2026-12-23 01:16"
+  },
+  {
+   "group": "C",
+   "name": "Aaron Levie (Box)",
+   "handle": "levie",
+   "note": "已翻到窗口起点之前（1 页）（第 2 轮补跑成功）",
+   "status": "confirmed_none",
+   "count": 0,
+   "latest_post_bj": "2026-12-24 14:36"
+  },
+  {
+   "group": "C",
+   "name": "Arvind Krishna (IBM)",
+   "handle": "ArvindKrishna",
+   "note": "已翻到窗口起点之前（1 页）（第 2 轮补跑成功）",
+   "status": "confirmed_none",
+   "count": 0,
+   "latest_post_bj": "2026-12-05 23:26"
+  }
+ ],
+ "posts": [
+  {
+   "id": "2136194846465617944",
+   "url": "https://x.com/LisaSu/status/2136194846465617944",
+   "owner": "LisaSu",
+   "author": "LisaSu",
+   "kind": "原创",
+   "time_bj": "2026-12-25 04:18",
+   "time_utc": "2026-12-24 20:18 UTC",
+   "ts": 1798143514,
+   "text": "Merry Christmas! So much to be grateful for this year.  Wishing everyone a happy, healthy and restful holiday. 🎄 https://t.co/ohSwuUpHaV",
+   "likes": 2950,
+   "views": 47913,
+   "replies": 113,
+   "reposts": 119,
+   "quotes": 10,
+   "replying_to": null,
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "group": "C",
+   "name": "Lisa Su (AMD)"
+  }
+ ]
+}

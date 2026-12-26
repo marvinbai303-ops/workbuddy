@@ -1,0 +1,47 @@
+{
+ "group": "A",
+ "window_bj": [
+  "2026-12-24 16:47",
+  "2026-12-25 16:47"
+ ],
+ "coverage": [
+  {
+   "group": "A",
+   "name": "Sam Altman (OpenAI)",
+   "handle": "sama",
+   "note": "已翻到窗口起点之前（1 页）",
+   "status": "confirmed_posts",
+   "count": 1,
+   "latest_post_bj": "2026-12-25 02:14"
+  }
+ ],
+ "posts": [
+  {
+   "id": "2136163636779642958",
+   "url": "https://x.com/sama/status/2136163636779642958",
+   "owner": "sama",
+   "author": "sama",
+   "kind": "引用",
+   "time_bj": "2026-12-25 02:14",
+   "time_utc": "2026-12-24 18:14 UTC",
+   "ts": 1798136073,
+   "text": "Whoa",
+   "likes": 6241,
+   "views": 930329,
+   "replies": 842,
+   "reposts": 266,
+   "quotes": 73,
+   "replying_to": null,
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "quoted": {
+    "url": "https://x.com/OpenAI/status/2135793003688288338",
+    "id": "2135793003688288338",
+    "author": "OpenAI",
+    "text": "What you are about to see was created collaboratively between humans and GPT-Ada, one of our Voyager models.\n\nhttps://openai.com/index/animating-worlds/"
+   },
+   "group": "A",
+   "name": "Sam Altman (OpenAI)"
+  }
+ ]
+}

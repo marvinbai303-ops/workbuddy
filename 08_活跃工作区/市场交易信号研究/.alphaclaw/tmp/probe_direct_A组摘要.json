@@ -1,0 +1,19 @@
+{
+ "group": "A",
+ "window_bj": [
+  "2026-12-24 16:47",
+  "2026-12-25 16:47"
+ ],
+ "coverage": [
+  {
+   "group": "A",
+   "name": "Sam Altman (OpenAI)",
+   "handle": "sama",
+   "note": "接口失败：HTTP 500",
+   "status": "failed",
+   "count": 0,
+   "latest_post_bj": null
+  }
+ ],
+ "posts": []
+}

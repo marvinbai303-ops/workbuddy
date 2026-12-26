@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄金股ETF份额净申赎监测｜2026-09-28 至 2026-12-25</title>
+<style>
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#18212F; --muted:#66707F; --line:#E6E9EF;
+  --in:#C8403C; --out:#22855C; --navy:#1E3A5F; --gold:#B8892E;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1260px;margin:0 auto;padding:26px 24px 36px;}
+.hero{
+  background:linear-gradient(120deg,#182539 0%,#22344E 62%,#2B3F5C 100%);
+  color:#fff;border-radius:16px;padding:24px 30px 22px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(216,179,106,.22) 0%,rgba(216,179,106,0) 68%);
+}
+.eyebrow{font-size:11.5px;letter-spacing:2.4px;color:#D8B36A;font-weight:600;}
+.hero h1{font-size:26px;margin:9px 0 7px;font-weight:650;letter-spacing:.4px;}
+.sub{color:#C8D3E3;font-size:13px;line-height:1.75;margin:0;max-width:1120px;}
+.sub b{color:#fff;font-weight:600;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;}
+.pill{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);color:#DAE4F2;padding:4px 11px;border-radius:999px;font-size:11.5px;}
+.dl-btn{
+  position:absolute;right:26px;top:24px;z-index:2;background:#D8B36A;color:#1B2A3F;
+  padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:650;text-decoration:none;letter-spacing:.3px;
+}
+.dl-btn:hover{background:#E6C481;}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 16px;}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px 12px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+.k-label{font-size:11.5px;color:var(--muted);letter-spacing:.2px;}
+.k-val{font-size:23px;font-weight:650;margin-top:7px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.k-val small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0;}
+.k-note{font-size:11px;color:#8B94A3;margin-top:6px;line-height:1.55;}
+.up{color:var(--in);} .dn{color:var(--out);}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px 12px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.card-title{font-size:15.5px;font-weight:650;letter-spacing:.2px;}
+.card-title span.no{color:var(--gold);margin-right:6px;font-weight:700;}
+.card-sub{font-size:12px;color:var(--muted);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:#4A5565;padding:2px 0 4px;}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px;}
+.legend .lg-item{cursor:default;padding:2px 4px;border-radius:5px;transition:background .12s;}
+.legend .lg-item:hover{background:#F1F4F8;}
+.legend .lg-item small{color:#98A2B3;font-size:10.5px;margin-left:2px;}
+.legend .hint{color:#98A2B3;font-size:11.5px;margin-left:auto;}
+
+.viz{position:relative;}
+.viz svg{width:100%;height:auto;display:block;overflow:visible;}
+.tip{
+  position:absolute;z-index:30;min-width:212px;max-width:290px;background:rgba(20,30,44,.96);
+  color:#EDF2F8;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;
+  pointer-events:none;box-shadow:0 10px 28px rgba(15,23,42,.28);opacity:0;transition:opacity .1s;
+}
+.tip.show{opacity:1;}
+.tt-h{display:flex;justify-content:space-between;gap:12px;color:#A9BCD3;font-size:11px;margin-bottom:4px;}
+.tt-total{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:650;margin:1px 0 6px;}
+.tt-total b.pos{color:#FF8B80;} .tt-total b.neg{color:#63D2A0;}
+.tt-rows{border-top:1px dashed rgba(255,255,255,.18);padding-top:6px;display:grid;gap:2px;}
+.tt-row{display:flex;justify-content:space-between;gap:14px;font-size:11.5px;}
+.tt-row .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;}
+.tt-row .pos{color:#FF8B80;} .tt-row .neg{color:#63D2A0;}
+.tt-foot{border-top:1px dashed rgba(255,255,255,.18);margin-top:6px;padding-top:5px;color:#BECDE0;font-size:11px;display:flex;justify-content:space-between;gap:10px;}
+
+.grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:stretch;}
+.grid-2 .card{margin-bottom:14px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;}
+th{font-weight:600;color:#5B6676;text-align:right;padding:7px 7px;border-bottom:1.5px solid #DCE2EB;font-size:11.5px;white-space:nowrap;}
+th:first-child,td:first-child{text-align:left;}
+td{padding:8px 7px;border-bottom:1px solid #EEF1F5;text-align:right;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr.total-row td{font-weight:650;border-top:1.5px solid #DCE2EB;border-bottom:none;background:#FAFBFD;}
+.fund-cell{display:flex;align-items:center;gap:7px;font-weight:550;}
+.fund-cell i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:0 0 auto;}
+.fund-cell small{color:#98A2B3;font-weight:400;font-size:10.5px;margin-left:2px;}
+
+.mrow{display:grid;grid-template-columns:64px 1fr 68px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #EDF0F5;font-size:12.5px;}
+.mrow:last-child{border-bottom:none;}
+.mlabel{color:#3C4757;font-weight:550;}
+.mlabel small{display:block;color:#98A2B3;font-size:10.5px;font-weight:400;margin-top:1px;}
+.mtrack{position:relative;height:16px;background:#F4F6F9;border-radius:4px;}
+.mtrack::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#C9D1DD;z-index:2;}
+.mbar{position:absolute;top:2px;height:12px;border-radius:3px;}
+.mbar.up{background:var(--in);left:50%;}
+.mbar.dn{background:var(--out);right:50%;}
+.mval{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;}
+
+.keypoints{margin:4px 0 0;padding:0;list-style:none;}
+.keypoints li{position:relative;padding-left:22px;font-size:12.5px;line-height:1.75;color:#3C4757;margin-bottom:8px;}
+.keypoints li:last-child{margin-bottom:2px;}
+.keypoints li b{color:var(--ink);}
+.keypoints li .n{position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:#F3EAD7;color:#9A7526;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;}
+
+.top-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.top-grid .card{margin-bottom:14px;}
+.contrib{font-size:11.5px;color:#5F6B7C;font-weight:400;text-align:left;padding-left:8px;}
+.mini-h{font-size:13px;font-weight:650;margin:0 0 4px;}
+.mini-h small{font-weight:400;color:#98A2B3;font-size:11.5px;margin-left:6px;}
+
+.callout{margin-top:10px;background:#F7F9FC;border:1px solid #E4EAF2;border-left:3px solid #B8892E;border-radius:8px;padding:10px 14px;}
+.callout-t{font-size:12.5px;font-weight:650;color:#2A3648;margin-bottom:4px;}
+.callout-b{font-size:12px;line-height:1.75;color:#4A5565;}
+.callout-b b{color:#1E2A3A;}
+
+.fine{font-size:12px;color:#66707F;line-height:1.85;}
+.fine ul{margin:4px 0 0;padding-left:18px;}
+.fine li{margin-bottom:3px;}
+.fine b{color:#3C4757;font-weight:600;}
+.foot{font-size:11.5px;color:#98A2B3;text-align:center;margin-top:6px;line-height:1.7;}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .grid-2,.top-grid{grid-template-columns:1fr;}
+  .dl-btn{position:static;display:inline-block;margin-top:12px;}
+}
+@media (max-width:640px){
+  .page{padding:16px 12px 26px;}
+  .kpis{grid-template-columns:repeat(2,1fr);}
+  .hero{padding:20px 18px;}
+  .hero h1{font-size:21px;}
+  .card{padding:14px 12px 10px;overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <a class="dl-btn" href="gold_etf_net_flow_daily.csv" download>下载逐日数据 CSV</a>
+    <div class="eyebrow">ETF FLOW MONITOR · 资金流监测</div>
+    <h1>黄金股 ETF 份额净申赎监测</h1>
+    <p class="sub">
+      统计范围：跟踪 <b>中证沪深港黄金产业股票指数（931238）</b> 的全部 <b>6 只场内 ETF</b>（517520、159562、517400、159321、159315、159322）；不含场外联接基金。<br>
+      统计区间：<b>2026-09-28 至 2026-12-25</b>（近三个月内共 60 个交易日）｜ 单位：<b>亿份</b> ｜ 口径：净申赎 = 当日基金份额合计 − 前一交易日基金份额合计
+    </p>
+    <div class="hero-meta">
+      <span class="pill">数据源：同花顺 iFinD 基金份额合计（日频）</span>
+      <span class="pill">期末份额经 Wind 流通份额交叉核对一致</span>
+      <span class="pill">生成时间：2026-12-25 16:24</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+  <div class="k-label">区间累计净申赎</div>
+  <div class="k-val up">+0.025<small>亿份</small></div>
+  <div class="k-note">占期初总份额 +0.02%，区间总量几乎打平</div>
+</div><div class="kpi">
+  <div class="k-label">期末总份额（6 只合计）</div>
+  <div class="k-val">112.93<small>亿份</small></div>
+  <div class="k-note">期初 112.91 亿份 ｜ 最高 125.61 亿份（11-12）</div>
+</div><div class="kpi">
+  <div class="k-label">净申购 / 净赎回天数</div>
+  <div class="k-val"><span class="up">24</span> / <span class="dn">33</span><small>天</small></div>
+  <div class="k-note">另有 3 个交易日全部产品份额零变动</div>
+</div><div class="kpi">
+  <div class="k-label">单日最大净申购</div>
+  <div class="k-val up">+5.815<small>亿份</small></div>
+  <div class="k-note">11-05，永赢贡献 +4.625（占 80%）</div>
+</div><div class="kpi">
+  <div class="k-label">单日最大净赎回</div>
+  <div class="k-val dn">−4.985<small>亿份</small></div>
+  <div class="k-note">11-02，永赢贡献 −4.080（占 82%）</div>
+</div><div class="kpi">
+  <div class="k-label">累计净流入峰值</div>
+  <div class="k-val up">+12.70<small>亿份</small></div>
+  <div class="k-note">11-12 见顶；期末回落至 +0.025，总份额自峰值回落 10.1%</div>
+</div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">图 1</span>全市场黄金股 ETF 每日份额净申赎（一级市场口径 · 连续柱状图）</div>
+      <div class="card-sub">净申赎 = 一级市场申购赎回带来的基金总份额变动，不含二级市场买卖成交 ｜ 60 个交易日逐日柱状 ｜ 下方面板为区间累计净申赎</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#C8403C"></i>净申购</span>
+      <span><i style="background:#22855C"></i>净赎回</span>
+      <span><i style="background:#1E3A5F;border-radius:50%"></i>累计净申赎（下方面板）</span>
+      <span class="hint">鼠标悬停查看当日分产品明细</span>
+    </div>
+    <div class="viz" id="viz1"><div class="tip" id="tip1"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">图 2</span>分产品份额净申赎结构（一级市场口径 · 连续堆叠柱状图）</div>
+      <div class="card-sub">正值按产品向上堆叠（净申购），负值按产品向下堆叠（净赎回）｜ 黑点为当日合计净申赎</div>
+    </div>
+    <div class="legend" id="lg2"></div>
+    <div class="viz" id="viz2"><div class="tip" id="tip2"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">图 3</span>二级市场成交量（连续堆叠柱状图）</div>
+      <div class="card-sub">二级市场买卖撮合成交的份额（成交量），只在场内持有人之间换手，不改变基金总份额 ｜ 单位：亿份</div>
+    </div>
+    <div class="legend" id="lg3"></div>
+    <div class="viz" id="viz3"><div class="tip" id="tip3"></div></div>
+    <div class="callout">
+      <div class="callout-t">口径辨析：净申赎为 0 ≠ 二级市场没有成交</div>
+      <div class="callout-b">以 2026-12-23 为例：华安（159321）二级市场成交 <b>2,268.60 万份</b>（成交额 2,763.47 万元、换手率 4.26%），工银（159315）成交 <b>985.68 万份</b>（成交额 1,289.91 万元、换手率 4.78%），二级市场交易活跃；但两者当日总份额均未变化（净申赎为 0），说明当日没有发生净申购/净赎回（或申购与赎回等额相抵）。二级市场买入卖出的份额只在投资者账户之间转移，基金总份额不变；只有一级市场申购赎回才会改变总份额，因此不计入“份额净申赎”。</div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">表 1</span>分产品区间汇总</div>
+        <div class="card-sub">2026-09-28 至 2026-12-25 ｜ 单位：亿份</div>
+      </div>
+      <table>
+<thead><tr><th>基金</th><th>期初<br>份额</th><th>期末<br>份额</th><th>区间<br>净申赎</th><th>期末<br>占比</th><th>净申购 /<br>净赎回（天）</th><th>最大单日<br>流入</th><th>最大单日<br>流出</th></tr></thead>
+<tbody><tr>
+      <td><div class="fund-cell"><i style="background:#B8892E"></i>黄金股ETF永赢<small>517520.SH</small></div></td>
+      <td>68.03</td>
+      <td>69.26</td>
+      <td class="up" style="font-weight:650">+1.235</td>
+      <td>61.3%</td>
+      <td>29 / 28</td>
+      <td class="up">+5.410<span style="color:#98A2B3;font-weight:400"> 11-10</span></td>
+      <td class="dn">−4.080<span style="color:#98A2B3;font-weight:400"> 11-02</span></td>
+    </tr><tr>
+      <td><div class="fund-cell"><i style="background:#4E79A7"></i>黄金股ETF华夏<small>159562.SZ</small></div></td>
+      <td>26.27</td>
+      <td>25.23</td>
+      <td class="dn" style="font-weight:650">−1.040</td>
+      <td>22.3%</td>
+      <td>24 / 29</td>
+      <td class="up">+0.790<span style="color:#98A2B3;font-weight:400"> 11-05</span></td>
+      <td class="dn">−0.920<span style="color:#98A2B3;font-weight:400"> 11-02</span></td>
+    </tr><tr>
+      <td><div class="fund-cell"><i style="background:#7E5CA6"></i>黄金股ETF国泰<small>517400.SH</small></div></td>
+      <td>10.42</td>
+      <td>9.66</td>
+      <td class="dn" style="font-weight:650">−0.760</td>
+      <td>8.6%</td>
+      <td>20 / 35</td>
+      <td class="up">+0.630<span style="color:#98A2B3;font-weight:400"> 10-16</span></td>
+      <td class="dn">−0.500<span style="color:#98A2B3;font-weight:400"> 11-03</span></td>
+    </tr><tr>
+      <td><div class="fund-cell"><i style="background:#E09A3E"></i>黄金股ETF华安<small>159321.SZ</small></div></td>
+      <td>5.03</td>
+      <td>5.32</td>
+      <td class="up" style="font-weight:650">+0.290</td>
+      <td>4.7%</td>
+      <td>23 / 24</td>
+      <td class="up">+0.160<span style="color:#98A2B3;font-weight:400"> 11-05</span></td>
+      <td class="dn">−0.145<span style="color:#98A2B3;font-weight:400"> 11-26</span></td>
+    </tr><tr>
+      <td><div class="fund-cell"><i style="background:#8C8F96"></i>黄金股ETF工银<small>159315.SZ</small></div></td>
+      <td>1.94</td>
+      <td>2.06</td>
+      <td class="up" style="font-weight:650">+0.120</td>
+      <td>1.8%</td>
+      <td>17 / 21</td>
+      <td class="up">+0.070<span style="color:#98A2B3;font-weight:400"> 10-20</span></td>
+      <td class="dn">−0.030<span style="color:#98A2B3;font-weight:400"> 11-27</span></td>
+    </tr><tr>
+      <td><div class="fund-cell"><i style="background:#4FA3A5"></i>黄金股ETF平安<small>159322.SZ</small></div></td>
+      <td>1.21</td>
+      <td>1.39</td>
+      <td class="up" style="font-weight:650">+0.180</td>
+      <td>1.2%</td>
+      <td>20 / 13</td>
+      <td class="up">+0.050<span style="color:#98A2B3;font-weight:400"> 11-18</span></td>
+      <td class="dn">−0.030<span style="color:#98A2B3;font-weight:400"> 11-05</span></td>
+    </tr><tr class="total-row">
+  <td>合计（6 只）</td>
+  <td>112.91</td>
+  <td>112.93</td>
+  <td class="up">+0.025</td>
+  <td>100.0%</td>
+  <td>24 / 33</td>
+  <td class="up">+5.815<span style="color:#98A2B3;font-weight:400"> 11-05</span></td>
+  <td class="dn">−4.985<span style="color:#98A2B3;font-weight:400"> 11-02</span></td>
+</tr></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">图 4</span>月度净申赎</div>
+        <div class="card-sub">自然月合计 ｜ 亿份</div>
+      </div>
+      <div class="mrow">
+      <div class="mlabel">9月<small>3 个交易日</small></div>
+      <div class="mtrack"><div class="mbar up" style="width:4.09%"></div></div>
+      <div class="mval up">+0.230</div>
+    </div><div class="mrow">
+      <div class="mlabel">10月<small>17 个交易日</small></div>
+      <div class="mtrack"><div class="mbar up" style="width:44.85%"></div></div>
+      <div class="mval up">+2.525</div>
+    </div><div class="mrow">
+      <div class="mlabel">11月<small>21 个交易日</small></div>
+      <div class="mtrack"><div class="mbar dn" style="width:50.00%"></div></div>
+      <div class="mval dn">−2.815</div>
+    </div><div class="mrow">
+      <div class="mlabel">12月<small>19 个交易日</small></div>
+      <div class="mtrack"><div class="mbar up" style="width:1.51%"></div></div>
+      <div class="mval up">+0.085</div>
+    </div>
+      <div style="font-size:11px;color:#98A2B3;line-height:1.6;margin-top:6px;">9 月仅含 9/28–9/30 共 3 个交易日；12 月截至 12/25 共 19 个交易日。</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">要点</span>关键观察</div>
+      <div class="card-sub">基于上述份额净申赎数据</div>
+    </div>
+    <ul class="keypoints">
+      
+<li><span class="n">1</span><b>总量几乎打平，但月度节奏剧烈。</b>区间累计净申赎 +0.025 亿份，6 只 ETF 总份额由 112.91 亿份微增至 112.93 亿份（+0.02%）。分月看：9 月末 3 日 +0.23 亿份、10 月 +2.53 亿份、11 月 −2.82 亿份、12 月至今 +0.09 亿份，净申购天数 24 天、净赎回 33 天，资金进出频繁但未形成趋势性净流入。</li>
+<li><span class="n">2</span><b>累计净流入 11-12 见顶 +12.70 亿份后基本回吐。</b>10 月至 11 月上旬资金持续流入，累计净申购于 11-12 达到峰值 +12.70 亿份（总份额同步见顶 125.61 亿份）；此后 11-16 当周净赎回 10.42 亿份、11-23 当周净赎回 0.82 亿份，累计净申赎一度降至 −1.250 亿份（12-02），期末仅余 +0.025 亿份，总份额较峰值回落 10.1%。</li>
+<li><span class="n">3</span><b>产品分化：永赢一家独大，12 月独自吸金。</b>永赢（517520）期末份额 69.26 亿份、占 6 只合计的 61.3%，区间净申购 +1.235 亿份，且 12 月净申购 +2.04 亿份，为同期唯一显著吸金产品；华夏（−1.040 亿份）、国泰（−0.760 亿份）为净流出主力，12 月分别净赎回 0.72 亿份、0.95 亿份；华安、平安、工银区间小幅净流入。</li>
+<li><span class="n">4</span><b>单日极值高度集中于 11 月上旬，且由永赢主导。</b>单日净申购最大为 11-05 的 +5.815 亿份（永赢 +4.625，占 80%），单日净赎回最大为 11-02 的 −4.985 亿份（永赢 −4.080，占 82%）；11-02 至 11-12 的 9 个交易日中有 3 次单日净申赎超过 ±4 亿份。</li>
+<li><span class="n">5</span><b>二级市场交投远大于一级申赎，但两者口径不同。</b>区间二级市场日均成交 5.42 亿份（60 日合计 324.96 亿份，单日最高 11-05 的 14.11 亿份），而日均净申赎接近于零；12-23 华安、工银净申赎均为 0，但二级市场分别成交 2,268.60 万份、985.68 万份（换手率 4.26%、4.78%）。二级市场成交只在场内持有人之间换手，不改变基金总份额，故“净申赎为 0”不代表二级市场没有成交。</li>
+
+    </ul>
+  </section>
+
+  <section class="top-grid">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">表 2</span>单日净申购 Top 5</div>
+        <div class="card-sub">单位：亿份</div>
+      </div>
+      <table><thead><tr><th>日期</th><th>合计净申赎</th><th style="text-align:left;padding-left:10px">主要贡献（亿份）</th></tr></thead><tbody><tr><td>2026-11-05 <span style="color:#98A2B3;font-size:11px">周四</span></td><td class="up" style="font-weight:650">+5.815</td><td class="contrib"><span class="up">永赢 +4.625</span> ｜ <span class="up">华夏 +0.790</span></td></tr><tr><td>2026-11-10 <span style="color:#98A2B3;font-size:11px">周二</span></td><td class="up" style="font-weight:650">+5.430</td><td class="contrib"><span class="up">永赢 +5.410</span> ｜ <span class="up">华夏 +0.040</span></td></tr><tr><td>2026-10-20 <span style="color:#98A2B3;font-size:11px">周二</span></td><td class="up" style="font-weight:650">+4.610</td><td class="contrib"><span class="up">永赢 +3.755</span> ｜ <span class="up">国泰 +0.510</span></td></tr><tr><td>2026-11-09 <span style="color:#98A2B3;font-size:11px">周一</span></td><td class="up" style="font-weight:650">+2.365</td><td class="contrib"><span class="up">永赢 +2.455</span> ｜ <span class="dn">华夏 −0.050</span></td></tr><tr><td>2026-10-16 <span style="color:#98A2B3;font-size:11px">周五</span></td><td class="up" style="font-weight:650">+2.200</td><td class="contrib"><span class="up">永赢 +1.595</span> ｜ <span class="up">国泰 +0.630</span></td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">表 3</span>单日净赎回 Top 5</div>
+        <div class="card-sub">单位：亿份</div>
+      </div>
+      <table><thead><tr><th>日期</th><th>合计净申赎</th><th style="text-align:left;padding-left:10px">主要贡献（亿份）</th></tr></thead><tbody><tr><td>2026-11-02 <span style="color:#98A2B3;font-size:11px">周一</span></td><td class="dn" style="font-weight:650">−4.985</td><td class="contrib"><span class="dn">永赢 −4.080</span> ｜ <span class="dn">华夏 −0.920</span></td></tr><tr><td>2026-11-16 <span style="color:#98A2B3;font-size:11px">周一</span></td><td class="dn" style="font-weight:650">−3.725</td><td class="contrib"><span class="dn">永赢 −3.550</span> ｜ <span class="dn">华夏 −0.200</span></td></tr><tr><td>2026-11-17 <span style="color:#98A2B3;font-size:11px">周二</span></td><td class="dn" style="font-weight:650">−2.820</td><td class="contrib"><span class="dn">永赢 −2.450</span> ｜ <span class="dn">华夏 −0.270</span></td></tr><tr><td>2026-11-19 <span style="color:#98A2B3;font-size:11px">周四</span></td><td class="dn" style="font-weight:650">−1.945</td><td class="contrib"><span class="dn">永赢 −2.005</span> ｜ <span class="up">华安 +0.025</span></td></tr><tr><td>2026-10-22 <span style="color:#98A2B3;font-size:11px">周四</span></td><td class="dn" style="font-weight:650">−1.915</td><td class="contrib"><span class="dn">永赢 −2.640</span> ｜ <span class="up">华夏 +0.530</span></td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">说明</span>统计口径与数据说明</div>
+    </div>
+    <div class="fine">
+      
+<ul>
+<li><b>统计范围：</b>跟踪中证沪深港黄金产业股票指数（931238）的全部 6 只场内 ETF —— 517520（黄金股ETF永赢）、159562（黄金股ETF华夏）、517400（黄金股ETF国泰）、159321（黄金股ETF华安）、159315（黄金股ETF工银）、159322（黄金股ETF平安）；不含场外联接基金。经 iFinD 按跟踪指数筛选，全市场名称含“黄金”的股票型 ETF 中仅上述 6 只挂钩该指数。</li>
+<li><b>净申赎口径：</b>净申赎（亿份）= 当日基金份额合计 − 前一交易日基金份额合计，正值记净申购、负值记净赎回；区间累计为各交易日净申赎之和（2026-09-28 的净申赎以 2026-09-25 份额为基准，9/25 为中秋假期、份额与 9/24 一致）。统计区间 2026-09-28 至 2026-12-25 共 60 个交易日，已剔除国庆等非交易日。</li>
+<li><b>数据来源：</b>同花顺 iFinD「基金份额合计」日频序列；2026-12-25 的 6 只产品份额与 Wind「流通份额」逐只核对一致。份额数据一般于次一交易日披露，最新交易日数据以数据源实际更新为准。</li>
+<li><b>特殊情形：</b>区间内全部产品份额零变动的交易日共 3 个（10-19、12-24、12-25），在图中以 0 柱呈现。净申赎以份额变动近似，未单独调整份额拆分/合并等非申赎因素（区间内份额序列未见异常跳变）。</li>
+<li><b>二级市场成交量：</b>iFinD 日频成交量（份），为场内买卖撮合成交的份额（图 3），仅反映二级市场交易活跃度；买入卖出的份额只在投资者账户之间转移，不改变基金总份额，与图 1、图 2 的份额净申赎（一级市场申赎带来的总份额变动）为两套独立口径。区间内 6 只产品每个交易日均无零成交。</li>
+<li><b>单位：</b>1 亿份 = 100,000,000 份；表中“净申购 / 净赎回（天）”为区间内单只产品出现净申购、净赎回的交易日数量。</li>
+</ul>
+
+    </div>
+  </section>
+
+  <div class="foot">
+    本页由数据分析自动生成，仅供研究参考，不构成任何投资建议。数据以同花顺 iFinD、Wind 公开披露口径为准。<br>
+    黄金股 ETF 份额净申赎监测 · 2026-09-28 至 2026-12-25
+  </div>
+</div>
+
+<script>
+const DATA = {"funds":[{"key":"517520","code":"517520.SH","short":"永赢","name":"黄金股ETF永赢","full":"永赢中证沪深港黄金产业股票ETF","color":"#B8892E"},{"key":"159562","code":"159562.SZ","short":"华夏","name":"黄金股ETF华夏","full":"华夏中证沪深港黄金产业股票ETF","color":"#4E79A7"},{"key":"517400","code":"517400.SH","short":"国泰","name":"黄金股ETF国泰","full":"国泰中证沪深港黄金产业股票ETF","color":"#7E5CA6"},{"key":"159321","code":"159321.SZ","short":"华安","name":"黄金股ETF华安","full":"华安中证沪深港黄金产业股票ETF","color":"#E09A3E"},{"key":"159315","code":"159315.SZ","short":"工银","name":"黄金股ETF工银","full":"工银中证沪深港黄金产业股票ETF","color":"#8C8F96"},{"key":"159322","code":"159322.SZ","short":"平安","name":"黄金股ETF平安","full":"平安中证沪深港黄金产业股票ETF","color":"#4FA3A5"}],"daily":[{"d":"2026-09-28","wd":"周一","f":[-1.235,0.03,-0.04,0.045,-0.005,0.01],"s":[66.794,26.3013,10.3779,5.079,1.9359,1.2241],"v":[5.161,0.9143,0.5306,0.3889,0.1905,0.0819],"vt":7.2672,"total":-1.195,"cum":-1.195,"ts":111.7122},{"d":"2026-09-29","wd":"周二","f":[0.26,0.08,-0.01,0.06,0.005,0.01],"s":[67.054,26.3813,10.3679,5.139,1.9409,1.2341],"v":[2.1323,0.6963,0.4265,0.2582,0.0885,0.0394],"vt":3.6412,"total":0.405,"cum":-0.79,"ts":112.1172},{"d":"2026-09-30","wd":"周三","f":[1.04,0.0,-0.02,-0.01,0.0,0.01],"s":[68.094,26.3813,10.3479,5.129,1.9409,1.2441],"v":[2.8004,0.5618,0.3075,0.2168,0.0717,0.0412],"vt":3.9994,"total":1.02,"cum":0.23,"ts":113.1372},{"d":"2026-10-08","wd":"周四","f":[0.005,0.02,-0.13,-0.035,0.0,0.0],"s":[68.099,26.4013,10.2179,5.094,1.9409,1.2441],"v":[1.571,0.5112,0.4692,0.3012,0.0793,0.0425],"vt":2.9744,"total":-0.14,"cum":0.09,"ts":112.9972},{"d":"2026-10-09","wd":"周五","f":[1.705,0.45,-0.04,-0.045,0.0,0.03],"s":[69.804,26.8513,10.1779,5.049,1.9409,1.2741],"v":[4.8592,1.3868,0.6612,0.4177,0.1493,0.1259],"vt":7.6001,"total":2.1,"cum":2.19,"ts":115.0972},{"d":"2026-10-12","wd":"周一","f":[0.655,0.03,0.05,0.005,0.01,0.02],"s":[70.459,26.8813,10.2279,5.054,1.9509,1.2941],"v":[2.6535,0.7917,0.4874,0.3275,0.1073,0.0855],"vt":4.4529,"total":0.77,"cum":2.96,"ts":115.8672},{"d":"2026-10-13","wd":"周二","f":[0.01,0.22,0.02,-0.005,0.0,0.01],"s":[70.469,27.1013,10.2479,5.049,1.9509,1.3041],"v":[2.7958,0.8948,0.4158,0.2289,0.1042,0.0696],"vt":4.5091,"total":0.255,"cum":3.215,"ts":116.1222},{"d":"2026-10-14","wd":"周三","f":[-0.355,0.09,0.05,0.0,0.0,0.0],"s":[70.114,27.1913,10.2979,5.049,1.9509,1.3041],"v":[2.1564,0.6565,0.3806,0.2249,0.0659,0.0432],"vt":3.5275,"total":-0.215,"cum":3.0,"ts":115.9072},{"d":"2026-10-15","wd":"周四","f":[0.135,0.07,0.14,0.02,0.035,0.01],"s":[70.249,27.2613,10.4379,5.069,1.9859,1.3141],"v":[2.4538,0.6704,0.4245,0.2646,0.154,0.0767],"vt":4.044,"total":0.41,"cum":3.41,"ts":116.3172},{"d":"2026-10-16","wd":"周五","f":[1.595,0.0,0.63,-0.025,0.0,0.0],"s":[71.844,27.2613,11.0679,5.044,1.9859,1.3141],"v":[4.0454,0.8312,1.1766,0.3569,0.1301,0.0758],"vt":6.616,"total":2.2,"cum":5.61,"ts":118.5172},{"d":"2026-10-19","wd":"周一","f":[0.0,0.0,0.0,0.0,0.0,0.0],"s":[71.844,27.2613,11.0679,5.044,1.9859,1.3141],"v":[3.0304,0.992,0.5598,0.229,0.105,0.0838],"vt":5.0,"total":0.0,"cum":5.61,"ts":118.5172},{"d":"2026-10-20","wd":"周二","f":[3.755,0.24,0.51,0.025,0.07,0.01],"s":[75.599,27.5013,11.5779,5.069,2.0559,1.3241],"v":[5.5813,0.8041,0.6867,0.2746,0.152,0.0983],"vt":7.597,"total":4.61,"cum":10.22,"ts":123.1272},{"d":"2026-10-21","wd":"周三","f":[0.11,0.14,0.14,0.005,0.03,0.0],"s":[75.709,27.6413,11.7179,5.074,2.0859,1.3241],"v":[1.4403,0.512,0.3786,0.1792,0.1157,0.0393],"vt":2.6651,"total":0.425,"cum":10.645,"ts":123.5522},{"d":"2026-10-22","wd":"周四","f":[-2.64,0.53,0.07,0.09,0.035,0.0],"s":[73.069,28.1713,11.7879,5.164,2.1209,1.3241],"v":[5.8152,1.3407,0.4167,0.341,0.1373,0.0711],"vt":8.122,"total":-1.915,"cum":8.73,"ts":121.6372},{"d":"2026-10-23","wd":"周五","f":[-1.2,0.03,-0.03,0.01,-0.005,0.0],"s":[71.869,28.2013,11.7579,5.174,2.1159,1.3241],"v":[3.8794,1.122,0.5078,0.3881,0.1323,0.0605],"vt":6.0901,"total":-1.195,"cum":7.535,"ts":120.4422},{"d":"2026-10-26","wd":"周一","f":[-1.1,-0.04,-0.07,0.02,0.005,0.04],"s":[70.769,28.1613,11.6879,5.194,2.1209,1.3641],"v":[4.552,0.9585,0.6913,0.4646,0.208,0.1085],"vt":6.9829,"total":-1.145,"cum":6.39,"ts":119.2972},{"d":"2026-10-27","wd":"周二","f":[-0.665,-0.2,-0.15,-0.025,-0.015,-0.01],"s":[70.104,27.9613,11.5379,5.169,2.1059,1.3541],"v":[2.6358,0.6903,0.442,0.2092,0.0703,0.0517],"vt":4.0993,"total":-1.065,"cum":5.325,"ts":118.2322},{"d":"2026-10-28","wd":"周三","f":[-0.505,-0.23,-0.03,-0.005,-0.02,0.0],"s":[69.599,27.7313,11.5079,5.164,2.0859,1.3541],"v":[2.3467,0.8279,0.3175,0.2137,0.141,0.0357],"vt":3.8825,"total":-0.79,"cum":4.535,"ts":117.4422},{"d":"2026-10-29","wd":"周四","f":[-0.08,-0.28,0.0,0.0,-0.005,0.0],"s":[69.519,27.4513,11.5079,5.164,2.0809,1.3541],"v":[1.5435,0.8129,0.2388,0.181,0.0687,0.0388],"vt":2.8837,"total":-0.365,"cum":4.17,"ts":117.0772},{"d":"2026-10-30","wd":"周五","f":[-1.12,-0.29,-0.06,0.055,-0.01,0.01],"s":[68.399,27.1613,11.4479,5.219,2.0709,1.3641],"v":[3.1105,1.1128,0.3443,0.2922,0.1244,0.0763],"vt":5.0605,"total":-1.415,"cum":2.755,"ts":115.6622},{"d":"2026-11-02","wd":"周一","f":[-4.08,-0.92,-0.12,0.085,0.01,0.04],"s":[64.319,26.2413,11.3279,5.304,2.0809,1.4041],"v":[6.6405,1.779,0.5714,0.4651,0.1242,0.1383],"vt":9.7185,"total":-4.985,"cum":-2.23,"ts":110.6772},{"d":"2026-11-03","wd":"周二","f":[-1.025,-0.31,-0.5,-0.015,0.0,0.0],"s":[63.294,25.9313,10.8279,5.289,2.0809,1.4041],"v":[3.0342,1.072,1.0677,0.4044,0.1012,0.0996],"vt":5.7791,"total":-1.85,"cum":-4.08,"ts":108.8272},{"d":"2026-11-04","wd":"周三","f":[-0.65,-0.27,-0.21,-0.04,0.015,-0.01],"s":[62.644,25.6613,10.6179,5.249,2.0959,1.3941],"v":[4.4922,1.9171,1.0776,0.8486,0.2727,0.2083],"vt":8.8165,"total":-1.165,"cum":-5.245,"ts":107.6622},{"d":"2026-11-05","wd":"周四","f":[4.625,0.79,0.29,0.16,-0.02,-0.03],"s":[67.269,26.4513,10.9079,5.409,2.0759,1.3641],"v":[9.1587,2.3965,1.1626,0.9467,0.2637,0.1828],"vt":14.111,"total":5.815,"cum":0.57,"ts":113.4772},{"d":"2026-11-06","wd":"周五","f":[0.895,-0.18,-0.03,0.0,-0.005,0.0],"s":[68.164,26.2713,10.8779,5.409,2.0709,1.3641],"v":[4.2303,1.1747,0.577,0.3616,0.1544,0.0899],"vt":6.5879,"total":0.68,"cum":1.25,"ts":114.1572},{"d":"2026-11-09","wd":"周一","f":[2.455,-0.05,-0.04,0.0,0.0,0.0],"s":[70.619,26.2213,10.8379,5.409,2.0709,1.3641],"v":[4.6531,0.6543,0.387,0.3814,0.0811,0.0692],"vt":6.2261,"total":2.365,"cum":3.615,"ts":116.5222},{"d":"2026-11-10","wd":"周二","f":[5.41,0.04,-0.02,0.0,0.0,0.0],"s":[76.029,26.2613,10.8179,5.409,2.0709,1.3641],"v":[7.5724,1.016,0.3418,0.2387,0.0916,0.052],"vt":9.3125,"total":5.43,"cum":9.045,"ts":121.9522},{"d":"2026-11-11","wd":"周三","f":[1.405,0.41,0.26,0.0,0.0,0.0],"s":[77.434,26.6713,11.0779,5.409,2.0709,1.3641],"v":[4.0347,1.1412,0.6278,0.2882,0.0906,0.051],"vt":6.2335,"total":2.075,"cum":11.12,"ts":124.0272},{"d":"2026-11-12","wd":"周四","f":[0.695,0.48,0.28,0.13,-0.005,0.0],"s":[78.129,27.1513,11.3579,5.539,2.0659,1.3641],"v":[3.0846,1.1973,0.6156,0.487,0.1372,0.0867],"vt":5.6084,"total":1.58,"cum":12.7,"ts":125.6072},{"d":"2026-11-13","wd":"周五","f":[-1.28,-0.08,0.08,0.125,0.035,0.0],"s":[76.849,27.0713,11.4379,5.664,2.1009,1.3641],"v":[4.3599,1.5534,0.3894,0.4401,0.12,0.0748],"vt":6.9376,"total":-1.12,"cum":11.58,"ts":124.4872},{"d":"2026-11-16","wd":"周一","f":[-3.55,-0.2,-0.11,0.105,0.01,0.02],"s":[73.299,26.8713,11.3279,5.769,2.1109,1.3841],"v":[5.787,0.8659,0.7173,0.4736,0.1008,0.0818],"vt":8.0264,"total":-3.725,"cum":7.855,"ts":120.7622},{"d":"2026-11-17","wd":"周二","f":[-2.45,-0.27,-0.12,-0.01,0.01,0.02],"s":[70.849,26.6013,11.2079,5.759,2.1209,1.4041],"v":[5.3132,1.1235,0.4119,0.5027,0.1516,0.1124],"vt":7.6153,"total":-2.82,"cum":5.035,"ts":117.9422},{"d":"2026-11-18","wd":"周三","f":[-0.59,-0.24,0.08,0.105,0.03,0.05],"s":[70.259,26.3613,11.2879,5.864,2.1509,1.4541],"v":[3.4534,0.7623,0.5182,0.6032,0.1595,0.1353],"vt":5.6319,"total":-0.565,"cum":4.47,"ts":117.3772},{"d":"2026-11-19","wd":"周四","f":[-2.005,-0.02,0.01,0.025,0.025,0.02],"s":[68.254,26.3413,11.2979,5.889,2.1759,1.4741],"v":[4.6585,0.9203,0.4348,0.4054,0.1515,0.1093],"vt":6.6798,"total":-1.945,"cum":2.525,"ts":115.4322},{"d":"2026-11-20","wd":"周五","f":[-1.55,0.13,-0.01,0.05,0.0,0.02],"s":[66.704,26.4713,11.2879,5.939,2.1759,1.4941],"v":[4.4702,1.2115,0.4524,0.4647,0.1571,0.1393],"vt":6.8952,"total":-1.36,"cum":1.165,"ts":114.0722},{"d":"2026-11-23","wd":"周一","f":[-0.66,0.08,-0.07,-0.1,-0.025,0.01],"s":[66.044,26.5513,11.2179,5.839,2.1509,1.5041],"v":[3.323,1.0494,0.5488,0.4615,0.2012,0.1383],"vt":5.7222,"total":-0.765,"cum":0.4,"ts":113.3072},{"d":"2026-11-24","wd":"周二","f":[1.625,0.22,0.05,0.01,0.0,0.0],"s":[67.669,26.7713,11.2679,5.849,2.1509,1.5041],"v":[4.1853,0.851,0.4945,0.3969,0.1395,0.1127],"vt":6.1799,"total":1.905,"cum":2.305,"ts":115.2122},{"d":"2026-11-25","wd":"周三","f":[-0.445,0.0,0.04,0.0,0.0,0.0],"s":[67.224,26.7713,11.3079,5.849,2.1509,1.5041],"v":[2.7007,0.5488,0.3735,0.2816,0.1,0.0906],"vt":4.0952,"total":-0.405,"cum":1.9,"ts":114.8072},{"d":"2026-11-26","wd":"周四","f":[-0.905,-0.05,-0.09,-0.145,-0.02,-0.01],"s":[66.319,26.7213,11.2179,5.704,2.1309,1.4941],"v":[3.8148,0.9138,0.6009,0.4964,0.1266,0.151],"vt":6.1035,"total":-1.22,"cum":0.68,"ts":113.5872},{"d":"2026-11-27","wd":"周五","f":[0.565,-0.22,-0.48,-0.145,-0.03,-0.02],"s":[66.884,26.5013,10.7379,5.559,2.1009,1.4741],"v":[3.812,1.4801,1.2101,0.5612,0.1598,0.1746],"vt":7.3978,"total":-0.33,"cum":0.35,"ts":113.2572},{"d":"2026-11-30","wd":"周一","f":[0.34,-0.55,-0.13,-0.025,-0.025,-0.02],"s":[67.224,25.9513,10.6079,5.534,2.0759,1.4541],"v":[3.2971,1.3173,0.5868,0.3616,0.136,0.1335],"vt":5.8323,"total":-0.41,"cum":-0.06,"ts":112.8472},{"d":"2026-12-01","wd":"周二","f":[-0.44,-0.17,-0.09,-0.055,-0.005,-0.02],"s":[66.784,25.7813,10.5179,5.479,2.0709,1.4341],"v":[2.6346,0.6803,0.4408,0.2465,0.0763,0.0827],"vt":4.1612,"total":-0.78,"cum":-0.84,"ts":112.0672},{"d":"2026-12-02","wd":"周三","f":[-0.295,-0.14,0.03,-0.005,0.0,0.0],"s":[66.489,25.6413,10.5479,5.474,2.0709,1.4341],"v":[2.6041,0.7414,0.3883,0.2482,0.086,0.0723],"vt":4.1403,"total":-0.41,"cum":-1.25,"ts":111.6572},{"d":"2026-12-03","wd":"周四","f":[0.725,-0.06,-0.02,-0.01,-0.005,0.0],"s":[67.214,25.5813,10.5279,5.464,2.0659,1.4341],"v":[3.2753,0.6901,0.4393,0.3245,0.1044,0.0853],"vt":4.9189,"total":0.63,"cum":-0.62,"ts":112.2872},{"d":"2026-12-04","wd":"周五","f":[1.09,-0.01,0.03,0.105,0.005,0.01],"s":[68.304,25.5713,10.5579,5.569,2.0709,1.4441],"v":[4.8977,0.8248,0.4922,0.4723,0.1175,0.1031],"vt":6.9076,"total":1.23,"cum":0.61,"ts":113.5172},{"d":"2026-12-07","wd":"周一","f":[-0.14,0.04,-0.04,0.02,0.01,0.0],"s":[68.164,25.6113,10.5179,5.589,2.0809,1.4441],"v":[2.8689,0.9142,0.4022,0.3563,0.1281,0.1063],"vt":4.776,"total":-0.11,"cum":0.5,"ts":113.4072},{"d":"2026-12-08","wd":"周二","f":[0.82,-0.09,-0.5,-0.055,0.0,-0.02],"s":[68.984,25.5213,10.0179,5.534,2.0809,1.4241],"v":[3.7979,1.0525,1.2796,0.5121,0.172,0.1429],"vt":6.957,"total":0.155,"cum":0.655,"ts":113.5622},{"d":"2026-12-09","wd":"周三","f":[0.765,-0.03,-0.19,0.0,-0.02,-0.01],"s":[69.749,25.4913,9.8279,5.534,2.0609,1.4141],"v":[2.7875,0.5693,0.4746,0.2714,0.1213,0.0826],"vt":4.3067,"total":0.515,"cum":1.17,"ts":114.0772},{"d":"2026-12-10","wd":"周四","f":[0.09,-0.15,-0.14,-0.085,0.0,-0.02],"s":[69.839,25.3413,9.6879,5.449,2.0609,1.3941],"v":[3.2076,0.7946,0.4967,0.4167,0.13,0.1127],"vt":5.1583,"total":-0.305,"cum":0.865,"ts":113.7722},{"d":"2026-12-11","wd":"周五","f":[0.05,0.01,0.0,0.005,0.0,0.0],"s":[69.889,25.3513,9.6879,5.454,2.0609,1.3941],"v":[2.3965,0.6333,0.2905,0.2762,0.1069,0.062],"vt":3.7654,"total":0.065,"cum":0.93,"ts":113.8372},{"d":"2026-12-14","wd":"周一","f":[-0.14,-0.16,-0.05,-0.02,-0.005,-0.01],"s":[69.749,25.1913,9.6379,5.434,2.0559,1.3841],"v":[1.8843,0.7564,0.2853,0.2421,0.0739,0.0686],"vt":3.3106,"total":-0.385,"cum":0.545,"ts":113.4522},{"d":"2026-12-15","wd":"周二","f":[-0.055,-0.03,-0.01,-0.025,-0.01,-0.02],"s":[69.694,25.1613,9.6279,5.409,2.0459,1.3641],"v":[1.3605,0.4207,0.1919,0.1618,0.0805,0.0527],"vt":2.2681,"total":-0.15,"cum":0.395,"ts":113.3022},{"d":"2026-12-16","wd":"周三","f":[0.22,-0.04,-0.01,-0.02,-0.01,-0.01],"s":[69.914,25.1213,9.6179,5.389,2.0359,1.3541],"v":[1.9129,0.4815,0.1833,0.1397,0.0819,0.0444],"vt":2.8437,"total":0.13,"cum":0.525,"ts":113.4322},{"d":"2026-12-17","wd":"周四","f":[0.065,-0.05,-0.05,-0.115,-0.015,0.0],"s":[69.979,25.0713,9.5679,5.274,2.0209,1.3541],"v":[1.8702,0.5448,0.2518,0.295,0.0699,0.0659],"vt":3.0976,"total":-0.165,"cum":0.36,"ts":113.2672},{"d":"2026-12-18","wd":"周五","f":[0.235,0.0,-0.01,-0.015,-0.005,0.0],"s":[70.214,25.0713,9.5579,5.259,2.0159,1.3541],"v":[2.0936,0.5016,0.2311,0.2141,0.0624,0.0484],"vt":3.1512,"total":0.205,"cum":0.565,"ts":113.4722},{"d":"2026-12-21","wd":"周一","f":[0.57,0.13,0.08,0.065,0.045,0.03],"s":[70.784,25.2013,9.6379,5.324,2.0609,1.3841],"v":[2.3835,0.578,0.3305,0.3019,0.1208,0.0912],"vt":3.8059,"total":0.92,"cum":1.485,"ts":114.3922},{"d":"2026-12-22","wd":"周二","f":[-0.755,0.02,-0.01,0.0,0.0,0.0],"s":[70.029,25.2213,9.6279,5.324,2.0609,1.3841],"v":[1.9393,0.3964,0.1692,0.182,0.0845,0.0454],"vt":2.8168,"total":-0.745,"cum":0.74,"ts":113.6472},{"d":"2026-12-23","wd":"周三","f":[-0.765,0.01,0.03,0.0,0.0,0.01],"s":[69.264,25.2313,9.6579,5.324,2.0609,1.3941],"v":[2.3008,0.4721,0.2384,0.2269,0.0986,0.0637],"vt":3.4005,"total":-0.715,"cum":0.025,"ts":112.9322},{"d":"2026-12-24","wd":"周四","f":[0.0,0.0,0.0,0.0,0.0,0.0],"s":[69.264,25.2313,9.6579,5.324,2.0609,1.3941],"v":[1.5384,0.3726,0.1947,0.1553,0.0748,0.0456],"vt":2.3814,"total":0.0,"cum":0.025,"ts":112.9322},{"d":"2026-12-25","wd":"周五","f":[0.0,0.0,0.0,0.0,0.0,0.0],"s":[69.264,25.2313,9.6579,5.324,2.0609,1.3941],"v":[1.6169,0.2651,0.1495,0.1275,0.0734,0.0388],"vt":2.2712,"total":0.0,"cum":0.025,"ts":112.9322}]};
+const FUNDS = DATA.funds;
+const DAILY = DATA.daily;
+const NF = FUNDS.length;
+const NS = 'http://www.w3.org/2000/svg';
+
+function fmt(v, d){
+  d = (d === undefined) ? 2 : d;
+  const half = Math.pow(10, -d) * 0.5;
+  if (Math.abs(v) < half) return (0).toFixed(d);
+  return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+}
+function plain(v, d){
+  d = (d === undefined) ? 2 : d;
+  return Math.abs(v) < Math.pow(10, -d) * 0.5 ? (0).toFixed(d) : v.toFixed(d);
+}
+function svgEl(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) { for (const k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+/* ---------------- Chart 1 ---------------- */
+(function(){
+  const wrap = document.getElementById('viz1');
+  const tip = document.getElementById('tip1');
+  const W = 1160, H = 540, L = 58, R = 26, n = DAILY.length;
+  const x0 = L, x1 = W - R, band = (x1 - x0) / n, bw = band * 0.64;
+  const cx = i => x0 + (i + 0.5) * band;
+
+  const svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '每日净申赎连续柱状图'});
+  wrap.insertBefore(svg, tip);
+
+  // panel geometry
+  const A_TOP = 24, A_BOT = 300, A_ZERO = (A_TOP + A_BOT) / 2, A_HALF = (A_BOT - A_TOP) / 2;
+  const yA = v => A_ZERO - v / 7 * A_HALF;
+  const B_TOP = 336, B_BOT = 470, B_H = B_BOT - B_TOP;
+  const yB = v => B_TOP + (15 - v) / 18 * B_H;
+
+  // month separators & labels
+  const monthStarts = [];
+  for (let i = 0; i < n; i++) {
+    if (i === 0 || DAILY[i].d.slice(0, 7) !== DAILY[i - 1].d.slice(0, 7)) monthStarts.push(i);
+  }
+  monthStarts.forEach(i => {
+    const x = x0 + i * band;
+    if (i > 0) svgEl('line', {x1: x, x2: x, y1: 22, y2: 470, stroke: '#E1E7EF', 'stroke-width': 1, 'stroke-dasharray': '4 4'}, svg);
+    svgEl('text', {x: x + (i === 0 ? 2 : 6), y: 13, fill: '#8B94A3', 'font-size': 11}, svg).textContent = parseInt(DAILY[i].d.slice(5, 7), 10) + '月';
+  });
+
+  // Panel A grid
+  [-6, -4, -2, 0, 2, 4, 6].forEach(t => {
+    svgEl('line', {x1: x0, x2: x1, y1: yA(t), y2: yA(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+    svgEl('text', {x: x0 - 9, y: yA(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = t > 0 ? '+' + t : (t < 0 ? '−' + Math.abs(t) : '0');
+  });
+  // Panel B grid
+  svgEl('text', {x: x0, y: 330, fill: '#7A8597', 'font-size': 11}, svg).textContent = '区间累计净申赎（亿份）';
+  [0, 4, 8, 12].forEach(t => {
+    svgEl('line', {x1: x0, x2: x1, y1: yB(t), y2: yB(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+    svgEl('text', {x: x0 - 9, y: yB(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = (t > 0 ? '+' : '') + t;
+  });
+
+  // bars
+  DAILY.forEach((r, i) => {
+    if (Math.abs(r.total) < 1e-6) return;
+    const yv = yA(r.total), y0 = yA(0);
+    svgEl('rect', {
+      x: x0 + i * band + (band - bw) / 2, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0),
+      fill: r.total > 0 ? '#C8403C' : '#22855C', rx: 1, opacity: 0.92
+    }, svg);
+  });
+
+  // extreme annotations
+  let iMax = 0, iMin = 0;
+  DAILY.forEach((r, i) => { if (r.total > DAILY[iMax].total) iMax = i; if (r.total < DAILY[iMin].total) iMin = i; });
+  svgEl('text', {x: cx(iMax), y: yA(DAILY[iMax].total) - 7, 'text-anchor': 'middle', fill: '#C8403C', 'font-size': 11, 'font-weight': 650}, svg).textContent = DAILY[iMax].d.slice(5) + ' ' + fmt(DAILY[iMax].total, 2);
+  svgEl('text', {x: cx(iMin), y: yA(DAILY[iMin].total) + 16, 'text-anchor': 'middle', fill: '#22855C', 'font-size': 11, 'font-weight': 650}, svg).textContent = DAILY[iMin].d.slice(5) + ' ' + fmt(DAILY[iMin].total, 2);
+
+  // cumulative area + line
+  let dArea = 'M ' + cx(0) + ' ' + yB(0) + ' ';
+  DAILY.forEach((r, i) => { dArea += 'L ' + cx(i) + ' ' + yB(r.cum) + ' '; });
+  dArea += 'L ' + cx(n - 1) + ' ' + yB(0) + ' Z';
+  svgEl('path', {d: dArea, fill: '#1E3A5F', opacity: 0.07}, svg);
+  let dLine = '';
+  DAILY.forEach((r, i) => { dLine += (i === 0 ? 'M ' : 'L ') + cx(i) + ' ' + yB(r.cum) + ' '; });
+  svgEl('path', {d: dLine, fill: 'none', stroke: '#1E3A5F', 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+
+  // cumulative peak & end annotations
+  let iPeak = 0;
+  DAILY.forEach((r, i) => { if (r.cum > DAILY[iPeak].cum) iPeak = i; });
+  svgEl('circle', {cx: cx(iPeak), cy: yB(DAILY[iPeak].cum), r: 3.6, fill: '#1E3A5F', stroke: '#fff', 'stroke-width': 1.5}, svg);
+  svgEl('text', {x: cx(iPeak) + 8, y: yB(DAILY[iPeak].cum) - 9, fill: '#1E3A5F', 'font-size': 11, 'font-weight': 650}, svg).textContent = '峰值 ' + fmt(DAILY[iPeak].cum, 2) + '（' + DAILY[iPeak].d.slice(5) + '）';
+  const last = DAILY[n - 1];
+  svgEl('text', {x: cx(n - 1) - 4, y: yB(last.cum) - 10, 'text-anchor': 'end', fill: '#1E3A5F', 'font-size': 11, 'font-weight': 600}, svg).textContent = '期末 ' + fmt(last.cum, 2);
+
+  // x labels
+  DAILY.forEach((r, i) => {
+    if (i % 5 === 0 || i === n - 1) {
+      svgEl('text', {x: cx(i), y: 496, 'text-anchor': 'middle', fill: '#6B7686', 'font-size': 10.5}, svg).textContent = r.d.slice(5);
+    }
+  });
+
+  // hover elements
+  const hl = svgEl('line', {x1: 0, x2: 0, y1: 22, y2: 470, stroke: '#1E2A3A', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0}, svg);
+  const ab = svgEl('rect', {x: 0, y: 0, width: bw, height: 0, fill: 'none', stroke: '#1E2A3A', 'stroke-width': 1.2, rx: 1.5, opacity: 0}, svg);
+  const ov = svgEl('rect', {x: x0, y: 22, width: x1 - x0, height: 450, fill: 'transparent'}, svg);
+
+  let nPct = 0;
+  function onMove(ev){
+    const rect = svg.getBoundingClientRect();
+    const sx = (ev.clientX - rect.left) / rect.width * W;
+    let i = Math.floor((sx - x0) / band);
+    if (i < 0 || i >= n) { hide(); return; }
+    const r = DAILY[i];
+    hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i)); hl.setAttribute('opacity', 0.35);
+    ab.setAttribute('x', x0 + i * band + (band - bw) / 2);
+    ab.setAttribute('y', Math.min(yA(r.total), yA(0)));
+    ab.setAttribute('height', Math.max(1, Math.abs(yA(r.total) - yA(0))));
+    ab.setAttribute('opacity', 1);
+
+    const rows = FUNDS.map((f, k) => ({f: f, v: r.f[k]})).filter(o => Math.abs(o.v) >= 0.0005).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+    const cls = r.total > 0 ? 'pos' : (r.total < 0 ? 'neg' : '');
+    let html = '<div class="tt-h"><span>' + r.d + ' ' + r.wd + '</span><span>第 ' + (i + 1) + '/' + n + ' 个交易日</span></div>' +
+      '<div class="tt-total"><span>合计净申赎</span><b class="' + cls + '">' + fmt(r.total, 3) + ' 亿份</b></div>' +
+      '<div class="tt-rows">';
+    if (rows.length === 0) {
+      html += '<div class="tt-row" style="color:#A9BCD3">当日全部产品份额零变动</div>';
+    } else {
+      rows.forEach(o => {
+        html += '<div class="tt-row"><span><span class="dot" style="background:' + o.f.color + '"></span>' + o.f.short + '</span><span class="' + (o.v > 0 ? 'pos' : 'neg') + '">' + fmt(o.v, 3) + '</span></div>';
+      });
+    }
+    html += '</div><div class="tt-foot"><span>累计净申赎 ' + fmt(r.cum, 2) + ' 亿份</span><span>全市场 ' + plain(r.ts, 2) + ' 亿份</span></div>';
+    tip.innerHTML = html;
+    tip.classList.add('show');
+
+    const wr = wrap.getBoundingClientRect();
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = ev.clientX - wr.left + 16;
+    if (left + tw > wr.width - 6) left = ev.clientX - wr.left - tw - 16;
+    if (left < 6) left = 6;
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(8, Math.min(70, wr.height - th - 8)) + 'px';
+  }
+  function hide(){
+    hl.setAttribute('opacity', 0);
+    ab.setAttribute('opacity', 0);
+    tip.classList.remove('show');
+  }
+  svg.addEventListener('pointermove', onMove);
+  svg.addEventListener('pointerleave', hide);
+})();
+
+/* ---------------- Chart 2 ---------------- */
+(function(){
+  const wrap = document.getElementById('viz2');
+  const tip = document.getElementById('tip2');
+  const lg = document.getElementById('lg2');
+  const W = 1160, H = 470, L = 58, R = 26, n = DAILY.length;
+  const x0 = L, x1 = W - R, band = (x1 - x0) / n, bw = band * 0.68;
+  const cx = i => x0 + (i + 0.5) * band;
+  const TOP = 26, BOT = 418, ZERO = (TOP + BOT) / 2, HALF = (BOT - TOP) / 2;
+  const y = v => ZERO - v / 7 * HALF;
+  let hlKey = null;
+  let svg = null;
+
+  // legend
+  lg.innerHTML = '';
+  FUNDS.forEach(f => {
+    const sp = document.createElement('span');
+    sp.className = 'lg-item';
+    sp.innerHTML = '<i style="background:' + f.color + '"></i>' + f.short + ' <small>' + f.code + '</small>';
+    sp.addEventListener('mouseenter', () => { hlKey = f.key; draw(); });
+    sp.addEventListener('mouseleave', () => { hlKey = null; draw(); });
+    lg.appendChild(sp);
+  });
+  const hint = document.createElement('span');
+  hint.className = 'hint';
+  hint.textContent = '悬停图例可高亮对应产品 ｜ 图例按期末份额降序';
+  lg.appendChild(hint);
+
+  let tipHandler = null;
+
+  function draw(){
+    if (svg) svg.remove();
+    svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '分产品净申赎堆叠柱状图'});
+    wrap.insertBefore(svg, tip);
+
+    // month separators & labels
+    for (let i = 0; i < n; i++) {
+      if (i === 0 || DAILY[i].d.slice(0, 7) !== DAILY[i - 1].d.slice(0, 7)) {
+        const x = x0 + i * band;
+        if (i > 0) svgEl('line', {x1: x, x2: x, y1: TOP, y2: BOT, stroke: '#E1E7EF', 'stroke-width': 1, 'stroke-dasharray': '4 4'}, svg);
+        svgEl('text', {x: x + (i === 0 ? 2 : 6), y: 13, fill: '#8B94A3', 'font-size': 11}, svg).textContent = parseInt(DAILY[i].d.slice(5, 7), 10) + '月';
+      }
+    }
+    // grid
+    [-6, -4, -2, 0, 2, 4, 6].forEach(t => {
+      svgEl('line', {x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+      svgEl('text', {x: x0 - 9, y: y(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = t > 0 ? '+' + t : (t < 0 ? '−' + Math.abs(t) : '0');
+    });
+    // bars
+    DAILY.forEach((r, i) => {
+      let pos = 0, neg = 0;
+      for (let k = 0; k < NF; k++) {
+        const v = r.f[k];
+        if (v > 0) {
+          const yTop = y(pos + v), yBot = y(pos);
+          svgEl('rect', {x: x0 + i * band + (band - bw) / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: FUNDS[k].color, opacity: (hlKey === null || hlKey === FUNDS[k].key) ? 0.95 : 0.15}, svg);
+          pos += v;
+        } else if (v < 0) {
+          const yTop = y(neg), yBot = y(neg + v);
+          svgEl('rect', {x: x0 + i * band + (band - bw) / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: FUNDS[k].color, opacity: (hlKey === null || hlKey === FUNDS[k].key) ? 0.95 : 0.15}, svg);
+          neg += v;
+        }
+      }
+      svgEl('circle', {cx: cx(i), cy: y(r.total), r: 1.9, fill: '#18212F', opacity: (hlKey === null ? 0.85 : 0.15)}, svg);
+    });
+    // x labels
+    DAILY.forEach((r, i) => {
+      if (i % 5 === 0 || i === n - 1) {
+        svgEl('text', {x: cx(i), y: 444, 'text-anchor': 'middle', fill: '#6B7686', 'font-size': 10.5}, svg).textContent = r.d.slice(5);
+      }
+    });
+
+    // hover
+    const hl = svgEl('line', {x1: 0, x2: 0, y1: TOP, y2: BOT, stroke: '#1E2A3A', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0}, svg);
+    const ov = svgEl('rect', {x: x0, y: TOP, width: x1 - x0, height: BOT - TOP + 8, fill: 'transparent'}, svg);
+
+    function hide(){
+      hl.setAttribute('opacity', 0);
+      tip.classList.remove('show');
+    }
+    function onMove(ev){
+      const rect = svg.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) / rect.width * W;
+      let i = Math.floor((sx - x0) / band);
+      if (i < 0 || i >= n) { hide(); return; }
+      const r = DAILY[i];
+      hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i)); hl.setAttribute('opacity', 0.35);
+      const rows = FUNDS.map((f, k) => ({f: f, v: r.f[k]})).filter(o => Math.abs(o.v) >= 0.0005).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+      const cls = r.total > 0 ? 'pos' : (r.total < 0 ? 'neg' : '');
+      let html = '<div class="tt-h"><span>' + r.d + ' ' + r.wd + '</span><span>第 ' + (i + 1) + '/' + n + ' 个交易日</span></div>' +
+        '<div class="tt-total"><span>合计净申赎</span><b class="' + cls + '">' + fmt(r.total, 3) + ' 亿份</b></div><div class="tt-rows">';
+      if (rows.length === 0) {
+        html += '<div class="tt-row" style="color:#A9BCD3">当日全部产品份额零变动</div>';
+      } else {
+        rows.forEach(o => {
+          html += '<div class="tt-row"><span><span class="dot" style="background:' + o.f.color + '"></span>' + o.f.name + '</span><span class="' + (o.v > 0 ? 'pos' : 'neg') + '">' + fmt(o.v, 3) + '</span></div>';
+        });
+      }
+      html += '</div><div class="tt-foot"><span>累计净申赎 ' + fmt(r.cum, 2) + ' 亿份</span><span>全市场 ' + plain(r.ts, 2) + ' 亿份</span></div>';
+      tip.innerHTML = html;
+      tip.classList.add('show');
+      const wr = wrap.getBoundingClientRect();
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = ev.clientX - wr.left + 16;
+      if (left + tw > wr.width - 6) left = ev.clientX - wr.left - tw - 16;
+      if (left < 6) left = 6;
+      tip.style.left = left + 'px';
+      tip.style.top = Math.max(8, Math.min(60, wr.height - th - 8)) + 'px';
+    }
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerleave', hide);
+  }
+  draw();
+})();
+
+/* ---------------- Chart 3: 二级市场成交量 ---------------- */
+(function(){
+  const wrap = document.getElementById('viz3');
+  const tip = document.getElementById('tip3');
+  const lg = document.getElementById('lg3');
+  const W = 1160, H = 430, L = 58, R = 26, n = DAILY.length;
+  const x0 = L, x1 = W - R, band = (x1 - x0) / n, bw = band * 0.68;
+  const cx = i => x0 + (i + 0.5) * band;
+  const TOP = 26, BOT = 372, YMAX = 16;
+  const y = v => BOT - v / YMAX * (BOT - TOP);
+  let hlKey = null;
+  let svg = null;
+
+  lg.innerHTML = '';
+  FUNDS.forEach(f => {
+    const sp = document.createElement('span');
+    sp.className = 'lg-item';
+    sp.innerHTML = '<i style="background:' + f.color + '"></i>' + f.short + ' <small>' + f.code + '</small>';
+    sp.addEventListener('mouseenter', () => { hlKey = f.key; draw(); });
+    sp.addEventListener('mouseleave', () => { hlKey = null; draw(); });
+    lg.appendChild(sp);
+  });
+  const hint = document.createElement('span');
+  hint.className = 'hint';
+  hint.textContent = '悬停图例可高亮对应产品 ｜ 成交量只在场内持有人之间换手，不改变总份额';
+  lg.appendChild(hint);
+
+  function draw(){
+    if (svg) svg.remove();
+    svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '二级市场成交量堆叠柱状图'});
+    wrap.insertBefore(svg, tip);
+
+    for (let i = 0; i < n; i++) {
+      if (i === 0 || DAILY[i].d.slice(0, 7) !== DAILY[i - 1].d.slice(0, 7)) {
+        const x = x0 + i * band;
+        if (i > 0) svgEl('line', {x1: x, x2: x, y1: TOP, y2: BOT, stroke: '#E1E7EF', 'stroke-width': 1, 'stroke-dasharray': '4 4'}, svg);
+        svgEl('text', {x: x + (i === 0 ? 2 : 6), y: 13, fill: '#8B94A3', 'font-size': 11}, svg).textContent = parseInt(DAILY[i].d.slice(5, 7), 10) + '月';
+      }
+    }
+    [0, 4, 8, 12, 16].forEach(t => {
+      svgEl('line', {x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+      svgEl('text', {x: x0 - 9, y: y(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = t;
+    });
+    DAILY.forEach((r, i) => {
+      let acc = 0;
+      for (let k = 0; k < NF; k++) {
+        const v = r.v[k];
+        if (v <= 0) continue;
+        const yTop = y(acc + v), yBot = y(acc);
+        svgEl('rect', {x: x0 + i * band + (band - bw) / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: FUNDS[k].color, opacity: (hlKey === null || hlKey === FUNDS[k].key) ? 0.95 : 0.15}, svg);
+        acc += v;
+      }
+    });
+    DAILY.forEach((r, i) => {
+      if (i % 5 === 0 || i === n - 1) {
+        svgEl('text', {x: cx(i), y: 398, 'text-anchor': 'middle', fill: '#6B7686', 'font-size': 10.5}, svg).textContent = r.d.slice(5);
+      }
+    });
+    const hl = svgEl('line', {x1: 0, x2: 0, y1: TOP, y2: BOT, stroke: '#1E2A3A', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0}, svg);
+    const ov = svgEl('rect', {x: x0, y: TOP, width: x1 - x0, height: BOT - TOP + 8, fill: 'transparent'}, svg);
+
+    function hide(){
+      hl.setAttribute('opacity', 0);
+      tip.classList.remove('show');
+    }
+    function onMove(ev){
+      const rect = svg.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) / rect.width * W;
+      let i = Math.floor((sx - x0) / band);
+      if (i < 0 || i >= n) { hide(); return; }
+      const r = DAILY[i];
+      hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i)); hl.setAttribute('opacity', 0.35);
+      const rows = FUNDS.map((f, k) => ({f: f, v: r.v[k]})).filter(o => o.v > 0).sort((a, b) => b.v - a.v);
+      let html = '<div class="tt-h"><span>' + r.d + ' ' + r.wd + '</span><span>二级市场成交量</span></div>' +
+        '<div class="tt-total"><span>合计成交量</span><b>' + plain(r.vt, 3) + ' 亿份</b></div><div class="tt-rows">';
+      rows.forEach(o => {
+        html += '<div class="tt-row"><span><span class="dot" style="background:' + o.f.color + '"></span>' + o.f.short + '</span><span>' + plain(o.v, 3) + '</span></div>';
+      });
+      const tr = r.vt / r.ts * 100;
+      html += '</div><div class="tt-foot"><span>全市场换手率 ' + tr.toFixed(2) + '%</span><span>当日净申赎 ' + fmt(r.total, 3) + ' 亿份</span></div>';
+      tip.innerHTML = html;
+      tip.classList.add('show');
+      const wr = wrap.getBoundingClientRect();
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = ev.clientX - wr.left + 16;
+      if (left + tw > wr.width - 6) left = ev.clientX - wr.left - tw - 16;
+      if (left < 6) left = 6;
+      tip.style.left = left + 'px';
+      tip.style.top = Math.max(8, Math.min(60, wr.height - th - 8)) + 'px';
+    }
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerleave', hide);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# 默认追踪名单：组<TAB>人物<TAB>X 账号<TAB>备注
+# 账号均经过接口核对（显示名、认证状态、简介与本人一致）。新增成员时先核对身份再加入，
+# X 上搬运号、仿冒号很多，账号认错会导致整条结论错误。以 # 开头的行会被脚本忽略。
+#
+# A 组｜科技/AI 巨头 CEO 与核心高管
+A	Elon Musk (xAI/Tesla/SpaceX)	elonmusk	时间线接口常返回 404（发帖量极大），需按「单帖补漏」处理
+A	Sam Altman (OpenAI)	sama
+A	Dario Amodei (Anthropic)	DarioAmodei	发帖极少
+A	Jensen Huang (NVIDIA)	JensenHuang	发帖极少
+A	Satya Nadella (Microsoft)	satyanadella
+A	Sundar Pichai (Google)	sundarpichai
+A	Demis Hassabis (Google DeepMind)	demishassabis
+A	Mark Zuckerberg (Meta)	finkd	发帖极少，常用 Threads/Instagram
+A	Andy Jassy (Amazon)	ajassy
+A	Tim Cook (Apple)	tim_cook
+A	Greg Brockman (OpenAI)	gdb
+A	Brad Lightcap (OpenAI)	bradlightcap
+#
+# B 组｜AI 专家、研究者与知名投资人
+B	Andrej Karpathy	karpathy
+B	Ilya Sutskever (SSI)	ilyasut	发帖极少
+B	Jim Fan (NVIDIA)	DrJimFan
+B	Fei-Fei Li (World Labs)	drfeifei
+B	Andrew Ng	AndrewYNg
+B	Marc Andreessen (a16z)	pmarca
+B	Sarah Guo (Conviction)	saranormous
+B	Elad Gil	eladgil
+B	Vinod Khosla	vkhosla
+B	Chamath Palihapitiya	chamath
+B	Balaji Srinivasan	balajis
+# Peter Thiel：@peterthiel 接口持续不可达，不进入脚本，仅在媒体检索兜底中覆盖
+# Yann LeCun：已公开声明停止在 X 发帖，不列入默认名单（账号 ylecun，用户点名时可临时加入）
+#
+# C 组｜相关上市公司高管
+C	Lisa Su (AMD)	LisaSu
+C	Cristiano Amon (Qualcomm)	cristianoamon
+C	Aaron Levie (Box)	levie
+C	Arvind Krishna (IBM)	ArvindKrishna
+# Thomas Kurian (Google Cloud)：未找到本人认证账号（@ThomasKurian 为未认证小号，不可用），仅走媒体检索
+# 中国科技公司与中概产业链高管：账号可辨识度低，按主题走媒体检索，不进入脚本

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄金股ETF份额净申赎监测｜2026-09-28 至 2026-12-25</title>
+<style>
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#18212F; --muted:#66707F; --line:#E6E9EF;
+  --in:#C8403C; --out:#22855C; --navy:#1E3A5F; --gold:#B8892E;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1260px;margin:0 auto;padding:26px 24px 36px;}
+.hero{
+  background:linear-gradient(120deg,#182539 0%,#22344E 62%,#2B3F5C 100%);
+  color:#fff;border-radius:16px;padding:24px 30px 22px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(216,179,106,.22) 0%,rgba(216,179,106,0) 68%);
+}
+.eyebrow{font-size:11.5px;letter-spacing:2.4px;color:#D8B36A;font-weight:600;}
+.hero h1{font-size:26px;margin:9px 0 7px;font-weight:650;letter-spacing:.4px;}
+.sub{color:#C8D3E3;font-size:13px;line-height:1.75;margin:0;max-width:1120px;}
+.sub b{color:#fff;font-weight:600;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;}
+.pill{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);color:#DAE4F2;padding:4px 11px;border-radius:999px;font-size:11.5px;}
+.dl-btn{
+  position:absolute;right:26px;top:24px;z-index:2;background:#D8B36A;color:#1B2A3F;
+  padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:650;text-decoration:none;letter-spacing:.3px;
+}
+.dl-btn:hover{background:#E6C481;}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 16px;}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px 12px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+.k-label{font-size:11.5px;color:var(--muted);letter-spacing:.2px;}
+.k-val{font-size:23px;font-weight:650;margin-top:7px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.k-val small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0;}
+.k-note{font-size:11px;color:#8B94A3;margin-top:6px;line-height:1.55;}
+.up{color:var(--in);} .dn{color:var(--out);}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px 12px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.card-title{font-size:15.5px;font-weight:650;letter-spacing:.2px;}
+.card-title span.no{color:var(--gold);margin-right:6px;font-weight:700;}
+.card-sub{font-size:12px;color:var(--muted);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:#4A5565;padding:2px 0 4px;}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px;}
+.legend .lg-item{cursor:default;padding:2px 4px;border-radius:5px;transition:background .12s;}
+.legend .lg-item:hover{background:#F1F4F8;}
+.legend .lg-item small{color:#98A2B3;font-size:10.5px;margin-left:2px;}
+.legend .hint{color:#98A2B3;font-size:11.5px;margin-left:auto;}
+
+.viz{position:relative;}
+.viz svg{width:100%;height:auto;display:block;overflow:visible;}
+.tip{
+  position:absolute;z-index:30;min-width:212px;max-width:290px;background:rgba(20,30,44,.96);
+  color:#EDF2F8;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;
+  pointer-events:none;box-shadow:0 10px 28px rgba(15,23,42,.28);opacity:0;transition:opacity .1s;
+}
+.tip.show{opacity:1;}
+.tt-h{display:flex;justify-content:space-between;gap:12px;color:#A9BCD3;font-size:11px;margin-bottom:4px;}
+.tt-total{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:650;margin:1px 0 6px;}
+.tt-total b.pos{color:#FF8B80;} .tt-total b.neg{color:#63D2A0;}
+.tt-rows{border-top:1px dashed rgba(255,255,255,.18);padding-top:6px;display:grid;gap:2px;}
+.tt-row{display:flex;justify-content:space-between;gap:14px;font-size:11.5px;}
+.tt-row .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;}
+.tt-row .pos{color:#FF8B80;} .tt-row .neg{color:#63D2A0;}
+.tt-foot{border-top:1px dashed rgba(255,255,255,.18);margin-top:6px;padding-top:5px;color:#BECDE0;font-size:11px;display:flex;justify-content:space-between;gap:10px;}
+
+.grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:stretch;}
+.grid-2 .card{margin-bottom:14px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;}
+th{font-weight:600;color:#5B6676;text-align:right;padding:7px 7px;border-bottom:1.5px solid #DCE2EB;font-size:11.5px;white-space:nowrap;}
+th:first-child,td:first-child{text-align:left;}
+td{padding:8px 7px;border-bottom:1px solid #EEF1F5;text-align:right;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr.total-row td{font-weight:650;border-top:1.5px solid #DCE2EB;border-bottom:none;background:#FAFBFD;}
+.fund-cell{display:flex;align-items:center;gap:7px;font-weight:550;}
+.fund-cell i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:0 0 auto;}
+.fund-cell small{color:#98A2B3;font-weight:400;font-size:10.5px;margin-left:2px;}
+
+.mrow{display:grid;grid-template-columns:64px 1fr 68px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #EDF0F5;font-size:12.5px;}
+.mrow:last-child{border-bottom:none;}
+.mlabel{color:#3C4757;font-weight:550;}
+.mlabel small{display:block;color:#98A2B3;font-size:10.5px;font-weight:400;margin-top:1px;}
+.mtrack{position:relative;height:16px;background:#F4F6F9;border-radius:4px;}
+.mtrack::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#C9D1DD;z-index:2;}
+.mbar{position:absolute;top:2px;height:12px;border-radius:3px;}
+.mbar.up{background:var(--in);left:50%;}
+.mbar.dn{background:var(--out);right:50%;}
+.mval{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;}
+
+.keypoints{margin:4px 0 0;padding:0;list-style:none;}
+.keypoints li{position:relative;padding-left:22px;font-size:12.5px;line-height:1.75;color:#3C4757;margin-bottom:8px;}
+.keypoints li:last-child{margin-bottom:2px;}
+.keypoints li b{color:var(--ink);}
+.keypoints li .n{position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:#F3EAD7;color:#9A7526;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;}
+
+.top-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.top-grid .card{margin-bottom:14px;}
+.contrib{font-size:11.5px;color:#5F6B7C;font-weight:400;text-align:left;padding-left:8px;}
+.mini-h{font-size:13px;font-weight:650;margin:0 0 4px;}
+.mini-h small{font-weight:400;color:#98A2B3;font-size:11.5px;margin-left:6px;}
+
+.callout{margin-top:10px;background:#F7F9FC;border:1px solid #E4EAF2;border-left:3px solid #B8892E;border-radius:8px;padding:10px 14px;}
+.callout-t{font-size:12.5px;font-weight:650;color:#2A3648;margin-bottom:4px;}
+.callout-b{font-size:12px;line-height:1.75;color:#4A5565;}
+.callout-b b{color:#1E2A3A;}
+
+.fine{font-size:12px;color:#66707F;line-height:1.85;}
+.fine ul{margin:4px 0 0;padding-left:18px;}
+.fine li{margin-bottom:3px;}
+.fine b{color:#3C4757;font-weight:600;}
+.foot{font-size:11.5px;color:#98A2B3;text-align:center;margin-top:6px;line-height:1.7;}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .grid-2,.top-grid{grid-template-columns:1fr;}
+  .dl-btn{position:static;display:inline-block;margin-top:12px;}
+}
+@media (max-width:640px){
+  .page{padding:16px 12px 26px;}
+  .kpis{grid-template-columns:repeat(2,1fr);}
+  .hero{padding:20px 18px;}
+  .hero h1{font-size:21px;}
+  .card{padding:14px 12px 10px;overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <a class="dl-btn" href="gold_etf_net_flow_daily.csv" download>下载逐日数据 CSV</a>
+    <div class="eyebrow">ETF FLOW MONITOR · 资金流监测</div>
+    <h1>黄金股 ETF 份额净申赎监测</h1>
+    <p class="sub">
+      统计范围：跟踪 <b>中证沪深港黄金产业股票指数（931238）</b> 的全部 <b>6 只场内 ETF</b>（517520、159562、517400、159321、159315、159322）；不含场外联接基金。<br>
+      统计区间：<b>2026-09-28 至 2026-12-25</b>（近三个月内共 60 个交易日）｜ 单位：<b>亿份</b> ｜ 口径：净申赎 = 当日基金份额合计 − 前一交易日基金份额合计
+    </p>
+    <div class="hero-meta">
+      <span class="pill">数据源：同花顺 iFinD 基金份额合计（日频）</span>
+      <span class="pill">期末份额经 Wind 流通份额交叉核对一致</span>
+      <span class="pill">生成时间：__GEN_TIME__</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    __KPI__
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">图 1</span>全市场黄金股 ETF 每日份额净申赎（一级市场口径 · 连续柱状图）</div>
+      <div class="card-sub">净申赎 = 一级市场申购赎回带来的基金总份额变动，不含二级市场买卖成交 ｜ 60 个交易日逐日柱状 ｜ 下方面板为区间累计净申赎</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#C8403C"></i>净申购</span>
+      <span><i style="background:#22855C"></i>净赎回</span>
+      <span><i style="background:#1E3A5F;border-radius:50%"></i>累计净申赎（下方面板）</span>
+      <span class="hint">鼠标悬停查看当日分产品明细</span>
+    </div>
+    <div class="viz" id="viz1"><div class="tip" id="tip1"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">图 2</span>分产品份额净申赎结构（一级市场口径 · 连续堆叠柱状图）</div>
+      <div class="card-sub">正值按产品向上堆叠（净申购），负值按产品向下堆叠（净赎回）｜ 黑点为当日合计净申赎</div>
+    </div>
+    <div class="legend" id="lg2"></div>
+    <div class="viz" id="viz2"><div class="tip" id="tip2"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">图 3</span>二级市场成交量（连续堆叠柱状图）</div>
+      <div class="card-sub">二级市场买卖撮合成交的份额（成交量），只在场内持有人之间换手，不改变基金总份额 ｜ 单位：亿份</div>
+    </div>
+    <div class="legend" id="lg3"></div>
+    <div class="viz" id="viz3"><div class="tip" id="tip3"></div></div>
+    <div class="callout">
+      <div class="callout-t">口径辨析：净申赎为 0 ≠ 二级市场没有成交</div>
+      <div class="callout-b">以 2026-12-23 为例：华安（159321）二级市场成交 <b>2,268.60 万份</b>（成交额 2,763.47 万元、换手率 4.26%），工银（159315）成交 <b>985.68 万份</b>（成交额 1,289.91 万元、换手率 4.78%），二级市场交易活跃；但两者当日总份额均未变化（净申赎为 0），说明当日没有发生净申购/净赎回（或申购与赎回等额相抵）。二级市场买入卖出的份额只在投资者账户之间转移，基金总份额不变；只有一级市场申购赎回才会改变总份额，因此不计入“份额净申赎”。</div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">表 1</span>分产品区间汇总</div>
+        <div class="card-sub">2026-09-28 至 2026-12-25 ｜ 单位：亿份</div>
+      </div>
+      __TABLE_FUNDS__
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">图 4</span>月度净申赎</div>
+        <div class="card-sub">自然月合计 ｜ 亿份</div>
+      </div>
+      __MONTHLY__
+      <div style="font-size:11px;color:#98A2B3;line-height:1.6;margin-top:6px;">9 月仅含 9/28–9/30 共 3 个交易日；12 月截至 12/25 共 19 个交易日。</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">要点</span>关键观察</div>
+      <div class="card-sub">基于上述份额净申赎数据</div>
+    </div>
+    <ul class="keypoints">
+      __KEYPOINTS__
+    </ul>
+  </section>
+
+  <section class="top-grid">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">表 2</span>单日净申购 Top 5</div>
+        <div class="card-sub">单位：亿份</div>
+      </div>
+      __TOP_INFLOW__
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div class="card-title"><span class="no">表 3</span>单日净赎回 Top 5</div>
+        <div class="card-sub">单位：亿份</div>
+      </div>
+      __TOP_OUTFLOW__
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="card-title"><span class="no">说明</span>统计口径与数据说明</div>
+    </div>
+    <div class="fine">
+      __NOTES__
+    </div>
+  </section>
+
+  <div class="foot">
+    本页由数据分析自动生成，仅供研究参考，不构成任何投资建议。数据以同花顺 iFinD、Wind 公开披露口径为准。<br>
+    黄金股 ETF 份额净申赎监测 · 2026-09-28 至 2026-12-25
+  </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const FUNDS = DATA.funds;
+const DAILY = DATA.daily;
+const NF = FUNDS.length;
+const NS = 'http://www.w3.org/2000/svg';
+
+function fmt(v, d){
+  d = (d === undefined) ? 2 : d;
+  const half = Math.pow(10, -d) * 0.5;
+  if (Math.abs(v) < half) return (0).toFixed(d);
+  return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+}
+function plain(v, d){
+  d = (d === undefined) ? 2 : d;
+  return Math.abs(v) < Math.pow(10, -d) * 0.5 ? (0).toFixed(d) : v.toFixed(d);
+}
+function svgEl(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) { for (const k in attrs) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+/* ---------------- Chart 1 ---------------- */
+(function(){
+  const wrap = document.getElementById('viz1');
+  const tip = document.getElementById('tip1');
+  const W = 1160, H = 540, L = 58, R = 26, n = DAILY.length;
+  const x0 = L, x1 = W - R, band = (x1 - x0) / n, bw = band * 0.64;
+  const cx = i => x0 + (i + 0.5) * band;
+
+  const svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '每日净申赎连续柱状图'});
+  wrap.insertBefore(svg, tip);
+
+  // panel geometry
+  const A_TOP = 24, A_BOT = 300, A_ZERO = (A_TOP + A_BOT) / 2, A_HALF = (A_BOT - A_TOP) / 2;
+  const yA = v => A_ZERO - v / 7 * A_HALF;
+  const B_TOP = 336, B_BOT = 470, B_H = B_BOT - B_TOP;
+  const yB = v => B_TOP + (15 - v) / 18 * B_H;
+
+  // month separators & labels
+  const monthStarts = [];
+  for (let i = 0; i < n; i++) {
+    if (i === 0 || DAILY[i].d.slice(0, 7) !== DAILY[i - 1].d.slice(0, 7)) monthStarts.push(i);
+  }
+  monthStarts.forEach(i => {
+    const x = x0 + i * band;
+    if (i > 0) svgEl('line', {x1: x, x2: x, y1: 22, y2: 470, stroke: '#E1E7EF', 'stroke-width': 1, 'stroke-dasharray': '4 4'}, svg);
+    svgEl('text', {x: x + (i === 0 ? 2 : 6), y: 13, fill: '#8B94A3', 'font-size': 11}, svg).textContent = parseInt(DAILY[i].d.slice(5, 7), 10) + '月';
+  });
+
+  // Panel A grid
+  [-6, -4, -2, 0, 2, 4, 6].forEach(t => {
+    svgEl('line', {x1: x0, x2: x1, y1: yA(t), y2: yA(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+    svgEl('text', {x: x0 - 9, y: yA(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = t > 0 ? '+' + t : (t < 0 ? '−' + Math.abs(t) : '0');
+  });
+  // Panel B grid
+  svgEl('text', {x: x0, y: 330, fill: '#7A8597', 'font-size': 11}, svg).textContent = '区间累计净申赎（亿份）';
+  [0, 4, 8, 12].forEach(t => {
+    svgEl('line', {x1: x0, x2: x1, y1: yB(t), y2: yB(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+    svgEl('text', {x: x0 - 9, y: yB(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = (t > 0 ? '+' : '') + t;
+  });
+
+  // bars
+  DAILY.forEach((r, i) => {
+    if (Math.abs(r.total) < 1e-6) return;
+    const yv = yA(r.total), y0 = yA(0);
+    svgEl('rect', {
+      x: x0 + i * band + (band - bw) / 2, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0),
+      fill: r.total > 0 ? '#C8403C' : '#22855C', rx: 1, opacity: 0.92
+    }, svg);
+  });
+
+  // extreme annotations
+  let iMax = 0, iMin = 0;
+  DAILY.forEach((r, i) => { if (r.total > DAILY[iMax].total) iMax = i; if (r.total < DAILY[iMin].total) iMin = i; });
+  svgEl('text', {x: cx(iMax), y: yA(DAILY[iMax].total) - 7, 'text-anchor': 'middle', fill: '#C8403C', 'font-size': 11, 'font-weight': 650}, svg).textContent = DAILY[iMax].d.slice(5) + ' ' + fmt(DAILY[iMax].total, 2);
+  svgEl('text', {x: cx(iMin), y: yA(DAILY[iMin].total) + 16, 'text-anchor': 'middle', fill: '#22855C', 'font-size': 11, 'font-weight': 650}, svg).textContent = DAILY[iMin].d.slice(5) + ' ' + fmt(DAILY[iMin].total, 2);
+
+  // cumulative area + line
+  let dArea = 'M ' + cx(0) + ' ' + yB(0) + ' ';
+  DAILY.forEach((r, i) => { dArea += 'L ' + cx(i) + ' ' + yB(r.cum) + ' '; });
+  dArea += 'L ' + cx(n - 1) + ' ' + yB(0) + ' Z';
+  svgEl('path', {d: dArea, fill: '#1E3A5F', opacity: 0.07}, svg);
+  let dLine = '';
+  DAILY.forEach((r, i) => { dLine += (i === 0 ? 'M ' : 'L ') + cx(i) + ' ' + yB(r.cum) + ' '; });
+  svgEl('path', {d: dLine, fill: 'none', stroke: '#1E3A5F', 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+
+  // cumulative peak & end annotations
+  let iPeak = 0;
+  DAILY.forEach((r, i) => { if (r.cum > DAILY[iPeak].cum) iPeak = i; });
+  svgEl('circle', {cx: cx(iPeak), cy: yB(DAILY[iPeak].cum), r: 3.6, fill: '#1E3A5F', stroke: '#fff', 'stroke-width': 1.5}, svg);
+  svgEl('text', {x: cx(iPeak) + 8, y: yB(DAILY[iPeak].cum) - 9, fill: '#1E3A5F', 'font-size': 11, 'font-weight': 650}, svg).textContent = '峰值 ' + fmt(DAILY[iPeak].cum, 2) + '（' + DAILY[iPeak].d.slice(5) + '）';
+  const last = DAILY[n - 1];
+  svgEl('text', {x: cx(n - 1) - 4, y: yB(last.cum) - 10, 'text-anchor': 'end', fill: '#1E3A5F', 'font-size': 11, 'font-weight': 600}, svg).textContent = '期末 ' + fmt(last.cum, 2);
+
+  // x labels
+  DAILY.forEach((r, i) => {
+    if (i % 5 === 0 || i === n - 1) {
+      svgEl('text', {x: cx(i), y: 496, 'text-anchor': 'middle', fill: '#6B7686', 'font-size': 10.5}, svg).textContent = r.d.slice(5);
+    }
+  });
+
+  // hover elements
+  const hl = svgEl('line', {x1: 0, x2: 0, y1: 22, y2: 470, stroke: '#1E2A3A', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0}, svg);
+  const ab = svgEl('rect', {x: 0, y: 0, width: bw, height: 0, fill: 'none', stroke: '#1E2A3A', 'stroke-width': 1.2, rx: 1.5, opacity: 0}, svg);
+  const ov = svgEl('rect', {x: x0, y: 22, width: x1 - x0, height: 450, fill: 'transparent'}, svg);
+
+  let nPct = 0;
+  function onMove(ev){
+    const rect = svg.getBoundingClientRect();
+    const sx = (ev.clientX - rect.left) / rect.width * W;
+    let i = Math.floor((sx - x0) / band);
+    if (i < 0 || i >= n) { hide(); return; }
+    const r = DAILY[i];
+    hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i)); hl.setAttribute('opacity', 0.35);
+    ab.setAttribute('x', x0 + i * band + (band - bw) / 2);
+    ab.setAttribute('y', Math.min(yA(r.total), yA(0)));
+    ab.setAttribute('height', Math.max(1, Math.abs(yA(r.total) - yA(0))));
+    ab.setAttribute('opacity', 1);
+
+    const rows = FUNDS.map((f, k) => ({f: f, v: r.f[k]})).filter(o => Math.abs(o.v) >= 0.0005).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+    const cls = r.total > 0 ? 'pos' : (r.total < 0 ? 'neg' : '');
+    let html = '<div class="tt-h"><span>' + r.d + ' ' + r.wd + '</span><span>第 ' + (i + 1) + '/' + n + ' 个交易日</span></div>' +
+      '<div class="tt-total"><span>合计净申赎</span><b class="' + cls + '">' + fmt(r.total, 3) + ' 亿份</b></div>' +
+      '<div class="tt-rows">';
+    if (rows.length === 0) {
+      html += '<div class="tt-row" style="color:#A9BCD3">当日全部产品份额零变动</div>';
+    } else {
+      rows.forEach(o => {
+        html += '<div class="tt-row"><span><span class="dot" style="background:' + o.f.color + '"></span>' + o.f.short + '</span><span class="' + (o.v > 0 ? 'pos' : 'neg') + '">' + fmt(o.v, 3) + '</span></div>';
+      });
+    }
+    html += '</div><div class="tt-foot"><span>累计净申赎 ' + fmt(r.cum, 2) + ' 亿份</span><span>全市场 ' + plain(r.ts, 2) + ' 亿份</span></div>';
+    tip.innerHTML = html;
+    tip.classList.add('show');
+
+    const wr = wrap.getBoundingClientRect();
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = ev.clientX - wr.left + 16;
+    if (left + tw > wr.width - 6) left = ev.clientX - wr.left - tw - 16;
+    if (left < 6) left = 6;
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(8, Math.min(70, wr.height - th - 8)) + 'px';
+  }
+  function hide(){
+    hl.setAttribute('opacity', 0);
+    ab.setAttribute('opacity', 0);
+    tip.classList.remove('show');
+  }
+  svg.addEventListener('pointermove', onMove);
+  svg.addEventListener('pointerleave', hide);
+})();
+
+/* ---------------- Chart 2 ---------------- */
+(function(){
+  const wrap = document.getElementById('viz2');
+  const tip = document.getElementById('tip2');
+  const lg = document.getElementById('lg2');
+  const W = 1160, H = 470, L = 58, R = 26, n = DAILY.length;
+  const x0 = L, x1 = W - R, band = (x1 - x0) / n, bw = band * 0.68;
+  const cx = i => x0 + (i + 0.5) * band;
+  const TOP = 26, BOT = 418, ZERO = (TOP + BOT) / 2, HALF = (BOT - TOP) / 2;
+  const y = v => ZERO - v / 7 * HALF;
+  let hlKey = null;
+  let svg = null;
+
+  // legend
+  lg.innerHTML = '';
+  FUNDS.forEach(f => {
+    const sp = document.createElement('span');
+    sp.className = 'lg-item';
+    sp.innerHTML = '<i style="background:' + f.color + '"></i>' + f.short + ' <small>' + f.code + '</small>';
+    sp.addEventListener('mouseenter', () => { hlKey = f.key; draw(); });
+    sp.addEventListener('mouseleave', () => { hlKey = null; draw(); });
+    lg.appendChild(sp);
+  });
+  const hint = document.createElement('span');
+  hint.className = 'hint';
+  hint.textContent = '悬停图例可高亮对应产品 ｜ 图例按期末份额降序';
+  lg.appendChild(hint);
+
+  let tipHandler = null;
+
+  function draw(){
+    if (svg) svg.remove();
+    svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '分产品净申赎堆叠柱状图'});
+    wrap.insertBefore(svg, tip);
+
+    // month separators & labels
+    for (let i = 0; i < n; i++) {
+      if (i === 0 || DAILY[i].d.slice(0, 7) !== DAILY[i - 1].d.slice(0, 7)) {
+        const x = x0 + i * band;
+        if (i > 0) svgEl('line', {x1: x, x2: x, y1: TOP, y2: BOT, stroke: '#E1E7EF', 'stroke-width': 1, 'stroke-dasharray': '4 4'}, svg);
+        svgEl('text', {x: x + (i === 0 ? 2 : 6), y: 13, fill: '#8B94A3', 'font-size': 11}, svg).textContent = parseInt(DAILY[i].d.slice(5, 7), 10) + '月';
+      }
+    }
+    // grid
+    [-6, -4, -2, 0, 2, 4, 6].forEach(t => {
+      svgEl('line', {x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+      svgEl('text', {x: x0 - 9, y: y(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = t > 0 ? '+' + t : (t < 0 ? '−' + Math.abs(t) : '0');
+    });
+    // bars
+    DAILY.forEach((r, i) => {
+      let pos = 0, neg = 0;
+      for (let k = 0; k < NF; k++) {
+        const v = r.f[k];
+        if (v > 0) {
+          const yTop = y(pos + v), yBot = y(pos);
+          svgEl('rect', {x: x0 + i * band + (band - bw) / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: FUNDS[k].color, opacity: (hlKey === null || hlKey === FUNDS[k].key) ? 0.95 : 0.15}, svg);
+          pos += v;
+        } else if (v < 0) {
+          const yTop = y(neg), yBot = y(neg + v);
+          svgEl('rect', {x: x0 + i * band + (band - bw) / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: FUNDS[k].color, opacity: (hlKey === null || hlKey === FUNDS[k].key) ? 0.95 : 0.15}, svg);
+          neg += v;
+        }
+      }
+      svgEl('circle', {cx: cx(i), cy: y(r.total), r: 1.9, fill: '#18212F', opacity: (hlKey === null ? 0.85 : 0.15)}, svg);
+    });
+    // x labels
+    DAILY.forEach((r, i) => {
+      if (i % 5 === 0 || i === n - 1) {
+        svgEl('text', {x: cx(i), y: 444, 'text-anchor': 'middle', fill: '#6B7686', 'font-size': 10.5}, svg).textContent = r.d.slice(5);
+      }
+    });
+
+    // hover
+    const hl = svgEl('line', {x1: 0, x2: 0, y1: TOP, y2: BOT, stroke: '#1E2A3A', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0}, svg);
+    const ov = svgEl('rect', {x: x0, y: TOP, width: x1 - x0, height: BOT - TOP + 8, fill: 'transparent'}, svg);
+
+    function hide(){
+      hl.setAttribute('opacity', 0);
+      tip.classList.remove('show');
+    }
+    function onMove(ev){
+      const rect = svg.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) / rect.width * W;
+      let i = Math.floor((sx - x0) / band);
+      if (i < 0 || i >= n) { hide(); return; }
+      const r = DAILY[i];
+      hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i)); hl.setAttribute('opacity', 0.35);
+      const rows = FUNDS.map((f, k) => ({f: f, v: r.f[k]})).filter(o => Math.abs(o.v) >= 0.0005).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+      const cls = r.total > 0 ? 'pos' : (r.total < 0 ? 'neg' : '');
+      let html = '<div class="tt-h"><span>' + r.d + ' ' + r.wd + '</span><span>第 ' + (i + 1) + '/' + n + ' 个交易日</span></div>' +
+        '<div class="tt-total"><span>合计净申赎</span><b class="' + cls + '">' + fmt(r.total, 3) + ' 亿份</b></div><div class="tt-rows">';
+      if (rows.length === 0) {
+        html += '<div class="tt-row" style="color:#A9BCD3">当日全部产品份额零变动</div>';
+      } else {
+        rows.forEach(o => {
+          html += '<div class="tt-row"><span><span class="dot" style="background:' + o.f.color + '"></span>' + o.f.name + '</span><span class="' + (o.v > 0 ? 'pos' : 'neg') + '">' + fmt(o.v, 3) + '</span></div>';
+        });
+      }
+      html += '</div><div class="tt-foot"><span>累计净申赎 ' + fmt(r.cum, 2) + ' 亿份</span><span>全市场 ' + plain(r.ts, 2) + ' 亿份</span></div>';
+      tip.innerHTML = html;
+      tip.classList.add('show');
+      const wr = wrap.getBoundingClientRect();
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = ev.clientX - wr.left + 16;
+      if (left + tw > wr.width - 6) left = ev.clientX - wr.left - tw - 16;
+      if (left < 6) left = 6;
+      tip.style.left = left + 'px';
+      tip.style.top = Math.max(8, Math.min(60, wr.height - th - 8)) + 'px';
+    }
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerleave', hide);
+  }
+  draw();
+})();
+
+/* ---------------- Chart 3: 二级市场成交量 ---------------- */
+(function(){
+  const wrap = document.getElementById('viz3');
+  const tip = document.getElementById('tip3');
+  const lg = document.getElementById('lg3');
+  const W = 1160, H = 430, L = 58, R = 26, n = DAILY.length;
+  const x0 = L, x1 = W - R, band = (x1 - x0) / n, bw = band * 0.68;
+  const cx = i => x0 + (i + 0.5) * band;
+  const TOP = 26, BOT = 372, YMAX = 16;
+  const y = v => BOT - v / YMAX * (BOT - TOP);
+  let hlKey = null;
+  let svg = null;
+
+  lg.innerHTML = '';
+  FUNDS.forEach(f => {
+    const sp = document.createElement('span');
+    sp.className = 'lg-item';
+    sp.innerHTML = '<i style="background:' + f.color + '"></i>' + f.short + ' <small>' + f.code + '</small>';
+    sp.addEventListener('mouseenter', () => { hlKey = f.key; draw(); });
+    sp.addEventListener('mouseleave', () => { hlKey = null; draw(); });
+    lg.appendChild(sp);
+  });
+  const hint = document.createElement('span');
+  hint.className = 'hint';
+  hint.textContent = '悬停图例可高亮对应产品 ｜ 成交量只在场内持有人之间换手，不改变总份额';
+  lg.appendChild(hint);
+
+  function draw(){
+    if (svg) svg.remove();
+    svg = svgEl('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '二级市场成交量堆叠柱状图'});
+    wrap.insertBefore(svg, tip);
+
+    for (let i = 0; i < n; i++) {
+      if (i === 0 || DAILY[i].d.slice(0, 7) !== DAILY[i - 1].d.slice(0, 7)) {
+        const x = x0 + i * band;
+        if (i > 0) svgEl('line', {x1: x, x2: x, y1: TOP, y2: BOT, stroke: '#E1E7EF', 'stroke-width': 1, 'stroke-dasharray': '4 4'}, svg);
+        svgEl('text', {x: x + (i === 0 ? 2 : 6), y: 13, fill: '#8B94A3', 'font-size': 11}, svg).textContent = parseInt(DAILY[i].d.slice(5, 7), 10) + '月';
+      }
+    }
+    [0, 4, 8, 12, 16].forEach(t => {
+      svgEl('line', {x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? '#B8C2D0' : '#EAEEF4', 'stroke-width': 1}, svg);
+      svgEl('text', {x: x0 - 9, y: y(t) + 3.5, 'text-anchor': 'end', fill: '#7A8597', 'font-size': 11}, svg).textContent = t;
+    });
+    DAILY.forEach((r, i) => {
+      let acc = 0;
+      for (let k = 0; k < NF; k++) {
+        const v = r.v[k];
+        if (v <= 0) continue;
+        const yTop = y(acc + v), yBot = y(acc);
+        svgEl('rect', {x: x0 + i * band + (band - bw) / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: FUNDS[k].color, opacity: (hlKey === null || hlKey === FUNDS[k].key) ? 0.95 : 0.15}, svg);
+        acc += v;
+      }
+    });
+    DAILY.forEach((r, i) => {
+      if (i % 5 === 0 || i === n - 1) {
+        svgEl('text', {x: cx(i), y: 398, 'text-anchor': 'middle', fill: '#6B7686', 'font-size': 10.5}, svg).textContent = r.d.slice(5);
+      }
+    });
+    const hl = svgEl('line', {x1: 0, x2: 0, y1: TOP, y2: BOT, stroke: '#1E2A3A', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0}, svg);
+    const ov = svgEl('rect', {x: x0, y: TOP, width: x1 - x0, height: BOT - TOP + 8, fill: 'transparent'}, svg);
+
+    function hide(){
+      hl.setAttribute('opacity', 0);
+      tip.classList.remove('show');
+    }
+    function onMove(ev){
+      const rect = svg.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) / rect.width * W;
+      let i = Math.floor((sx - x0) / band);
+      if (i < 0 || i >= n) { hide(); return; }
+      const r = DAILY[i];
+      hl.setAttribute('x1', cx(i)); hl.setAttribute('x2', cx(i)); hl.setAttribute('opacity', 0.35);
+      const rows = FUNDS.map((f, k) => ({f: f, v: r.v[k]})).filter(o => o.v > 0).sort((a, b) => b.v - a.v);
+      let html = '<div class="tt-h"><span>' + r.d + ' ' + r.wd + '</span><span>二级市场成交量</span></div>' +
+        '<div class="tt-total"><span>合计成交量</span><b>' + plain(r.vt, 3) + ' 亿份</b></div><div class="tt-rows">';
+      rows.forEach(o => {
+        html += '<div class="tt-row"><span><span class="dot" style="background:' + o.f.color + '"></span>' + o.f.short + '</span><span>' + plain(o.v, 3) + '</span></div>';
+      });
+      const tr = r.vt / r.ts * 100;
+      html += '</div><div class="tt-foot"><span>全市场换手率 ' + tr.toFixed(2) + '%</span><span>当日净申赎 ' + fmt(r.total, 3) + ' 亿份</span></div>';
+      tip.innerHTML = html;
+      tip.classList.add('show');
+      const wr = wrap.getBoundingClientRect();
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = ev.clientX - wr.left + 16;
+      if (left + tw > wr.width - 6) left = ev.clientX - wr.left - tw - 16;
+      if (left < 6) left = 6;
+      tip.style.left = left + 'px';
+      tip.style.top = Math.max(8, Math.min(60, wr.height - th - 8)) + 'px';
+    }
+    svg.addEventListener('pointermove', onMove);
+    svg.addEventListener('pointerleave', hide);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

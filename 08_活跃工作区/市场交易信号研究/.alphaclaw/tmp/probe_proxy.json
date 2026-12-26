@@ -1,0 +1,25 @@
+{
+ "window_bj": [
+  "2026-12-24 16:47",
+  "2026-12-25 16:47"
+ ],
+ "generated_at_bj": "2026-12-25 16:48",
+ "source": "api.fxtwitter.com（第三方公开镜像，非 X 官方接口）",
+ "coverage": [
+  {
+   "group": "A",
+   "name": "Sam Altman (OpenAI)",
+   "handle": "sama",
+   "note": "接口失败：HTTP 403",
+   "status": "failed",
+   "count": 0,
+   "latest_post_bj": null
+  }
+ ],
+ "posts": [],
+ "leads": [],
+ "known_limits": [
+  "时间线不含回复他人的帖子（只含原创、引用、转推与自己串帖的续帖）",
+  "转推条目的时间是被转原帖的发布时间，转推动作本身的时间接口不提供"
+ ]
+}
