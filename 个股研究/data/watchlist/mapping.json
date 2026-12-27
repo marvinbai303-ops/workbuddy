@@ -1,0 +1,246 @@
+{
+ "300369": {
+  "group": "tech",
+  "theme": "robot"
+ },
+ "300979": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "002668": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "302132": {
+  "group": "mfg",
+  "theme": "defense"
+ },
+ "000333": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "301333": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "300760": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "600519": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "002142": {
+  "group": "fin",
+  "theme": "finance"
+ },
+ "688293": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "300750": {
+  "group": "mfg",
+  "theme": "robot"
+ },
+ "601825": {
+  "group": "fin",
+  "theme": "finance"
+ },
+ "603587": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "300347": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "002444": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "600415": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "601168": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "002244": {
+  "group": "fin",
+  "theme": "finance"
+ },
+ "603799": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "600150": {
+  "group": "mfg",
+  "theme": "defense"
+ },
+ "002612": {
+  "group": "cons",
+  "theme": "consumer"
+ },
+ "688041": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "000975": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "688825": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "600547": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "600276": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "603259": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "300759": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "688131": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "601069": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "002850": {
+  "group": "mfg",
+  "theme": "robot"
+ },
+ "002979": {
+  "group": "mfg",
+  "theme": "robot"
+ },
+ "600988": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "300765": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "301367": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "688105": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "300378": {
+  "group": "tech",
+  "theme": "robot"
+ },
+ "688382": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "300394": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "688012": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "688548": {
+  "group": "cyc",
+  "theme": "semi"
+ },
+ "000426": {
+  "group": "cyc",
+  "theme": "gold"
+ },
+ "688256": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "688322": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "688200": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "300308": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "688835": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "002008": {
+  "group": "mfg",
+  "theme": "semi"
+ },
+ "688808": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "300820": {
+  "group": "mfg",
+  "theme": "semi"
+ },
+ "002821": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "002164": {
+  "group": "mfg",
+  "theme": "robot"
+ },
+ "688361": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "688369": {
+  "group": "tech",
+  "theme": "robot"
+ },
+ "688137": {
+  "group": "pharma",
+  "theme": "pharma"
+ },
+ "300604": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "688785": {
+  "group": "tech",
+  "theme": "semi"
+ },
+ "688498": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "301661": {
+  "group": "tech",
+  "theme": "compute"
+ },
+ "605488": {
+  "group": "mfg",
+  "theme": "robot"
+ },
+ "688585": {
+  "group": "mfg",
+  "theme": "robot"
+ }
+}

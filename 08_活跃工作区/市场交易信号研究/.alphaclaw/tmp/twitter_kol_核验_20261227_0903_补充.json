@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "id": "2136195685477486879",
+   "url": "https://x.com/gdb/status/2136195685477486879",
+   "owner": "gdb",
+   "author": "gdb",
+   "kind": "原创",
+   "time_bj": "2026-12-25 04:21",
+   "time_utc": "2026-12-24 20:21 UTC",
+   "ts": 1798143714,
+   "text": "behind the scenes on a GPT-Ada simulation: https://t.co/NdG4yAYbk8",
+   "likes": 12501,
+   "views": 1376491,
+   "replies": 391,
+   "reposts": 593,
+   "quotes": 253,
+   "replying_to": null,
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "verify": "api",
+   "in_window": false
+  }
+ ],
+ "new_ids": []
+}

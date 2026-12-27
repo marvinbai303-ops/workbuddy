@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推特科技大V观点日报 · 2026-12-25</title>
+<style>
+:root{
+  --paper:#f3f4f6; --card:#ffffff; --ink:#13181f; --ink2:#3d4856; --muted:#6b7686;
+  --line:#e4e8ee; --line2:#eef1f5; --navy:#152c47; --accent:#b23a2f;
+  --t1-bg:#e5f3ec; --t1-fg:#0d6b4a;
+  --t2-bg:#e3f2f3; --t2-fg:#0b6570;
+  --t3-bg:#fbf1dc; --t3-fg:#865800;
+  --t4-bg:#fbe7e7; --t4-fg:#9b2c2c;
+  --form-bg:#eef1f5; --form-fg:#4a5564;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.sheet{max-width:1000px; margin:28px auto 48px; background:var(--card); border:1px solid var(--line);
+  border-radius:20px; box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -12px rgba(16,24,40,.12)}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:12px 34px; background:var(--navy); color:#fff; border-radius:20px 20px 0 0}
+.topbar .brand{font-size:12px; letter-spacing:.18em; text-transform:uppercase; opacity:.85}
+.topbar .date-mini{font-size:12px; opacity:.85}
+.hero{padding:34px 34px 22px; border-bottom:1px solid var(--line2)}
+.hero .eyebrow{font-size:12px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; margin-bottom:10px}
+.hero h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif; font-weight:700;
+  font-size:40px; line-height:1.2; margin:0; color:var(--navy); letter-spacing:.02em}
+.hero .sub{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px}
+.hero .day{font-family:"Songti SC","STSong",serif; font-size:22px; font-weight:600; color:var(--accent)}
+.hero .tag{font-size:12px; padding:3px 10px; border-radius:999px; background:#f1f3f7; color:var(--ink2); border:1px solid var(--line)}
+.notice{margin:18px 34px 0; padding:14px 16px; border-radius:12px; background:#f4f7fb;
+  border:1px solid #dbe5f0; border-left:4px solid #5b7ea6; color:var(--ink2); font-size:13.5px; line-height:1.7}
+.notice strong{color:var(--navy)}
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:20px 34px 4px}
+.kpi{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fbfcfe}
+.kpi .v{font-size:24px; font-weight:700; color:var(--navy); line-height:1.3}
+.kpi .v small{font-size:12px; font-weight:500; color:var(--muted); margin-left:2px}
+.kpi .k{font-size:12px; color:var(--muted); letter-spacing:.04em}
+.kpi.alert .v{color:var(--accent)}
+nav.toc{position:sticky; top:0; z-index:9; display:flex; flex-wrap:wrap; gap:6px;
+  padding:12px 34px; background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+  border-top:1px solid var(--line2); border-bottom:1px solid var(--line)}
+nav.toc a{font-size:12.5px; color:var(--ink2); text-decoration:none; padding:4px 10px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap}
+nav.toc a:hover{border-color:var(--navy); color:var(--navy)}
+main{padding:6px 34px 30px}
+section.sec{padding-top:26px}
+.sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+.sec-head .no{font-family:"Songti SC","STSong",serif; font-size:17px; font-weight:700; color:var(--accent); min-width:26px}
+.sec-head h2{font-size:20px; margin:0; color:var(--navy); letter-spacing:.02em}
+.meta{margin:22px 34px 4px; display:grid; grid-template-columns:92px 1fr; border:1px solid var(--line);
+  border-radius:12px; overflow:hidden; font-size:13px; line-height:1.7}
+.meta .mk{background:#f7f8fa; color:var(--muted); padding:9px 12px; border-bottom:1px solid var(--line2);
+  font-weight:600; letter-spacing:.04em}
+.meta .mv{padding:9px 14px; border-bottom:1px solid var(--line2); color:var(--ink2)}
+.meta > :nth-last-child(1), .meta > :nth-last-child(2){border-bottom:none}
+.meta .mv strong{color:var(--ink)}
+h3.card{font-size:16px; margin:18px 0 8px; padding:12px 16px; background:#f8fafc;
+  border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:10px; color:var(--navy)}
+ul.pts{margin:8px 0 6px; padding-left:0; list-style:none}
+ul.pts li{position:relative; padding-left:18px; margin:8px 0; color:var(--ink2)}
+ul.pts li:before{content:""; position:absolute; left:3px; top:.72em; width:6px; height:6px; border-radius:50%; background:#9fb0c3}
+ul.pts li strong{color:var(--ink)}
+p{margin:10px 0; color:var(--ink2)}
+p.lead-strong{color:var(--ink)}
+.tablewrap{margin:12px 0 4px; overflow-x:auto; border:1px solid var(--line); border-radius:12px}
+table{border-collapse:collapse; width:100%; font-size:13px; line-height:1.6; background:#fff}
+thead th{background:#f5f7fa; color:var(--ink2); font-weight:600; text-align:left; padding:10px 12px;
+  border-bottom:1px solid var(--line); white-space:nowrap; letter-spacing:.03em; font-size:12.5px}
+tbody td{padding:10px 12px; border-bottom:1px solid var(--line2); vertical-align:top; color:var(--ink2)}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+tbody tr:hover td{background:#f4f8fc}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600; color:var(--ink); min-width:72px}
+.pill{display:inline-block; font-size:11.5px; line-height:1.5; padding:1px 8px; border-radius:999px;
+  font-weight:600; white-space:nowrap; vertical-align:1px; letter-spacing:.02em}
+.pill.t1{background:var(--t1-bg); color:var(--t1-fg)}
+.pill.t2{background:var(--t2-bg); color:var(--t2-fg)}
+.pill.t3{background:var(--t3-bg); color:var(--t3-fg)}
+.pill.t4{background:var(--t4-bg); color:var(--t4-fg)}
+.pill.form{background:var(--form-bg); color:var(--form-fg); font-weight:500}
+a.src{display:inline-block; font-size:11.5px; color:var(--navy); text-decoration:none; padding:1px 8px;
+  border:1px solid #cfdbe8; border-radius:999px; background:#f6f9fc; white-space:nowrap; margin:0 2px}
+a.src:hover{background:var(--navy); color:#fff; border-color:var(--navy)}
+a{color:#1f4e79}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; background:#f1f3f6;
+  padding:1px 5px; border-radius:5px; color:#334155}
+hr{border:none; border-top:1px solid var(--line); margin:28px 0 14px}
+.small,.foot{font-size:12.5px; color:var(--muted)}
+footer{padding:16px 34px 26px; border-top:1px solid var(--line2); background:#fbfcfd; font-size:12.5px; color:var(--muted)}
+@media (max-width:760px){
+  .sheet{margin:0; border-radius:0; border-left:none; border-right:none}
+  .hero,.topbar,nav.toc,main,footer,.notice{padding-left:18px; padding-right:18px}
+  .kpis{grid-template-columns:repeat(2,1fr); padding-left:18px; padding-right:18px}
+  .meta{margin-left:18px; margin-right:18px; grid-template-columns:1fr}
+  .meta .mk{border-bottom:none; padding-bottom:2px}
+  .hero h1{font-size:30px}
+}
+@media print{
+  body{background:#fff}
+  .sheet{box-shadow:none; border:none; margin:0; max-width:none}
+  nav.toc{display:none}
+  .sec-head{break-after:avoid}
+  h3.card, table, .notice{break-inside:avoid}
+  a.src{border-color:#bbb}
+}
+</style></head><body>
+<div class="sheet">
+<div class="topbar"><span class="brand">Twitter KOL Daily · 推特科技大V观点日报</span><span class="date-mini">2026-12-25　北京时间</span></div>
+<header class="hero">
+<div class="eyebrow">Daily Intelligence Brief · X / Twitter Tech Leaders</div>
+<h1>推特科技大V观点日报</h1>
+<div class="sub">
+<span class="day">2026 年 12 月 25 日 · 周五</span>
+<span class="tag">v2·接口真实取数</span>
+<span class="tag">时间窗：过去 24 小时（北京时间）</span>
+</div></header>
+<div class="notice">修正说明：v1 因取数失败走纯媒体检索，其中"纳德拉 12-24 发文""Pichai 圣诞帖"两条在接口数据中均落在窗外或不存在于窗内，已全部剔除；本版所有条目均来自 fxtwitter 镜像接口原始返回，附帖子 ID 与原文，方便点击核对。</div>
+<div class="kpis">
+<div class="kpi"><div class="v">27<small>人</small></div><div class="k">接口确认账号</div></div>
+<div class="kpi"><div class="v">58<small>条</small></div><div class="k">窗内去重帖文</div></div>
+<div class="kpi"><div class="v">8<small>人</small></div><div class="k">窗内有发言</div></div>
+<div class="kpi"><div class="v">0<small>人</small></div><div class="k">接口失败需兜底</div></div>
+</div>
+<div class="meta">
+<div class="mk">覆盖时间</div><div class="mv">2026-12-24 16:47 ~ 2026-12-25 16:47（北京时间）/ 2026-12-24 08:47 ~ 2026-12-25 08:47（UTC）</div>
+<div class="mk">追踪范围</div><div class="mv">默认三组 27 个账号（A 12 / B 12 / C 4）+ 事件组（媒体检索）</div>
+<div class="mk">覆盖状态</div><div class="mv">接口确认 <strong>27 人</strong>（有发言 8 人：8 人共 58 条去重帖｜确认无发言 19 人）｜接口失败 0 人｜补漏线索 0 条｜仅媒体检索：无（Peter Thiel、Thomas Kurian 等名单外对象未检索）</div>
+<div class="mk">活跃度说明</div><div class="mv">12-25 圣诞 + 美股休市，24 小时窗内活跃度高度集中——<strong>Musk 一人 43 条（原创 4/引用 9/串帖 4/转推 26）</strong>，占全量 74%；gdb 4 条、Khosla 6 条（5 引用 1 转推，均非 AI 议题）、Chamath 2 条、Hassabis 2 条（纯转推）、Altman 1 条（"Whoa"）、Lisa Su 1 条（圣诞问候）、Elad Gil 1 条（纯链接）。19 人名下确认窗内无帖，包括：Nadella（最近一条 12-24 08:37，在窗口起点前 8 小时）、Pichai（12-19）、Karpathy（11-26，删帖后无新帖）、Amodei（12-18）、Fei-Fei Li（12-22）、Jim Fan（12-19）、Levie（12-24 14:36）、pmarca（12-24 07:31）、Sarah Guo（12-23 23:03）等。</div>
+<div class="mk">数据说明</div><div class="mv">原文、精确时间、互动量来自 fxtwitter 镜像接口，时间已按北京时间换算并附 ID；对话时间线不含"回复他人"的帖子，故与人互动可能仍有遗漏（补漏线索 0 条）。转推条目时间为被转原帖时间，已在正文单独区分。无法通过接口取到的背景（国会调查、荷兰法院裁决等）标注为媒体来源。</div>
+</div>
+<nav class="toc">
+<a href="#sec-1">今日主线</a>
+<a href="#sec-2">核心观点速览</a>
+<a href="#sec-3">重点发言拆解</a>
+<a href="#sec-4">事件评论与互动</a>
+<a href="#sec-5">观点 → 标的映射</a>
+<a href="#sec-6">潜在含义与待跟进</a>
+</nav>
+<main>
+<section class="sec" id="sec-1">
+<div class="sec-head"><span class="no">01</span><h2>今日主线</h2></div>
+<p class="lead-strong" style="font-size:16.5px;line-height:1.85">圣诞假期叠加美股休市，24 小时里真正有信息量的发言几乎被马斯克一家包圆：凌晨官宣 <strong>Grok 4.8 改挂 1.8T 循环模型、3.6T 已开训（约 20 天）</strong>，接着连发 <strong>FSD v15.2 超充"指哪停哪"</strong>、<strong>Cybercab 200 MPGe</strong>、<strong>"2027 数字超级智能超越人类"</strong>，并以一条 20 万赞的长帖 <strong>回击议员帕内塔"你是美国的叛徒"</strong>；OpenAI 侧则以 Greg Brockman 与 Altman 为 GPT-Ada / Skydive / Live Video 连续站台，双方在"能力加速"这个方向上完全同频。</p>
+</section>
+<section class="sec" id="sec-2">
+<div class="sec-head"><span class="no">02</span><h2>核心观点速览</h2></div>
+<div class="tablewrap"><table><thead><tr><th>|</th><th> </th><th>人</th><th>物</th><th> </th><th>|</th><th> </th><th>身</th><th>份</th><th> </th><th>|</th><th> </th><th>核</th><th>心</th><th>观</th><th>点</th><th>（</th><th>一</th><th>句</th><th>话</th><th>）</th><th> </th><th>|</th><th> </th><th>形</th><th>式</th><th> </th><th>|</th><th> </th><th>时</th><th>间</th><th>（</th><th>北</th><th>京</th><th>）</th><th> </th><th>|</th><th> </th><th>互</th><th>动</th><th>（</th><th>赞</th><th>/</th><th>浏</th><th>览</th><th>）</th><th> </th><th>|</th><th> </th><th>置</th><th>信</th><th>度</th><th> </th><th>|</th></tr></thead><tbody><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>x</td><td>A</td><td>I</td><td>/</td><td>T</td><td>e</td><td>s</td><td>l</td><td>a</td><td>/</td><td>S</td><td>p</td><td>a</td><td>c</td><td>e</td><td>X</td><td> </td><td>C</td><td>E</td><td>O</td><td> </td><td>|</td><td> </td><td>G</td><td>r</td><td>o</td><td>k</td><td> </td><td>4</td><td>.</td><td>8</td><td> </td><td>改</td><td>用</td><td> </td><td>1</td><td>.</td><td>8</td><td>T</td><td> </td><td>循</td><td>环</td><td>模</td><td>型</td><td>（</td><td>表</td><td>现</td><td>远</td><td>超</td><td> </td><td>1</td><td>.</td><td>7</td><td>T</td><td> </td><td>非</td><td>循</td><td>环</td><td>版</td><td>）</td><td>，</td><td>已</td><td>进</td><td>入</td><td> </td><td>R</td><td>L</td><td>，</td><td>圣</td><td>诞</td><td>后</td><td>不</td><td>久</td><td>发</td><td>至</td><td>少</td><td>一</td><td>个</td><td> </td><td>b</td><td>e</td><td>t</td><td>a</td><td>；</td><td>3</td><td>.</td><td>6</td><td>T</td><td> </td><td>循</td><td>环</td><td>模</td><td>型</td><td>已</td><td>开</td><td>训</td><td>，</td><td>约</td><td> </td><td>2</td><td>0</td><td> </td><td>天</td><td>完</td><td>成</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>6</td><td>:</td><td>0</td><td>8</td><td> </td><td>|</td><td> </td><td>3</td><td>.</td><td>9</td><td>9</td><td>万</td><td>/</td><td>4</td><td>9</td><td>0</td><td>.</td><td>7</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>回</td><td>击</td><td>众</td><td>议</td><td>员</td><td>帕</td><td>内</td><td>塔</td><td>：</td><td>按</td><td>其</td><td>定</td><td>义</td><td>你</td><td>就</td><td>是</td><td>美</td><td>国</td><td>的</td><td>叛</td><td>徒</td><td>，</td><td>该</td><td>查</td><td>谁</td><td>在</td><td>给</td><td>你</td><td>打</td><td>钱</td><td>；</td><td>民</td><td>用</td><td>星</td><td>链</td><td>禁</td><td>用</td><td>于</td><td>进</td><td>攻</td><td>性</td><td>军</td><td>事</td><td>行</td><td>动</td><td>，</td><td>条</td><td>款</td><td>被</td><td>蓄</td><td>意</td><td>违</td><td>反</td><td>；</td><td>星</td><td>盾</td><td>打</td><td>击</td><td>决</td><td>策</td><td>在</td><td>五</td><td>角</td><td>大</td><td>楼</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td>（</td><td>回</td><td>应</td><td>帕</td><td>内</td><td>塔</td><td>）</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>1</td><td>:</td><td>4</td><td>8</td><td> </td><td>|</td><td> </td><td>2</td><td>0</td><td>.</td><td>2</td><td>万</td><td>/</td><td>4</td><td>9</td><td>6</td><td>.</td><td>7</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>"</td><td>到</td><td> </td><td>2</td><td>0</td><td>2</td><td>7</td><td> </td><td>年</td><td>，</td><td>数</td><td>字</td><td>超</td><td>级</td><td>智</td><td>能</td><td>将</td><td>在</td><td>几</td><td>乎</td><td>所</td><td>有</td><td>（</td><td>也</td><td>许</td><td>全</td><td>部</td><td>）</td><td>方</td><td>面</td><td>超</td><td>越</td><td>人</td><td>类</td><td>"</td><td> </td><td>|</td><td> </td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>1</td><td>3</td><td>:</td><td>1</td><td>7</td><td> </td><td>|</td><td> </td><td>1</td><td>.</td><td>3</td><td>6</td><td>万</td><td>/</td><td>1</td><td>5</td><td>0</td><td>.</td><td>1</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>"</td><td>C</td><td>y</td><td>b</td><td>e</td><td>r</td><td>c</td><td>a</td><td>b</td><td> </td><td>也</td><td>许</td><td>能</td><td>做</td><td>到</td><td>每</td><td>加</td><td>仑</td><td>等</td><td>效</td><td> </td><td>2</td><td>0</td><td>0</td><td> </td><td>英</td><td>里</td><td>"</td><td>（</td><td>现</td><td> </td><td>E</td><td>P</td><td>A</td><td> </td><td>综</td><td>合</td><td> </td><td>1</td><td>7</td><td>6</td><td> </td><td>M</td><td>P</td><td>G</td><td>e</td><td>，</td><td>已</td><td>居</td><td>全</td><td>美</td><td>最</td><td>节</td><td>能</td><td> </td><td>E</td><td>V</td><td>）</td><td> </td><td>|</td><td> </td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>0</td><td>:</td><td>3</td><td>2</td><td> </td><td>|</td><td> </td><td>1</td><td>.</td><td>0</td><td>2</td><td>万</td><td>/</td><td>1</td><td>8</td><td>5</td><td>.</td><td>7</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>转</td><td> </td><td>F</td><td>S</td><td>D</td><td> </td><td>v</td><td>1</td><td>5</td><td>.</td><td>2</td><td> </td><td>演</td><td>示</td><td>：</td><td>"</td><td>只</td><td>需</td><td>点</td><td>一</td><td>下</td><td>你</td><td>想</td><td>让</td><td>车</td><td>去</td><td>的</td><td>地</td><td>方</td><td>！</td><td>"</td><td>（</td><td>R</td><td>e</td><td>a</td><td>l</td><td>i</td><td>t</td><td>y</td><td> </td><td>V</td><td>i</td><td>e</td><td>w</td><td> </td><td>指</td><td>哪</td><td>停</td><td>哪</td><td>、</td><td>全</td><td>息</td><td>车</td><td>翻</td><td>转</td><td>头</td><td>朝</td><td>向</td><td>）</td><td> </td><td>|</td><td> </td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>5</td><td>:</td><td>0</td><td>7</td><td> </td><td>|</td><td> </td><td>1</td><td>.</td><td>6</td><td>7</td><td>万</td><td>/</td><td>1</td><td>9</td><td>4</td><td>.</td><td>4</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>"</td><td>2</td><td>0</td><td>2</td><td>6</td><td> </td><td>年</td><td>中</td><td>国</td><td>大</td><td>部</td><td>分</td><td>新</td><td>增</td><td>电</td><td>力</td><td>来</td><td>自</td><td>太</td><td>阳</td><td>能</td><td>，</td><td>煤</td><td>电</td><td>发</td><td>电</td><td>量</td><td>占</td><td>比</td><td>跌</td><td>破</td><td> </td><td>5</td><td>0</td><td>%</td><td>"</td><td>；</td><td>随</td><td>即</td><td>自</td><td>评</td><td>"</td><td>中</td><td>国</td><td>正</td><td>在</td><td>采</td><td>取</td><td>许</td><td>多</td><td>明</td><td>智</td><td>之</td><td>举</td><td>"</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td>+</td><td>串</td><td>帖</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>5</td><td>:</td><td>4</td><td>5</td><td>/</td><td>0</td><td>6</td><td>:</td><td>1</td><td>0</td><td> </td><td>|</td><td> </td><td>6</td><td>,</td><td>5</td><td>9</td><td>4</td><td>/</td><td>1</td><td>6</td><td>0</td><td>.</td><td>2</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>E</td><td>l</td><td>o</td><td>n</td><td> </td><td>M</td><td>u</td><td>s</td><td>k</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>引</td><td>日</td><td>本</td><td>人</td><td>口</td><td>数</td><td>据</td><td>：</td><td>"</td><td>日</td><td>本</td><td>每</td><td>年</td><td>死</td><td>亡</td><td>人</td><td>数</td><td>是</td><td>出</td><td>生</td><td>的</td><td>两</td><td>倍</td><td>…</td><td>…</td><td>日</td><td>本</td><td>正</td><td>在</td><td>消</td><td>亡</td><td>，</td><td>许</td><td>多</td><td>其</td><td>他</td><td>国</td><td>家</td><td>也</td><td>是</td><td>"</td><td> </td><td>|</td><td> </td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>0</td><td>:</td><td>2</td><td>9</td><td> </td><td>|</td><td> </td><td>4</td><td>.</td><td>1</td><td>4</td><td>万</td><td>/</td><td>3</td><td>8</td><td>6</td><td>.</td><td>6</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>G</td><td>r</td><td>e</td><td>g</td><td> </td><td>B</td><td>r</td><td>o</td><td>c</td><td>k</td><td>m</td><td>a</td><td>n</td><td> </td><td>|</td><td> </td><td>O</td><td>p</td><td>e</td><td>n</td><td>A</td><td>I</td><td> </td><td>总</td><td>裁</td><td> </td><td>|</td><td> </td><td>"</td><td>过</td><td>去</td><td>要</td><td>花</td><td>几</td><td>个</td><td>月</td><td>的</td><td>事</td><td>，</td><td>现</td><td>在</td><td>几</td><td>分</td><td>钟</td><td>就</td><td>能</td><td>完</td><td>成</td><td>"</td><td>（</td><td>配</td><td> </td><td>C</td><td>h</td><td>a</td><td>t</td><td>G</td><td>P</td><td>T</td><td> </td><td>新</td><td>能</td><td>力</td><td>演</td><td>示</td><td>）</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>6</td><td>:</td><td>5</td><td>1</td><td> </td><td>|</td><td> </td><td>7</td><td>,</td><td>5</td><td>3</td><td>6</td><td>/</td><td>2</td><td>4</td><td>.</td><td>2</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>G</td><td>r</td><td>e</td><td>g</td><td> </td><td>B</td><td>r</td><td>o</td><td>c</td><td>k</td><td>m</td><td>a</td><td>n</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>"</td><td>以</td><td>思</td><td>想</td><td>的</td><td>速</td><td>度</td><td>构</td><td>建</td><td>"</td><td>（</td><td>收</td><td>尾</td><td>帖</td><td>）</td><td>；</td><td>期</td><td>间</td><td>两</td><td>次</td><td>转</td><td>发</td><td> </td><td>S</td><td>k</td><td>y</td><td>d</td><td>i</td><td>v</td><td>e</td><td> </td><td>与</td><td> </td><td>L</td><td>i</td><td>v</td><td>e</td><td> </td><td>V</td><td>i</td><td>d</td><td>e</td><td>o</td><td> </td><td>演</td><td>示</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td>/</td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>1</td><td>5</td><td>:</td><td>3</td><td>9</td><td> </td><td>|</td><td> </td><td>1</td><td>,</td><td>5</td><td>2</td><td>4</td><td>/</td><td>4</td><td>.</td><td>7</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>S</td><td>a</td><td>m</td><td> </td><td>A</td><td>l</td><td>t</td><td>m</td><td>a</td><td>n</td><td> </td><td>|</td><td> </td><td>O</td><td>p</td><td>e</td><td>n</td><td>A</td><td>I</td><td> </td><td>C</td><td>E</td><td>O</td><td> </td><td>|</td><td> </td><td>对</td><td> </td><td>O</td><td>p</td><td>e</td><td>n</td><td>A</td><td>I</td><td> </td><td>的</td><td> </td><td>G</td><td>P</td><td>T</td><td>-</td><td>A</td><td>d</td><td>a</td><td> </td><td>动</td><td>画</td><td>演</td><td>示</td><td>只</td><td>回</td><td>一</td><td>词</td><td>：</td><td>"</td><td>W</td><td>h</td><td>o</td><td>a</td><td>"</td><td> </td><td>|</td><td> </td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>2</td><td>:</td><td>1</td><td>4</td><td> </td><td>|</td><td> </td><td>6</td><td>,</td><td>2</td><td>4</td><td>1</td><td>/</td><td>9</td><td>3</td><td>.</td><td>0</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>C</td><td>h</td><td>a</td><td>m</td><td>a</td><td>t</td><td>h</td><td> </td><td>P</td><td>a</td><td>l</td><td>i</td><td>h</td><td>a</td><td>p</td><td>i</td><td>t</td><td>i</td><td>y</td><td>a</td><td> </td><td>|</td><td> </td><td>S</td><td>o</td><td>c</td><td>i</td><td>a</td><td>l</td><td> </td><td>C</td><td>a</td><td>p</td><td>i</td><td>t</td><td>a</td><td>l</td><td> </td><td>创</td><td>始</td><td>人</td><td> </td><td>|</td><td> </td><td>5</td><td>0</td><td>0</td><td> </td><td>强</td><td>客</td><td>户</td><td> </td><td>t</td><td>o</td><td>k</td><td>e</td><td>n</td><td> </td><td>预</td><td>算</td><td>上</td><td>涨</td><td>但</td><td> </td><td>R</td><td>O</td><td>I</td><td> </td><td>不</td><td>明</td><td>，</td><td>支</td><td>出</td><td>者</td><td>用</td><td> </td><td>P</td><td>R</td><td> </td><td>口</td><td>径</td><td>"</td><td>表</td><td>演</td><td>"</td><td>；</td><td>8</td><td>0</td><td>9</td><td>0</td><td>R</td><td>o</td><td>u</td><td>t</td><td>e</td><td>r</td><td> </td><td>上</td><td>线</td><td>即</td><td>可</td><td>省</td><td>最</td><td>高</td><td> </td><td>3</td><td>0</td><td>%</td><td>，</td><td>优</td><td>化</td><td>后</td><td>最</td><td>高</td><td>降</td><td>本</td><td> </td><td>8</td><td>0</td><td>%</td><td>，</td><td>约</td><td> </td><td>3</td><td>0</td><td> </td><td>天</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>1</td><td>:</td><td>2</td><td>4</td><td> </td><td>|</td><td> </td><td>1</td><td>4</td><td>8</td><td>/</td><td>6</td><td>.</td><td>4</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>C</td><td>h</td><td>a</td><td>m</td><td>a</td><td>t</td><td>h</td><td> </td><td>P</td><td>a</td><td>l</td><td>i</td><td>h</td><td>a</td><td>p</td><td>i</td><td>t</td><td>i</td><td>y</td><td>a</td><td> </td><td>|</td><td> </td><td>同</td><td>上</td><td> </td><td>|</td><td> </td><td>8</td><td>0</td><td>9</td><td>0</td><td> </td><td>把</td><td> </td><td>E</td><td>R</td><td>P</td><td> </td><td>迁</td><td>移</td><td>从</td><td>数</td><td>年</td><td>压</td><td>到</td><td>数</td><td>月</td><td>、</td><td>迁</td><td>移</td><td>预</td><td>算</td><td>从</td><td> </td><td>3</td><td>–</td><td>5</td><td> </td><td>倍</td><td> </td><td>l</td><td>i</td><td>c</td><td>e</td><td>n</td><td>s</td><td>e</td><td> </td><td>费</td><td>降</td><td>到</td><td> </td><td>≤</td><td>1</td><td> </td><td>倍</td><td>；</td><td>新</td><td>年</td><td>将</td><td>宣</td><td>布</td><td>与</td><td>头</td><td>部</td><td> </td><td>E</td><td>R</td><td>P</td><td> </td><td>厂</td><td>商</td><td>合</td><td>作</td><td> </td><td>|</td><td> </td><td>引</td><td>用</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>3</td><td>:</td><td>4</td><td>3</td><td> </td><td>|</td><td> </td><td>5</td><td>2</td><td>9</td><td>/</td><td>1</td><td>3</td><td>.</td><td>5</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>L</td><td>i</td><td>s</td><td>a</td><td> </td><td>S</td><td>u</td><td> </td><td>|</td><td> </td><td>A</td><td>M</td><td>D</td><td> </td><td>董</td><td>事</td><td>长</td><td>兼</td><td> </td><td>C</td><td>E</td><td>O</td><td> </td><td>|</td><td> </td><td>圣</td><td>诞</td><td>问</td><td>候</td><td>"</td><td>今</td><td>年</td><td>有</td><td>太</td><td>多</td><td>值</td><td>得</td><td>感</td><td>恩</td><td>"</td><td>（</td><td>无</td><td>产</td><td>业</td><td>信</td><td>息</td><td>）</td><td> </td><td>|</td><td> </td><td>原</td><td>创</td><td> </td><td>|</td><td> </td><td>1</td><td>2</td><td>-</td><td>2</td><td>5</td><td> </td><td>0</td><td>4</td><td>:</td><td>1</td><td>8</td><td> </td><td>|</td><td> </td><td>2</td><td>,</td><td>9</td><td>5</td><td>0</td><td>/</td><td>4</td><td>.</td><td>8</td><td>万</td><td> </td><td>|</td><td> </td><td>[</td><td>原</td><td>话</td><td>]</td><td> </td><td>|</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sec-3">
+<div class="sec-head"><span class="no">03</span><h2>重点发言拆解</h2></div>
+<h3 class="card">马斯克（xAI/Tesla/SpaceX）—— Grok 4.8 改挂 1.8T 循环模型，3.6T 已开训</h3>
+<ul class="pts">
+<li><span class="pill t1">原话</span> "We decided to go with the 1.8T looped model for Grok 4.8, as it far outperformed the 1.7T unlooped. The 1.8T is now in RL and climbing. Will release at least a beta version of it shortly after Christmas. / The 3.6T looped model has started training and has a lot more unique training data. About 20 days to completion."（<a class="src" href="https://x.com/elonmusk/status/2136222634945790377" target="_blank" rel="noreferrer">原帖 ↗</a>，赞 39,947 / 浏览 4,906,960）</li>
+<li><strong>背景</strong>：12-18 的路线是 1.7T 非循环做 Grok 4.8、1.8T 循环做 Grok 4.9；这次等于把 4.9 的模型提前改挂 4.8。Loop Transformer 让同一组层多轮复用，不增参数、增有效计算深度。</li>
+<li><strong>后续</strong>：原 1.7T 是否仍发布未说明；按 20 天倒推，3.6T 约 2027-01-14 左右训完，正式发布日期未提。</li>
+<li>置信度：接口原文，<span class="pill t1">原话</span>。</li>
+</ul>
+<h3 class="card">马斯克（xAI/Tesla/SpaceX）—— 星链限速风波的正面回击</h3>
+<ul class="pts">
+<li><span class="pill t1">原话</span> "First of all, you are a traitor to the United States… An investigation should be made into who pays you. That won't be pretty. / Second, civilian systems are not meant for offensive military actions. Those have always been the Starlink terms of service and always will be. The terms were deliberately violated. / Third, Starshield is a separate system, where the kill decision is in the hands of the Pentagon…"（<a class="src" href="https://x.com/elonmusk/status/2136157058399695006" target="_blank" rel="noreferrer">原帖 ↗</a>，赞 201,654 / 浏览 4,966,729 / 转推 25,428）</li>
+<li><strong>背景</strong>：SpaceX 12-23 承认 10 月中旬对乌境内星链终端设 80 mph 默认移动速度上限（防未经授权用于无人机）；12-24 众议员吉米·帕内塔（加州民主党）在 X 转发并要求国会调查、追问白宫是否介入（媒体来源：环球网、凤凰网、新华社）。马斯克 01:48 发长帖回应，01:48 之后 08:55 又引用一条"美国空军致函国会称 SpaceX 遵守了星链合同"的帖文，只评 "Exactly"（<a class="src" href="https://x.com/elonmusk/status/2136264520033054794" target="_blank" rel="noreferrer">原帖 ↗</a>，赞 19,294）。</li>
+<li><strong>后续</strong>：帕内塔称已联名致信要求调查、强制作证；双方在"合同是否允许军用"上仍有分歧；事件牵动星盾订单与卫星互联网监管预期。</li>
+<li>置信度：<span class="pill t1">原话</span>（帖文为接口原文）；国会/空军细节为媒体转引，未单独核验。</li>
+</ul>
+<h3 class="card">马斯克（xAI/Tesla/SpaceX）—— "2027 数字超级智能"与 200 MPGe、FSD v15.2</h3>
+<ul class="pts">
+<li><span class="pill t1">原话</span> "Digital super intelligence will exceed almost all (maybe all) humans at everything in 2027"（<a class="src" href="https://x.com/elonmusk/status/2136330436267622853" target="_blank" rel="noreferrer">原帖 ↗</a>，引用的原帖是 @0xqinshi 转述 MIT 物理学家 Max Tegmark 的说法：AI 公司内部人士认为 2027 年人类将失去控制）。</li>
+<li><span class="pill t1">原话</span> Cybercab："200 Miles per gallon equivalent might be possible for Cybercab"（<a class="src" href="https://x.com/elonmusk/status/2136138076024140104" target="_blank" rel="noreferrer">原帖 ↗</a>）；被引原帖给出 EPA 综合 176 MPGe（Lucid Air Pure 146、Model 3/Y RWD 137），19 kWh/100 mi、EPA 续航 279 mi。</li>
+<li><span class="pill t1">原话</span> FSD："Just tap where you want you car to go!"（<a class="src" href="https://x.com/elonmusk/status/2136207078473781292" target="_blank" rel="noreferrer">原帖 ↗</a>），引用 @Tesla 的 FSD v15.2 更新说明（Reality View 任意点选停车/靠边/出库，全息车可翻转头朝向）。</li>
+<li><strong>背景</strong>：Cybercab 本周刚向私人车主交付；FSD v15.2 为"再推送一波"节奏中的新功能；马斯克同时在 00:29 引日本人口数据（4.14 万赞）放大低生育率议题，属惯常的注意力杠杆。</li>
+<li><strong>后续</strong>：FSD v15.2 的实测口碑、Cybercab 200 MPGe 能否落地（需降到约 16.9 kWh/100mi），以及可能被追问的 2027 时间表。</li>
+<li>置信度：<span class="pill t1">原话</span>。</li>
+</ul>
+<h3 class="card">Greg Brockman / Sam Altman（OpenAI）—— 一个说"months → minutes"，一个只说 "Whoa"</h3>
+<ul class="pts">
+<li><span class="pill t1">原话</span> Brockman 06:51 原创："what used to take months can now take minutes"（<a class="src" href="https://x.com/gdb/status/2136233260065882174" target="_blank" rel="noreferrer">原帖 ↗</a>）；02:23 引用 ChatGPT Live Video 演示；03:51 引用 "skydive frees your body and mind from your keyboard and mouse"（<a class="src" href="https://x.com/gdb/status/2136187959221305353" target="_blank" rel="noreferrer">原帖 ↗</a>）；15:39 "building at the speed of thought"（<a class="src" href="https://x.com/gdb/status/2136366195767226543" target="_blank" rel="noreferrer">原帖 ↗</a>）。</li>
+<li><span class="pill t1">原话</span> Altman 02:14 对 OpenAI 那个"人类 × GPT-Ada 合作动画"演示只回复 "Whoa"（<a class="src" href="https://x.com/sama/status/2136163636779642958" target="_blank" rel="noreferrer">原帖 ↗</a>，赞 6,241 / 浏览 930,329）。</li>
+<li><strong>背景</strong>：OpenAI 12-21 起向企业与研究机构开放 Voyager 计划首款模型 GPT-Ada，12-24 前后连发《Animating worlds》动画展示、Skydive（ChatGPT 控制电脑）、声音生成等更新。</li>
+<li><strong>后续</strong>：这轮"以演示代替发布"的节奏能否转化为 API/企业订单，以及 GPT-Ada 的第三方评测。</li>
+<li>置信度：<span class="pill t1">原话</span>。注：OpenAI 的官方发布帖为 12-23 美东（北京 12-24 上午），在窗外，不单独计入。</li>
+</ul>
+<h3 class="card">Chamath Palihapitiya（Social Capital）—— 企业 AI 的"账本问题"：卖省钱的 Router，而不是更大的模型</h3>
+<ul class="pts">
+<li><span class="pill t1">原话</span> "Many of our large F500 customers have growing token budgets with unclear ROI… they virtue signal through PR count… hasn't yet shown up in EBITDA or free cash flow…"；并称 8090Router "customers immediately save up to 30% out of the box while remaining within 50 basis points of historic performance"，优化后"cut costs by upwards of 80% in ~30 days"（<a class="src" href="https://x.com/chamath/status/2136151050172408226" target="_blank" rel="noreferrer">原帖 ↗</a>）。</li>
+<li><span class="pill t1">原话</span> ERP 帖：8090 把迁移时间从数年压到数月、迁移预算从 license 的 3–5 倍压到 ≤1 倍，新年将官宣与某头部 ERP 厂商合作（<a class="src" href="https://x.com/chamath/status/2136186018277867661" target="_blank" rel="noreferrer">原帖 ↗</a>）。</li>
+<li><strong>背景</strong>：与他 11 月高盛的表述一脉相承（"2026 年按 Token 收费像 1999 年买单次展示"），这次是把它变成了产品化的省钱工具。</li>
+<li><strong>后续</strong>：30%/80% 均为其自报口径，无第三方验证；关注 8090 与 ERP 厂商的合作落地。</li>
+<li>置信度：<span class="pill t1">原话</span>（但数字为自报估算，非实测）。</li>
+</ul>
+</section>
+<section class="sec" id="sec-4">
+<div class="sec-head"><span class="no">04</span><h2>事件评论与互动</h2></div>
+<p><strong>一、星链乌克兰限速：马斯克 vs 国会（窗内主战场）</strong></p>
+<ul class="pts">
+<li>马斯克 01:48 长帖 → 直接定性帕内塔"叛徒"，当天获 20.2 万赞、近 500 万浏览，是本窗互动量最高的政治类发言。</li>
+<li>马斯克 08:55 引用 @fammetaX 转述"美国空军已致函国会称 SpaceX 遵守了合同"的帖，评 "Exactly" → 由情绪回击转为补充"空军背书"信号。</li>
+<li>公开信息仍相互矛盾：SpaceX 称按合同执行；乌方称防御性使用合法；国会两党在是否加码问责上尚无定论（媒体来源）。</li>
+<li>归属：<span class="pill t1">原话</span>（两条帖）＋<span class="pill t3">转述</span>（国会/空军细节）。</li>
+</ul>
+<p><strong>二、OpenAI 侧的连续站台（非论战）</strong></p>
+<ul class="pts">
+<li>纯转推/引用型认同信号：Brockman 2 条引用（Live Video、Skydive）、1 条原创（months→minutes）、1 条收尾（speed of thought）；Altman 一条 "Whoa" 充当氛围背书。二人无立场冲突、无外部反驳。</li>
+</ul>
+<p><strong>三、Hassabis（Google DeepMind）：只转不评</strong></p>
+<ul class="pts">
+<li>12-25 02:29 转推 Gemini 4 在医学能力评估（含 6 项合作研究）的发布帖；05:34 转推 Google AI Studio 自 2026 年 2 月中旬以来用户累计构建 5,000 万个应用的帖文。两条均为转推（认同信号，非本人原创立场）。</li>
+</ul>
+<p><strong>四、Khosla（B 组）：与 AI 无关的节日互动</strong></p>
+<ul class="pts">
+<li>6 条为"引用圣诞祝福/体育队助威/转推西雅图儿童公益"，其中 00:31 引用 Scott Belsky《Implications #50》"耐久性溢价"长文（AI 商品化软件后价值转向信任/品味/时间），但仅评 "worth reading"，无原创观点。</li>
+</ul>
+</section>
+<section class="sec" id="sec-5">
+<div class="sec-head"><span class="no">05</span><h2>观点 → 标的映射</h2></div>
+<div class="tablewrap"><table><thead><tr><th>|</th><th> </th><th>观</th><th>点</th><th> </th><th>|</th><th> </th><th>指</th><th>向</th><th>赛</th><th>道</th><th> </th><th>|</th><th> </th><th>相</th><th>关</th><th>标</th><th>的</th><th> </th><th>|</th><th> </th><th>方</th><th>向</th><th> </th><th>|</th><th> </th><th>依</th><th>据</th><th>类</th><th>型</th><th> </th><th>|</th><th> </th><th>映</th><th>射</th><th>依</th><th>据</th><th> </th><th>|</th></tr></thead><tbody><tr><td>|</td><td> </td><td>G</td><td>r</td><td>o</td><td>k</td><td> </td><td>4</td><td>.</td><td>8</td><td> </td><td>提</td><td>前</td><td>改</td><td>用</td><td> </td><td>1</td><td>.</td><td>8</td><td>T</td><td> </td><td>循</td><td>环</td><td>模</td><td>型</td><td>，</td><td>3</td><td>.</td><td>6</td><td>T</td><td> </td><td>开</td><td>训</td><td>约</td><td> </td><td>2</td><td>0</td><td> </td><td>天</td><td> </td><td>|</td><td> </td><td>A</td><td>I</td><td> </td><td>大</td><td>模</td><td>型</td><td>/</td><td>算</td><td>力</td><td> </td><td>|</td><td> </td><td>N</td><td>V</td><td>D</td><td>A</td><td>（</td><td>U</td><td>S</td><td>）</td><td>、</td><td>A</td><td>M</td><td>D</td><td>（</td><td>U</td><td>S</td><td>）</td><td> </td><td>|</td><td> </td><td>偏</td><td>多</td><td> </td><td>|</td><td> </td><td>推</td><td>断</td><td> </td><td>|</td><td> </td><td>更</td><td>大</td><td>参</td><td>数</td><td>模</td><td>型</td><td>进</td><td>入</td><td> </td><td>R</td><td>L</td><td> </td><td>与</td><td>训</td><td>练</td><td>压</td><td>缩</td><td>周</td><td>期</td><td>，</td><td>隐</td><td>含</td><td>算</td><td>力</td><td>需</td><td>求</td><td>强</td><td>；</td><td>帖</td><td>文</td><td>未</td><td>点</td><td>名</td><td>芯</td><td>片</td><td>供</td><td>应</td><td>商</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>C</td><td>y</td><td>b</td><td>e</td><td>r</td><td>c</td><td>a</td><td>b</td><td> </td><td>E</td><td>P</td><td>A</td><td> </td><td>综</td><td>合</td><td> </td><td>1</td><td>7</td><td>6</td><td> </td><td>M</td><td>P</td><td>G</td><td>e</td><td> </td><td>已</td><td>居</td><td>全</td><td>美</td><td>第</td><td>一</td><td>，</td><td>马</td><td>斯</td><td>克</td><td>称</td><td>或</td><td>达</td><td> </td><td>2</td><td>0</td><td>0</td><td> </td><td>M</td><td>P</td><td>G</td><td>e</td><td> </td><td>|</td><td> </td><td>智</td><td>能</td><td>电</td><td>动</td><td>车</td><td> </td><td>|</td><td> </td><td>T</td><td>S</td><td>L</td><td>A</td><td>（</td><td>U</td><td>S</td><td>）</td><td> </td><td>|</td><td> </td><td>偏</td><td>多</td><td> </td><td>|</td><td> </td><td>直</td><td>接</td><td> </td><td>|</td><td> </td><td>帖</td><td>文</td><td>直</td><td>接</td><td>点</td><td>名</td><td>产</td><td>品</td><td>与</td><td>能</td><td>效</td><td>目</td><td>标</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>F</td><td>S</td><td>D</td><td> </td><td>v</td><td>1</td><td>5</td><td>.</td><td>2</td><td> </td><td>R</td><td>e</td><td>a</td><td>l</td><td>i</td><td>t</td><td>y</td><td> </td><td>V</td><td>i</td><td>e</td><td>w</td><td>"</td><td>指</td><td>哪</td><td>停</td><td>哪</td><td>"</td><td>再</td><td>推</td><td>送</td><td> </td><td>|</td><td> </td><td>智</td><td>能</td><td>驾</td><td>驶</td><td> </td><td>|</td><td> </td><td>T</td><td>S</td><td>L</td><td>A</td><td>（</td><td>U</td><td>S</td><td>）</td><td> </td><td>|</td><td> </td><td>偏</td><td>多</td><td> </td><td>|</td><td> </td><td>直</td><td>接</td><td> </td><td>|</td><td> </td><td>直</td><td>接</td><td>点</td><td>名</td><td>产</td><td>品</td><td>与</td><td>版</td><td>本</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>星</td><td>链</td><td>/</td><td>星</td><td>盾</td><td>限</td><td>速</td><td>风</td><td>波</td><td>，</td><td>马</td><td>斯</td><td>克</td><td>与</td><td>议</td><td>员</td><td>强</td><td>硬</td><td>对</td><td>撞</td><td> </td><td>|</td><td> </td><td>卫</td><td>星</td><td>互</td><td>联</td><td>网</td><td>/</td><td>军</td><td>民</td><td>边</td><td>界</td><td> </td><td>|</td><td> </td><td>暂</td><td>无</td><td>明</td><td>确</td><td>标</td><td>的</td><td>（</td><td>S</td><td>p</td><td>a</td><td>c</td><td>e</td><td>X</td><td> </td><td>上</td><td>市</td><td>代</td><td>码</td><td>未</td><td>在</td><td>本</td><td>次</td><td>检</td><td>索</td><td>核</td><td>实</td><td>）</td><td> </td><td>|</td><td> </td><td>观</td><td>察</td><td> </td><td>|</td><td> </td><td>—</td><td> </td><td>|</td><td> </td><td>政</td><td>治</td><td>风</td><td>险</td><td>指</td><td>向</td><td>星</td><td>盾</td><td>订</td><td>单</td><td>与</td><td>监</td><td>管</td><td>，</td><td>但</td><td>缺</td><td>可</td><td>交</td><td>易</td><td>标</td><td>的</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>中</td><td>国</td><td>新</td><td>增</td><td>电</td><td>力</td><td>主</td><td>要</td><td>来</td><td>自</td><td>光</td><td>伏</td><td>、</td><td>煤</td><td>电</td><td>占</td><td>比</td><td>跌</td><td>破</td><td> </td><td>5</td><td>0</td><td>%</td><td> </td><td>|</td><td> </td><td>光</td><td>伏</td><td> </td><td>|</td><td> </td><td>暂</td><td>无</td><td>明</td><td>确</td><td>标</td><td>的</td><td>（</td><td>"</td><td>推</td><td>断</td><td>"</td><td>类</td><td>仅</td><td>限</td><td> </td><td>2</td><td> </td><td>行</td><td>，</td><td>此</td><td>处</td><td>未</td><td>展</td><td>开</td><td>）</td><td> </td><td>|</td><td> </td><td>观</td><td>察</td><td> </td><td>|</td><td> </td><td>—</td><td> </td><td>|</td><td> </td><td>马</td><td>斯</td><td>克</td><td>一</td><td>贯</td><td>的</td><td>能</td><td>源</td><td>叙</td><td>事</td><td>延</td><td>伸</td><td>，</td><td>未</td><td>点</td><td>名</td><td>公</td><td>司</td><td> </td><td>|</td></tr><tr><td>|</td><td> </td><td>C</td><td>h</td><td>a</td><td>m</td><td>a</td><td>t</td><td>h</td><td>：</td><td>企</td><td>业</td><td>对</td><td> </td><td>t</td><td>o</td><td>k</td><td>e</td><td>n</td><td> </td><td>支</td><td>出</td><td>的</td><td> </td><td>R</td><td>O</td><td>I</td><td> </td><td>质</td><td>疑</td><td>，</td><td>8</td><td>0</td><td>9</td><td>0</td><td>R</td><td>o</td><td>u</td><td>t</td><td>e</td><td>r</td><td> </td><td>最</td><td>高</td><td>降</td><td>本</td><td> </td><td>8</td><td>0</td><td>%</td><td>（</td><td>自</td><td>报</td><td>）</td><td> </td><td>|</td><td> </td><td>A</td><td>I</td><td> </td><td>应</td><td>用</td><td>/</td><td>成</td><td>本</td><td>管</td><td>理</td><td> </td><td>|</td><td> </td><td>暂</td><td>无</td><td>明</td><td>确</td><td>标</td><td>的</td><td>（</td><td>未</td><td>点</td><td>名</td><td>公</td><td>司</td><td>）</td><td> </td><td>|</td><td> </td><td>观</td><td>察</td><td> </td><td>|</td><td> </td><td>—</td><td> </td><td>|</td><td> </td><td>泛</td><td>化</td><td>行</td><td>业</td><td>判</td><td>断</td><td>，</td><td>按</td><td>规</td><td>则</td><td>不</td><td>入</td><td>个</td><td>股</td><td> </td><td>|</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sec-6">
+<div class="sec-head"><span class="no">06</span><h2>潜在含义与待跟进</h2></div>
+<ul class="pts">
+<li><strong>Grok 时间表</strong>：圣诞后 beta（窗口后数日）→ 3.6T 约 2027-01-14 训完。若 beta 体验或第三方评测超预期，将影响 "前沿模型只属于 OpenAI/Google" 的叙事；反之 4.8 仅小步迭代则可能被视为预期回落。原 1.7T 模型去向未明。</li>
+<li><strong>FSD v15.2 + Cybercab 200 MPGe</strong>：都是演示/目标口径，需看后续推送后的用户实测与 EPA 复检；两者叠加 Robotaxi 单位成本故事。</li>
+<li><strong>星链限速：从口水战走向听证</strong>：空军致信国会 vs 议员要求调查，两条叙事谁占上风决定事件是否升温；关注 SpaceX 是否被要求作证。</li>
+<li><strong>OpenAI "演示密集期"</strong>：Skydive（控制电脑）、Live Video、GPT-Ada 动画、声音生成，多为演示而非一般可用；留意 API 定价、可用范围与第三方评测。</li>
+<li><strong>本期数据边界</strong>：接口能证明"窗内有没有发帖"，但<strong>不含回复他人</strong>，因此马斯克与政界/行业人士的"隔空对喷"只在本人主页出现过才算；另转推时间为原帖时间，已单独标注。19 位"确认无发言"的账号只代表<strong>公开时间线</strong>无新帖，不代表没有任何公开露面。</li>
+</ul>
+</section>
+</main>
+<footer>本日报基于 X 平台公开发言与公开媒体报道整理，不构成投资建议。除标注媒体来源的背景外，全部条目均来自 fxtwitter 镜像接口原文，附帖子 ID 可逐条复核。　生成日期：2026-12-25</footer>
+</div></body></html>

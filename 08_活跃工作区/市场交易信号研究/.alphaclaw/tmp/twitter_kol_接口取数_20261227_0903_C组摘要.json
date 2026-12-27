@@ -1,0 +1,46 @@
+{
+ "group": "C",
+ "window_bj": [
+  "2026-12-26 09:01",
+  "2026-12-27 09:01"
+ ],
+ "coverage": [
+  {
+   "group": "C",
+   "name": "Lisa Su (AMD)",
+   "handle": "LisaSu",
+   "note": "已翻到窗口起点之前（1 页）（第 2 轮补跑成功）",
+   "status": "confirmed_none",
+   "count": 0,
+   "latest_post_bj": "2026-12-25 04:18"
+  },
+  {
+   "group": "C",
+   "name": "Cristiano Amon (Qualcomm)",
+   "handle": "cristianoamon",
+   "note": "接口失败：HTTP 500",
+   "status": "failed",
+   "count": 0,
+   "latest_post_bj": null
+  },
+  {
+   "group": "C",
+   "name": "Aaron Levie (Box)",
+   "handle": "levie",
+   "note": "接口失败：HTTP 500",
+   "status": "failed",
+   "count": 0,
+   "latest_post_bj": null
+  },
+  {
+   "group": "C",
+   "name": "Arvind Krishna (IBM)",
+   "handle": "ArvindKrishna",
+   "note": "接口失败：HTTP 500",
+   "status": "failed",
+   "count": 0,
+   "latest_post_bj": null
+  }
+ ],
+ "posts": []
+}

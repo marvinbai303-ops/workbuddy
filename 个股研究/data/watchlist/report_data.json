@@ -1,0 +1,6028 @@
+{
+ "date": "2026-12-25",
+ "weekday": "周五",
+ "n": 61,
+ "groups": [
+  {
+   "key": "tech",
+   "name": "科技组（TMT）",
+   "n": 18,
+   "mean": -4.4,
+   "median": -4.19,
+   "turn": 3.85,
+   "hot": 0,
+   "cold": 3,
+   "up": 1,
+   "down": 17,
+   "top": {
+    "name": "绿盟科技",
+    "code": "300369",
+    "chg": 4.57
+   },
+   "bottom": {
+    "name": "猎奇智能",
+    "code": "301661",
+    "chg": -9.08
+   },
+   "p10": 45.0,
+   "p20": 22.5,
+   "p60": 27.5,
+   "nh": 1,
+   "nhBase": 13,
+   "nhLess": 5
+  },
+  {
+   "key": "mfg",
+   "name": "制造组",
+   "n": 10,
+   "mean": -4.06,
+   "median": -3.31,
+   "turn": 3.04,
+   "hot": 0,
+   "cold": 2,
+   "up": 1,
+   "down": 8,
+   "top": {
+    "name": "中航成飞",
+    "code": "302132",
+    "chg": 2.46
+   },
+   "bottom": {
+    "name": "上纬新材",
+    "code": "688585",
+    "chg": -12.98
+   },
+   "p10": 65.0,
+   "p20": 45.0,
+   "p60": 56.65,
+   "nh": 0,
+   "nhBase": 10,
+   "nhLess": 0
+  },
+  {
+   "key": "cyc",
+   "name": "周期组",
+   "n": 8,
+   "mean": -1.97,
+   "median": -1.64,
+   "turn": 1.01,
+   "hot": 0,
+   "cold": 0,
+   "up": 0,
+   "down": 8,
+   "top": {
+    "name": "西部矿业",
+    "code": "601168",
+    "chg": -0.54
+   },
+   "bottom": {
+    "name": "兴业银锡",
+    "code": "000426",
+    "chg": -3.84
+   },
+   "p10": 25.0,
+   "p20": 12.5,
+   "p60": 6.7,
+   "nh": 0,
+   "nhBase": 8,
+   "nhLess": 0
+  },
+  {
+   "key": "cons",
+   "name": "消费组",
+   "n": 8,
+   "mean": 0.77,
+   "median": 0.15,
+   "turn": 0.46,
+   "hot": 0,
+   "cold": 0,
+   "up": 4,
+   "down": 3,
+   "top": {
+    "name": "华利集团",
+    "code": "300979",
+    "chg": 3.45
+   },
+   "bottom": {
+    "name": "朗姿股份",
+    "code": "002612",
+    "chg": -0.84
+   },
+   "p10": 25.0,
+   "p20": 25.0,
+   "p60": 25.85,
+   "nh": 0,
+   "nhBase": 8,
+   "nhLess": 0
+  },
+  {
+   "key": "pharma",
+   "name": "医药组",
+   "n": 14,
+   "mean": -2.19,
+   "median": -1.67,
+   "turn": 1.69,
+   "hot": 0,
+   "cold": 0,
+   "up": 3,
+   "down": 11,
+   "top": {
+    "name": "诺思格",
+    "code": "301333",
+    "chg": 0.84
+   },
+   "bottom": {
+    "name": "近岸蛋白",
+    "code": "688137",
+    "chg": -7.39
+   },
+   "p10": 45.0,
+   "p20": 47.5,
+   "p60": 21.7,
+   "nh": 0,
+   "nhBase": 14,
+   "nhLess": 0
+  },
+  {
+   "key": "fin",
+   "name": "金融地产",
+   "n": 3,
+   "mean": -0.14,
+   "median": 0.0,
+   "turn": 0.28,
+   "hot": 0,
+   "cold": 0,
+   "up": 1,
+   "down": 1,
+   "top": {
+    "name": "宁波银行",
+    "code": "002142",
+    "chg": 0.25
+   },
+   "bottom": {
+    "name": "滨江集团",
+    "code": "002244",
+    "chg": -0.68
+   },
+   "p10": 25.0,
+   "p20": 12.5,
+   "p60": 5.8,
+   "nh": 0,
+   "nhBase": 3,
+   "nhLess": 0
+  }
+ ],
+ "extraGroups": [],
+ "themes": [
+  {
+   "key": "semi",
+   "name": "半导体设备·材料",
+   "n": 10,
+   "mean": -4.8,
+   "median": -4.28
+  },
+  {
+   "key": "compute",
+   "name": "AI算力·光通信",
+   "n": 8,
+   "mean": -4.94,
+   "median": -4.16
+  },
+  {
+   "key": "robot",
+   "name": "锂电·机器人·软件",
+   "n": 9,
+   "mean": -4.17,
+   "median": -3.37
+  },
+  {
+   "key": "pharma",
+   "name": "医药生物",
+   "n": 14,
+   "mean": -2.19,
+   "median": -1.67
+  },
+  {
+   "key": "gold",
+   "name": "黄金·有色",
+   "n": 7,
+   "mean": -1.74,
+   "median": -1.19
+  },
+  {
+   "key": "finance",
+   "name": "金融·地产",
+   "n": 3,
+   "mean": -0.14,
+   "median": 0.0
+  },
+  {
+   "key": "consumer",
+   "name": "消费·出口",
+   "n": 8,
+   "mean": 0.77,
+   "median": 0.15
+  },
+  {
+   "key": "defense",
+   "name": "军工·船舶",
+   "n": 2,
+   "mean": 0.86,
+   "median": 0.86
+  }
+ ],
+ "strongest": {
+  "key": "defense",
+  "name": "军工·船舶",
+  "n": 2,
+  "mean": 0.86,
+  "median": 0.86
+ },
+ "weakest": {
+  "key": "semi",
+  "name": "半导体设备·材料",
+  "n": 10,
+  "mean": -4.8,
+  "median": -4.28
+ },
+ "stocks": [
+  {
+   "code": "300369",
+   "name": "绿盟科技",
+   "mkt": "SZ",
+   "price": 15.78,
+   "chg": 4.57,
+   "high": 17.2,
+   "low": 14.86,
+   "turn": 16.55,
+   "lb": 1.12,
+   "amt": 21.43,
+   "pe": -53.16,
+   "pb": 5.0254,
+   "mcap": 129.66,
+   "fcap": 129.26,
+   "amp": 15.51,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 75.0,
+    "20": 67.5,
+    "60": 84.2
+   },
+   "newHigh": true,
+   "covered": true,
+   "cum3": 1.48,
+   "amp3": 17.75,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 14.54,
+     "chg": -6.5,
+     "amp": 6.62,
+     "amt": 14.17
+    },
+    {
+     "date": "2026-12-24",
+     "close": 15.09,
+     "chg": 3.78,
+     "amp": 7.91,
+     "amt": 15.46
+    },
+    {
+     "date": "2026-12-25",
+     "close": 15.78,
+     "chg": 4.57,
+     "amp": 15.51,
+     "amt": 21.43
+    }
+   ],
+   "flags": [
+    [
+     "振幅>12%",
+     "a"
+    ],
+    [
+     "换手≥10%",
+     "t"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -1432.0,
+    "ratio": -0.93,
+    "balance": 4.4498,
+    "balRatio": 3.59,
+    "amt24": 15.46,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300979",
+   "name": "华利集团",
+   "mkt": "SZ",
+   "price": 42.54,
+   "chg": 3.45,
+   "high": 42.55,
+   "low": 40.92,
+   "turn": 0.22,
+   "lb": 0.97,
+   "amt": 1.1,
+   "pe": 23.67,
+   "pb": 3.3442,
+   "mcap": 496.44,
+   "fcap": 496.44,
+   "amp": 3.96,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 35.0,
+    "20": 27.5,
+    "60": 30.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 5.06,
+   "amp3": 6.3,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 41.1,
+     "chg": 1.51,
+     "amp": 3.58,
+     "amt": 1.14
+    },
+    {
+     "date": "2026-12-24",
+     "close": 41.12,
+     "chg": 0.05,
+     "amp": 2.07,
+     "amt": 0.93
+    },
+    {
+     "date": "2026-12-25",
+     "close": 42.54,
+     "chg": 3.45,
+     "amp": 3.96,
+     "amt": 1.1
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -233.0,
+    "ratio": -2.51,
+    "balance": 0.7062,
+    "balRatio": 0.15,
+    "amt24": 0.93,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002668",
+   "name": "TCL智家",
+   "mkt": "SZ",
+   "price": 10.48,
+   "chg": 2.64,
+   "high": 10.58,
+   "low": 10.13,
+   "turn": 1.7,
+   "lb": 1.68,
+   "amt": 1.92,
+   "pe": 10.99,
+   "pb": 2.7737,
+   "mcap": 113.61,
+   "fcap": 113.61,
+   "amp": 4.41,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 95.0,
+    "20": 82.5,
+    "60": 77.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 3.97,
+   "amp3": 5.36,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 10.26,
+     "chg": 1.79,
+     "amp": 2.78,
+     "amt": 1.13
+    },
+    {
+     "date": "2026-12-24",
+     "close": 10.21,
+     "chg": -0.49,
+     "amp": 3.31,
+     "amt": 1.14
+    },
+    {
+     "date": "2026-12-25",
+     "close": 10.48,
+     "chg": 2.64,
+     "amp": 4.41,
+     "amt": 1.92
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 584.0,
+    "ratio": 5.12,
+    "balance": 3.6363,
+    "balRatio": 3.28,
+    "amt24": 1.14,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "302132",
+   "name": "中航成飞",
+   "mkt": "SZ",
+   "price": 54.1,
+   "chg": 2.46,
+   "high": 55.06,
+   "low": 53.59,
+   "turn": 1.98,
+   "lb": 1.54,
+   "amt": 6.31,
+   "pe": 123.98,
+   "pb": 6.8605,
+   "mcap": 1445.6,
+   "fcap": 317.06,
+   "amp": 2.78,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "defense",
+   "themeName": "军工·船舶",
+   "turnPct": {
+    "10": 85.0,
+    "20": 77.5,
+    "60": 74.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 1.41,
+   "amp3": 6.26,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 51.85,
+     "chg": -2.81,
+     "amp": 3.32,
+     "amt": 2.81
+    },
+    {
+     "date": "2026-12-24",
+     "close": 52.8,
+     "chg": 1.83,
+     "amp": 2.99,
+     "amt": 3.28
+    },
+    {
+     "date": "2026-12-25",
+     "close": 54.1,
+     "chg": 2.46,
+     "amp": 2.78,
+     "amt": 6.31
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -582.0,
+    "ratio": -1.77,
+    "balance": 9.6507,
+    "balRatio": 3.12,
+    "amt24": 3.28,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "000333",
+   "name": "美的集团",
+   "mkt": "SZ",
+   "price": 95.7,
+   "chg": 1.46,
+   "high": 95.85,
+   "low": 94.01,
+   "turn": 0.29,
+   "lb": 0.87,
+   "amt": 18.81,
+   "pe": 12.97,
+   "pb": 3.2687,
+   "mcap": 7160.39,
+   "fcap": 6449.08,
+   "amp": 1.95,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 15.0,
+    "20": 7.5,
+    "60": 4.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 2.13,
+   "amp3": 2.72,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 94.68,
+     "chg": 1.05,
+     "amp": 1.8,
+     "amt": 23.37
+    },
+    {
+     "date": "2026-12-24",
+     "close": 94.32,
+     "chg": -0.38,
+     "amp": 1.17,
+     "amt": 20.81
+    },
+    {
+     "date": "2026-12-25",
+     "close": 95.7,
+     "chg": 1.46,
+     "amp": 1.95,
+     "amt": 18.81
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 4082.0,
+    "ratio": 1.96,
+    "balance": 21.3356,
+    "balRatio": 0.34,
+    "amt24": 20.81,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "301333",
+   "name": "诺思格",
+   "mkt": "SZ",
+   "price": 51.68,
+   "chg": 0.84,
+   "high": 54.28,
+   "low": 50.81,
+   "turn": 2.31,
+   "lb": 1.65,
+   "amt": 1.17,
+   "pe": 49.79,
+   "pb": 2.5003,
+   "mcap": 49.91,
+   "fcap": 49.85,
+   "amp": 6.77,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 95.0,
+    "20": 97.5,
+    "60": 75.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 1.61,
+   "amp3": 8.32,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 50.6,
+     "chg": -0.51,
+     "amp": 4.68,
+     "amt": 0.75
+    },
+    {
+     "date": "2026-12-24",
+     "close": 51.25,
+     "chg": 1.28,
+     "amp": 2.57,
+     "amt": 0.72
+    },
+    {
+     "date": "2026-12-25",
+     "close": 51.68,
+     "chg": 0.84,
+     "amp": 6.77,
+     "amt": 1.17
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 113.0,
+    "ratio": 1.57,
+    "balance": 0.7935,
+    "balRatio": 1.62,
+    "amt24": 0.72,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300760",
+   "name": "迈瑞医疗",
+   "mkt": "SZ",
+   "price": 182.08,
+   "chg": 0.4,
+   "high": 183.0,
+   "low": 180.95,
+   "turn": 0.33,
+   "lb": 0.56,
+   "amt": 7.37,
+   "pe": 23.03,
+   "pb": 5.568,
+   "mcap": 2206.44,
+   "fcap": 2204.37,
+   "amp": 1.13,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -0.8,
+   "amp3": 2.67,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 182.98,
+     "chg": -0.31,
+     "amp": 2.52,
+     "amt": 12.67
+    },
+    {
+     "date": "2026-12-24",
+     "close": 181.35,
+     "chg": -0.89,
+     "amp": 2.09,
+     "amt": 9.06
+    },
+    {
+     "date": "2026-12-25",
+     "close": 182.08,
+     "chg": 0.4,
+     "amp": 1.13,
+     "amt": 7.37
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 997.0,
+    "ratio": 1.1,
+    "balance": 23.2922,
+    "balRatio": 1.06,
+    "amt24": 9.06,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "600519",
+   "name": "贵州茅台",
+   "mkt": "SH",
+   "price": 1531.49,
+   "chg": 0.31,
+   "high": 1537.7,
+   "low": 1518.0,
+   "turn": 0.17,
+   "lb": 0.68,
+   "amt": 31.67,
+   "pe": 22.27,
+   "pb": 8.0036,
+   "mcap": 19100.0,
+   "fcap": 19100.0,
+   "amp": 1.29,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 15.0,
+    "20": 7.5,
+    "60": 2.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 0.1,
+   "amp3": 1.42,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 1535.84,
+     "chg": 0.38,
+     "amp": 1.35,
+     "amt": 46.68
+    },
+    {
+     "date": "2026-12-24",
+     "close": 1526.75,
+     "chg": -0.59,
+     "amp": 1.3,
+     "amt": 31.08
+    },
+    {
+     "date": "2026-12-25",
+     "close": 1531.49,
+     "chg": 0.31,
+     "amp": 1.29,
+     "amt": 31.67
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 1787.0,
+    "ratio": 0.57,
+    "balance": 142.5469,
+    "balRatio": 0.75,
+    "amt24": 31.08,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002142",
+   "name": "宁波银行",
+   "mkt": "SZ",
+   "price": 35.69,
+   "chg": 0.25,
+   "high": 35.95,
+   "low": 35.42,
+   "turn": 0.28,
+   "lb": 0.57,
+   "amt": 6.6,
+   "pe": 7.03,
+   "pb": 0.9621,
+   "mcap": 2356.82,
+   "fcap": 2356.69,
+   "amp": 1.49,
+   "group": "fin",
+   "groupName": "金融地产",
+   "theme": "finance",
+   "themeName": "金融·地产",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 2.47,
+   "amp3": 3.79,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 35.48,
+     "chg": 1.87,
+     "amp": 2.9,
+     "amt": 12.64
+    },
+    {
+     "date": "2026-12-24",
+     "close": 35.6,
+     "chg": 0.34,
+     "amp": 1.66,
+     "amt": 7.39
+    },
+    {
+     "date": "2026-12-25",
+     "close": 35.69,
+     "chg": 0.25,
+     "amp": 1.49,
+     "amt": 6.6
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -2864.0,
+    "ratio": -3.88,
+    "balance": 21.2124,
+    "balRatio": 0.9,
+    "amt24": 7.39,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688293",
+   "name": "奥浦迈",
+   "mkt": "SH",
+   "price": 77.42,
+   "chg": 0.09,
+   "high": 77.94,
+   "low": 72.36,
+   "turn": 2.04,
+   "lb": 0.86,
+   "amt": 1.94,
+   "pe": 169.3,
+   "pb": 3.6591,
+   "mcap": 110.31,
+   "fcap": 98.08,
+   "amp": 7.21,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 65.0,
+    "20": 52.5,
+    "60": 24.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 11.24,
+   "amp3": 16.72,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 73.05,
+     "chg": 4.96,
+     "amp": 11.03,
+     "amt": 2.79
+    },
+    {
+     "date": "2026-12-24",
+     "close": 77.35,
+     "chg": 5.89,
+     "amp": 8.13,
+     "amt": 2.24
+    },
+    {
+     "date": "2026-12-25",
+     "close": 77.42,
+     "chg": 0.09,
+     "amp": 7.21,
+     "amt": 1.94
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -151.0,
+    "ratio": -0.67,
+    "balance": 0.8222,
+    "balRatio": 0.84,
+    "amt24": 2.24,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300750",
+   "name": "宁德时代",
+   "mkt": "SZ",
+   "price": 206.4,
+   "chg": 0.0,
+   "high": 208.78,
+   "low": 205.6,
+   "turn": 0.57,
+   "lb": 0.69,
+   "amt": 50.0,
+   "pe": 11.1,
+   "pb": 2.4686,
+   "mcap": 9550.64,
+   "fcap": 8793.91,
+   "amp": 1.54,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -0.65,
+   "amp3": 2.96,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 209.72,
+     "chg": 0.94,
+     "amp": 1.57,
+     "amt": 79.11
+    },
+    {
+     "date": "2026-12-24",
+     "close": 206.41,
+     "chg": -1.58,
+     "amp": 1.98,
+     "amt": 54.66
+    },
+    {
+     "date": "2026-12-25",
+     "close": 206.4,
+     "chg": -0.0,
+     "amp": 1.54,
+     "amt": 50.0
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 4255.0,
+    "ratio": 0.78,
+    "balance": 136.8363,
+    "balRatio": 1.56,
+    "amt24": 54.66,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "601825",
+   "name": "沪农商行",
+   "mkt": "SH",
+   "price": 9.94,
+   "chg": 0.0,
+   "high": 10.0,
+   "low": 9.9,
+   "turn": 0.17,
+   "lb": 0.95,
+   "amt": 1.6,
+   "pe": 6.73,
+   "pb": 0.7171,
+   "mcap": 958.66,
+   "fcap": 937.57,
+   "amp": 1.01,
+   "group": "fin",
+   "groupName": "金融地产",
+   "theme": "finance",
+   "themeName": "金融·地产",
+   "turnPct": {
+    "10": 35.0,
+    "20": 17.5,
+    "60": 5.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 0.0,
+   "amp3": 2.01,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 9.95,
+     "chg": 0.1,
+     "amp": 1.31,
+     "amt": 2.11
+    },
+    {
+     "date": "2026-12-24",
+     "close": 9.94,
+     "chg": -0.1,
+     "amp": 2.01,
+     "amt": 1.33
+    },
+    {
+     "date": "2026-12-25",
+     "close": 9.94,
+     "chg": 0.0,
+     "amp": 1.01,
+     "amt": 1.6
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -437.0,
+    "ratio": -3.29,
+    "balance": 0.8029,
+    "balRatio": 0.09,
+    "amt24": 1.33,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "603587",
+   "name": "地素时尚",
+   "mkt": "SH",
+   "price": 15.43,
+   "chg": 0.0,
+   "high": 15.54,
+   "low": 15.2,
+   "turn": 0.72,
+   "lb": 1.17,
+   "amt": 0.5252850000000001,
+   "pe": 19.35,
+   "pb": 1.9566,
+   "mcap": 72.94,
+   "fcap": 72.94,
+   "amp": 2.2,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 45.0,
+    "20": 22.5,
+    "60": 35.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -2.16,
+   "amp3": 4.31,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 15.7,
+     "chg": -0.44,
+     "amp": 1.9,
+     "amt": 0.37
+    },
+    {
+     "date": "2026-12-24",
+     "close": 15.43,
+     "chg": -1.72,
+     "amp": 2.42,
+     "amt": 0.4
+    },
+    {
+     "date": "2026-12-25",
+     "close": 15.43,
+     "chg": 0.0,
+     "amp": 2.2,
+     "amt": 0.53
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": false,
+    "net": null,
+    "ratio": null,
+    "balance": null,
+    "balRatio": null,
+    "amt24": 0.4,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300347",
+   "name": "泰格医药",
+   "mkt": "SZ",
+   "price": 43.03,
+   "chg": -0.32,
+   "high": 44.2,
+   "low": 42.71,
+   "turn": 2.32,
+   "lb": 1.11,
+   "amt": 5.65,
+   "pe": -101.44,
+   "pb": 1.8738,
+   "mcap": 367.97,
+   "fcap": 241.11,
+   "amp": 3.45,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 85.0,
+    "20": 92.5,
+    "60": 82.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 3.14,
+   "amp3": 7.19,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 42.31,
+     "chg": 1.41,
+     "amp": 5.78,
+     "amt": 6.69
+    },
+    {
+     "date": "2026-12-24",
+     "close": 43.17,
+     "chg": 2.03,
+     "amp": 3.33,
+     "amt": 5.41
+    },
+    {
+     "date": "2026-12-25",
+     "close": 43.03,
+     "chg": -0.32,
+     "amp": 3.45,
+     "amt": 5.65
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 105.0,
+    "ratio": 0.19,
+    "balance": 5.9477,
+    "balRatio": 2.46,
+    "amt24": 5.41,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002444",
+   "name": "巨星科技",
+   "mkt": "SZ",
+   "price": 27.64,
+   "chg": -0.43,
+   "high": 28.22,
+   "low": 27.56,
+   "turn": 0.59,
+   "lb": 1.07,
+   "amt": 1.87,
+   "pe": 12.12,
+   "pb": 1.6942,
+   "mcap": 330.15,
+   "fcap": 317.07,
+   "amp": 2.38,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 45.0,
+    "20": 47.5,
+    "60": 22.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.36,
+   "amp3": 3.53,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 27.88,
+     "chg": -0.5,
+     "amp": 2.32,
+     "amt": 1.92
+    },
+    {
+     "date": "2026-12-24",
+     "close": 27.76,
+     "chg": -0.43,
+     "amp": 3.41,
+     "amt": 1.69
+    },
+    {
+     "date": "2026-12-25",
+     "close": 27.64,
+     "chg": -0.43,
+     "amp": 2.38,
+     "amt": 1.87
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -469.0,
+    "ratio": -2.78,
+    "balance": 2.7216,
+    "balRatio": 0.86,
+    "amt24": 1.69,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "600415",
+   "name": "小商品城",
+   "mkt": "SH",
+   "price": 12.85,
+   "chg": -0.46,
+   "high": 12.92,
+   "low": 12.75,
+   "turn": 0.34,
+   "lb": 0.56,
+   "amt": 2.41,
+   "pe": 15.27,
+   "pb": 3.1364,
+   "mcap": 704.64,
+   "fcap": 704.64,
+   "amp": 1.32,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 0.23,
+   "amp3": 3.35,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 12.99,
+     "chg": 1.33,
+     "amp": 2.89,
+     "amt": 5.89
+    },
+    {
+     "date": "2026-12-24",
+     "close": 12.91,
+     "chg": -0.62,
+     "amp": 2.85,
+     "amt": 2.99
+    },
+    {
+     "date": "2026-12-25",
+     "close": 12.85,
+     "chg": -0.46,
+     "amp": 1.32,
+     "amt": 2.41
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -194.0,
+    "ratio": -0.65,
+    "balance": 9.7468,
+    "balRatio": 1.38,
+    "amt24": 2.99,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "601168",
+   "name": "西部矿业",
+   "mkt": "SH",
+   "price": 25.91,
+   "chg": -0.54,
+   "high": 26.3,
+   "low": 25.75,
+   "turn": 1.0,
+   "lb": 0.84,
+   "amt": 6.16,
+   "pe": 6.82,
+   "pb": 2.4648,
+   "mcap": 617.44,
+   "fcap": 617.44,
+   "amp": 2.11,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 4.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 0.9,
+   "amp3": 3.19,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 25.8,
+     "chg": 0.47,
+     "amp": 3.04,
+     "amt": 9.14
+    },
+    {
+     "date": "2026-12-24",
+     "close": 26.05,
+     "chg": 0.97,
+     "amp": 2.44,
+     "amt": 6.92
+    },
+    {
+     "date": "2026-12-25",
+     "close": 25.91,
+     "chg": -0.54,
+     "amp": 2.11,
+     "amt": 6.16
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 98.0,
+    "ratio": 0.14,
+    "balance": 20.444,
+    "balRatio": 3.29,
+    "amt24": 6.92,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002244",
+   "name": "滨江集团",
+   "mkt": "SZ",
+   "price": 8.74,
+   "chg": -0.68,
+   "high": 8.86,
+   "low": 8.71,
+   "turn": 0.49,
+   "lb": 0.68,
+   "amt": 1.18,
+   "pe": 10.71,
+   "pb": 0.8752,
+   "mcap": 271.94,
+   "fcap": 241.01,
+   "amp": 1.7,
+   "group": "fin",
+   "groupName": "金融地产",
+   "theme": "finance",
+   "themeName": "金融·地产",
+   "turnPct": {
+    "10": 25.0,
+    "20": 12.5,
+    "60": 5.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.91,
+   "amp3": 3.37,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 8.87,
+     "chg": -0.45,
+     "amp": 1.91,
+     "amt": 1.29
+    },
+    {
+     "date": "2026-12-24",
+     "close": 8.8,
+     "chg": -0.79,
+     "amp": 2.71,
+     "amt": 1.52
+    },
+    {
+     "date": "2026-12-25",
+     "close": 8.74,
+     "chg": -0.68,
+     "amp": 1.7,
+     "amt": 1.18
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -399.0,
+    "ratio": -2.62,
+    "balance": 2.1912,
+    "balRatio": 0.9,
+    "amt24": 1.52,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "603799",
+   "name": "华友钴业",
+   "mkt": "SH",
+   "price": 32.65,
+   "chg": -0.73,
+   "high": 34.18,
+   "low": 32.65,
+   "turn": 1.36,
+   "lb": 1.1,
+   "amt": 8.57,
+   "pe": 10.76,
+   "pb": 1.2241,
+   "mcap": 618.24,
+   "fcap": 616.3,
+   "amp": 4.65,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 45.0,
+    "20": 27.5,
+    "60": 12.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -3.4,
+   "amp3": 4.67,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 33.13,
+     "chg": -1.98,
+     "amp": 2.57,
+     "amt": 7.44
+    },
+    {
+     "date": "2026-12-24",
+     "close": 32.89,
+     "chg": -0.72,
+     "amp": 2.05,
+     "amt": 5.55
+    },
+    {
+     "date": "2026-12-25",
+     "close": 32.65,
+     "chg": -0.73,
+     "amp": 4.65,
+     "amt": 8.57
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -397.0,
+    "ratio": -0.72,
+    "balance": 38.4669,
+    "balRatio": 6.2,
+    "amt24": 5.55,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "600150",
+   "name": "中国船舶",
+   "mkt": "SH",
+   "price": 36.01,
+   "chg": -0.74,
+   "high": 36.76,
+   "low": 36.01,
+   "turn": 0.58,
+   "lb": 1.01,
+   "amt": 15.87,
+   "pe": 15.12,
+   "pb": 1.8038,
+   "mcap": 2709.98,
+   "fcap": 2709.98,
+   "amp": 2.07,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "defense",
+   "themeName": "军工·船舶",
+   "turnPct": {
+    "10": 65.0,
+    "20": 37.5,
+    "60": 12.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.77,
+   "amp3": 2.73,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 36.6,
+     "chg": -0.16,
+     "amp": 1.28,
+     "amt": 15.07
+    },
+    {
+     "date": "2026-12-24",
+     "close": 36.28,
+     "chg": -0.87,
+     "amp": 2.08,
+     "amt": 15.4
+    },
+    {
+     "date": "2026-12-25",
+     "close": 36.01,
+     "chg": -0.74,
+     "amp": 2.07,
+     "amt": 15.87
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 1624.0,
+    "ratio": 1.05,
+    "balance": 57.7029,
+    "balRatio": 2.11,
+    "amt24": 15.4,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002612",
+   "name": "朗姿股份",
+   "mkt": "SZ",
+   "price": 17.64,
+   "chg": -0.84,
+   "high": 17.97,
+   "low": 17.32,
+   "turn": 2.66,
+   "lb": 0.85,
+   "amt": 1.22,
+   "pe": 28.82,
+   "pb": 2.6623,
+   "mcap": 78.05,
+   "fcap": 46.1,
+   "amp": 3.65,
+   "group": "cons",
+   "groupName": "消费组",
+   "theme": "consumer",
+   "themeName": "消费·出口",
+   "turnPct": {
+    "10": 15.0,
+    "20": 27.5,
+    "60": 29.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -0.51,
+   "amp3": 5.02,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 17.46,
+     "chg": -1.52,
+     "amp": 2.43,
+     "amt": 0.97
+    },
+    {
+     "date": "2026-12-24",
+     "close": 17.79,
+     "chg": 1.89,
+     "amp": 4.75,
+     "amt": 1.42
+    },
+    {
+     "date": "2026-12-25",
+     "close": 17.64,
+     "chg": -0.84,
+     "amp": 3.65,
+     "amt": 1.22
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 1219.0,
+    "ratio": 8.58,
+    "balance": 1.285,
+    "balRatio": 2.76,
+    "amt24": 1.42,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688041",
+   "name": "海光信息",
+   "mkt": "SH",
+   "price": 181.0,
+   "chg": -1.0,
+   "high": 183.68,
+   "low": 176.8,
+   "turn": 0.78,
+   "lb": 0.88,
+   "amt": 32.82,
+   "pe": 110.82,
+   "pb": 15.9182,
+   "mcap": 4206.11,
+   "fcap": 4206.11,
+   "amp": 3.76,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 15.0,
+    "20": 12.5,
+    "60": 25.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -0.07,
+   "amp3": 6.86,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 181,
+     "chg": -0.07,
+     "amp": 5.22,
+     "amt": 40.37
+    },
+    {
+     "date": "2026-12-24",
+     "close": 182.83,
+     "chg": 1.01,
+     "amp": 3.15,
+     "amt": 29.76
+    },
+    {
+     "date": "2026-12-25",
+     "close": 181,
+     "chg": -1.0,
+     "amp": 3.76,
+     "amt": 32.82
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 118.0,
+    "ratio": 0.04,
+    "balance": 77.2672,
+    "balRatio": 1.82,
+    "amt24": 29.76,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "000975",
+   "name": "山金国际",
+   "mkt": "SZ",
+   "price": 25.3,
+   "chg": -1.02,
+   "high": 25.7,
+   "low": 25.02,
+   "turn": 0.63,
+   "lb": 0.64,
+   "amt": 4.05,
+   "pe": 16.43,
+   "pb": 4.2069,
+   "mcap": 701.45,
+   "fcap": 638.37,
+   "amp": 2.66,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -0.59,
+   "amp3": 3.73,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 25.54,
+     "chg": 0.35,
+     "amp": 2.44,
+     "amt": 4.74
+    },
+    {
+     "date": "2026-12-24",
+     "close": 25.56,
+     "chg": 0.08,
+     "amp": 2.82,
+     "amt": 4.71
+    },
+    {
+     "date": "2026-12-25",
+     "close": 25.3,
+     "chg": -1.02,
+     "amp": 2.66,
+     "amt": 4.05
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 1169.0,
+    "ratio": 2.48,
+    "balance": 7.0416,
+    "balRatio": 1.09,
+    "amt24": 4.71,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688825",
+   "name": "长鑫科技",
+   "mkt": "SH",
+   "price": 36.98,
+   "chg": -1.15,
+   "high": 37.46,
+   "low": 36.51,
+   "turn": 3.03,
+   "lb": 0.7,
+   "amt": 50.48,
+   "pe": 14.26,
+   "pb": 9.7726,
+   "mcap": 25099.999999999996,
+   "fcap": 1665.22,
+   "amp": 2.54,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 45.0,
+    "20": 22.5,
+    "60": 9.2
+   },
+   "newHigh": null,
+   "covered": false,
+   "cum3": -3.17,
+   "amp3": 3.9,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 37.22,
+     "chg": -2.54,
+     "amp": 2.59,
+     "amt": 60.61
+    },
+    {
+     "date": "2026-12-24",
+     "close": 37.41,
+     "chg": 0.51,
+     "amp": 1.8,
+     "amt": 44.52
+    },
+    {
+     "date": "2026-12-25",
+     "close": 36.98,
+     "chg": -1.15,
+     "amp": 2.54,
+     "amt": 50.48
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 2163.0,
+    "ratio": 0.49,
+    "balance": 79.3035,
+    "balRatio": 4.71,
+    "amt24": 44.52,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "600547",
+   "name": "山东黄金",
+   "mkt": "SH",
+   "price": 24.18,
+   "chg": -1.19,
+   "high": 24.45,
+   "low": 24.02,
+   "turn": 0.76,
+   "lb": 0.58,
+   "amt": 6.63,
+   "pe": 26.28,
+   "pb": 3.4776,
+   "mcap": 1114.68,
+   "fcap": 873.97,
+   "amp": 1.76,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 0.08,
+   "amp3": 3.48,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 23.84,
+     "chg": -1.32,
+     "amp": 3.02,
+     "amt": 9.47
+    },
+    {
+     "date": "2026-12-24",
+     "close": 24.47,
+     "chg": 2.64,
+     "amp": 3.52,
+     "amt": 11.56
+    },
+    {
+     "date": "2026-12-25",
+     "close": 24.18,
+     "chg": -1.19,
+     "amp": 1.76,
+     "amt": 6.63
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -3661.0,
+    "ratio": -3.17,
+    "balance": 20.4717,
+    "balRatio": 2.31,
+    "amt24": 11.56,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "600276",
+   "name": "恒瑞医药",
+   "mkt": "SH",
+   "price": 43.22,
+   "chg": -1.5,
+   "high": 44.13,
+   "low": 43.2,
+   "turn": 0.55,
+   "lb": 0.72,
+   "amt": 15.17,
+   "pe": 31.08,
+   "pb": 4.2934,
+   "mcap": 2868.6,
+   "fcap": 2757.0,
+   "amp": 2.12,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 25.0,
+    "20": 42.5,
+    "60": 19.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -3.74,
+   "amp3": 3.72,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 44.54,
+     "chg": -0.8,
+     "amp": 2.12,
+     "amt": 21.84
+    },
+    {
+     "date": "2026-12-24",
+     "close": 43.88,
+     "chg": -1.48,
+     "amp": 2.65,
+     "amt": 20.27
+    },
+    {
+     "date": "2026-12-25",
+     "close": 43.22,
+     "chg": -1.5,
+     "amp": 2.12,
+     "amt": 15.17
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 7231.0,
+    "ratio": 3.57,
+    "balance": 45.0596,
+    "balRatio": 1.61,
+    "amt24": 20.27,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "603259",
+   "name": "药明康德",
+   "mkt": "SH",
+   "price": 154.5,
+   "chg": -1.5,
+   "high": 157.83,
+   "low": 154.5,
+   "turn": 0.5,
+   "lb": 0.56,
+   "amt": 19.28,
+   "pe": 18.13,
+   "pb": 4.8417,
+   "mcap": 4688.93,
+   "fcap": 3821.22,
+   "amp": 2.12,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.09,
+   "amp3": 3.32,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 155.5,
+     "chg": -0.45,
+     "amp": 2.11,
+     "amt": 31.86
+    },
+    {
+     "date": "2026-12-24",
+     "close": 156.86,
+     "chg": 0.87,
+     "amp": 2.68,
+     "amt": 32.94
+    },
+    {
+     "date": "2026-12-25",
+     "close": 154.5,
+     "chg": -1.5,
+     "amp": 2.12,
+     "amt": 19.28
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -6479.0,
+    "ratio": -1.97,
+    "balance": 40.1708,
+    "balRatio": 1.04,
+    "amt24": 32.94,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300759",
+   "name": "康龙化成",
+   "mkt": "SZ",
+   "price": 47.72,
+   "chg": -1.67,
+   "high": 48.75,
+   "low": 47.25,
+   "turn": 1.72,
+   "lb": 0.76,
+   "amt": 11.71,
+   "pe": 52.73,
+   "pb": 5.2162,
+   "mcap": 876.75,
+   "fcap": 677.64,
+   "amp": 3.09,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 35.0,
+    "20": 27.5,
+    "60": 12.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -3.2,
+   "amp3": 4.87,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 48.5,
+     "chg": -1.62,
+     "amp": 3.2,
+     "amt": 13.43
+    },
+    {
+     "date": "2026-12-24",
+     "close": 48.53,
+     "chg": 0.06,
+     "amp": 2.31,
+     "amt": 12.46
+    },
+    {
+     "date": "2026-12-25",
+     "close": 47.72,
+     "chg": -1.67,
+     "amp": 3.09,
+     "amt": 11.71
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -3360.0,
+    "ratio": -2.7,
+    "balance": 7.7856,
+    "balRatio": 1.13,
+    "amt24": 12.46,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688131",
+   "name": "皓元医药",
+   "mkt": "SH",
+   "price": 105.01,
+   "chg": -1.68,
+   "high": 110.98,
+   "low": 104.85,
+   "turn": 3.72,
+   "lb": 0.65,
+   "amt": 8.5,
+   "pe": 54.38,
+   "pb": 6.6991,
+   "mcap": 223.92,
+   "fcap": 223.92,
+   "amp": 5.74,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 55.0,
+    "20": 77.5,
+    "60": 90.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -3.48,
+   "amp3": 7.7,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 104.16,
+     "chg": -4.26,
+     "amp": 4.91,
+     "amt": 11.21
+    },
+    {
+     "date": "2026-12-24",
+     "close": 106.8,
+     "chg": 2.53,
+     "amp": 4.98,
+     "amt": 10.63
+    },
+    {
+     "date": "2026-12-25",
+     "close": 105.01,
+     "chg": -1.68,
+     "amp": 5.74,
+     "amt": 8.5
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -381.0,
+    "ratio": -0.36,
+    "balance": 6.4231,
+    "balRatio": 2.82,
+    "amt24": 10.63,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "601069",
+   "name": "西部黄金",
+   "mkt": "SH",
+   "price": 21.22,
+   "chg": -2.08,
+   "high": 21.69,
+   "low": 21.08,
+   "turn": 0.83,
+   "lb": 0.63,
+   "amt": 1.57,
+   "pe": 12.82,
+   "pb": 3.4027,
+   "mcap": 193.31,
+   "fcap": 188.26,
+   "amp": 2.81,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 0.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -0.09,
+   "amp3": 5.23,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 20.88,
+     "chg": -1.69,
+     "amp": 3.3,
+     "amt": 2.25
+    },
+    {
+     "date": "2026-12-24",
+     "close": 21.67,
+     "chg": 3.78,
+     "amp": 5.32,
+     "amt": 3.05
+    },
+    {
+     "date": "2026-12-25",
+     "close": 21.22,
+     "chg": -2.08,
+     "amp": 2.81,
+     "amt": 1.57
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 968.0,
+    "ratio": 3.17,
+    "balance": 3.0439,
+    "balRatio": 1.58,
+    "amt24": 3.05,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002850",
+   "name": "科达利",
+   "mkt": "SZ",
+   "price": 161.6,
+   "chg": -2.26,
+   "high": 166.71,
+   "low": 159.8,
+   "turn": 2.83,
+   "lb": 0.98,
+   "amt": 9.66,
+   "pe": 22.74,
+   "pb": 2.9609,
+   "mcap": 462.8,
+   "fcap": 338.9,
+   "amp": 4.18,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 75.0,
+    "20": 82.5,
+    "60": 82.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 1.75,
+   "amp3": 10.88,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 152.8,
+     "chg": -3.79,
+     "amp": 6.31,
+     "amt": 6.79
+    },
+    {
+     "date": "2026-12-24",
+     "close": 165.33,
+     "chg": 8.2,
+     "amp": 10.31,
+     "amt": 15.63
+    },
+    {
+     "date": "2026-12-25",
+     "close": 161.6,
+     "chg": -2.26,
+     "amp": 4.18,
+     "amt": 9.66
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -1890.0,
+    "ratio": -1.21,
+    "balance": 3.8026,
+    "balRatio": 1.1,
+    "amt24": 15.63,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002979",
+   "name": "雷赛智能",
+   "mkt": "SZ",
+   "price": 61.02,
+   "chg": -2.32,
+   "high": 64.0,
+   "low": 60.76,
+   "turn": 11.21,
+   "lb": 1.28,
+   "amt": 15.78,
+   "pe": 48.35,
+   "pb": 9.0884,
+   "mcap": 192.87,
+   "fcap": 138.09,
+   "amp": 5.19,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 75.0,
+    "20": 87.5,
+    "60": 90.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": 4.47,
+   "amp3": 13.27,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 56.79,
+     "chg": -2.77,
+     "amp": 5.48,
+     "amt": 8.8
+    },
+    {
+     "date": "2026-12-24",
+     "close": 62.47,
+     "chg": 10.0,
+     "amp": 9.6,
+     "amt": 15.09
+    },
+    {
+     "date": "2026-12-25",
+     "close": 61.02,
+     "chg": -2.32,
+     "amp": 5.19,
+     "amt": 15.78
+    }
+   ],
+   "flags": [
+    [
+     "换手≥10%",
+     "t"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": false,
+    "net": null,
+    "ratio": null,
+    "balance": null,
+    "balRatio": null,
+    "amt24": 15.09,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "600988",
+   "name": "赤峰黄金",
+   "mkt": "SH",
+   "price": 32.65,
+   "chg": -2.8,
+   "high": 33.42,
+   "low": 32.4,
+   "turn": 2.08,
+   "lb": 0.68,
+   "amt": 11.34,
+   "pe": 23.69,
+   "pb": 4.883,
+   "mcap": 721.99,
+   "fcap": 543.27,
+   "amp": 3.04,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 55.0,
+    "20": 27.5,
+    "60": 19.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -6.04,
+   "amp3": 7.8,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 34.36,
+     "chg": -1.12,
+     "amp": 2.59,
+     "amt": 10.92
+    },
+    {
+     "date": "2026-12-24",
+     "close": 33.59,
+     "chg": -2.24,
+     "amp": 3.87,
+     "amt": 18.04
+    },
+    {
+     "date": "2026-12-25",
+     "close": 32.65,
+     "chg": -2.8,
+     "amp": 3.04,
+     "amt": 11.34
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 3631.0,
+    "ratio": 2.01,
+    "balance": 13.0833,
+    "balRatio": 2.34,
+    "amt24": 18.04,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300765",
+   "name": "石药创新",
+   "mkt": "SZ",
+   "price": 33.05,
+   "chg": -3.05,
+   "high": 34.5,
+   "low": 32.9,
+   "turn": 0.39,
+   "lb": 0.71,
+   "amt": 1.82,
+   "pe": 28.78,
+   "pb": 11.9396,
+   "mcap": 464.22,
+   "fcap": 464.22,
+   "amp": 4.69,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 4.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -6.11,
+   "amp3": 5.68,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 33.81,
+     "chg": -3.95,
+     "amp": 5.31,
+     "amt": 2.54
+    },
+    {
+     "date": "2026-12-24",
+     "close": 34.09,
+     "chg": 0.83,
+     "amp": 4.02,
+     "amt": 1.93
+    },
+    {
+     "date": "2026-12-25",
+     "close": 33.05,
+     "chg": -3.05,
+     "amp": 4.69,
+     "amt": 1.82
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 405.0,
+    "ratio": 2.1,
+    "balance": 4.2882,
+    "balRatio": 0.9,
+    "amt24": 1.93,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "301367",
+   "name": "瑞迈特",
+   "mkt": "SZ",
+   "price": 39.27,
+   "chg": -3.16,
+   "high": 40.78,
+   "low": 39.25,
+   "turn": 0.89,
+   "lb": 1.18,
+   "amt": 0.33885000000000004,
+   "pe": 19.84,
+   "pb": 1.5778,
+   "mcap": 49.2,
+   "fcap": 37.74,
+   "amp": 3.77,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 45.0,
+    "20": 32.5,
+    "60": 12.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -4.52,
+   "amp3": 5.79,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 40.54,
+     "chg": -1.43,
+     "amp": 3.36,
+     "amt": 0.22
+    },
+    {
+     "date": "2026-12-24",
+     "close": 40.55,
+     "chg": 0.02,
+     "amp": 1.06,
+     "amt": 0.26
+    },
+    {
+     "date": "2026-12-25",
+     "close": 39.27,
+     "chg": -3.16,
+     "amp": 3.77,
+     "amt": 0.34
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 67.0,
+    "ratio": 2.58,
+    "balance": 1.5184,
+    "balRatio": 3.9,
+    "amt24": 0.26,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688105",
+   "name": "诺唯赞",
+   "mkt": "SH",
+   "price": 19.89,
+   "chg": -3.21,
+   "high": 21.0,
+   "low": 19.81,
+   "turn": 1.05,
+   "lb": 0.65,
+   "amt": 1.11,
+   "pe": 318.4,
+   "pb": 2.8381,
+   "mcap": 102.83,
+   "fcap": 102.83,
+   "amp": 5.79,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 25.0,
+    "20": 37.5,
+    "60": 14.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -2.93,
+   "amp3": 6.1,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 19.84,
+     "chg": -3.17,
+     "amp": 4.0,
+     "amt": 1.17
+    },
+    {
+     "date": "2026-12-24",
+     "close": 20.55,
+     "chg": 3.58,
+     "amp": 5.24,
+     "amt": 1.36
+    },
+    {
+     "date": "2026-12-25",
+     "close": 19.89,
+     "chg": -3.21,
+     "amp": 5.79,
+     "amt": 1.11
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 344.0,
+    "ratio": 2.53,
+    "balance": 1.5216,
+    "balRatio": 1.43,
+    "amt24": 1.36,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300378",
+   "name": "鼎捷数智",
+   "mkt": "SZ",
+   "price": 37.3,
+   "chg": -3.37,
+   "high": 38.8,
+   "low": 36.93,
+   "turn": 6.53,
+   "lb": 0.72,
+   "amt": 6.64,
+   "pe": 38.19,
+   "pb": 4.1392,
+   "mcap": 101.29,
+   "fcap": 100.53,
+   "amp": 4.84,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 65.0,
+    "20": 77.5,
+    "60": 57.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.82,
+   "amp3": 6.84,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 37.09,
+     "chg": -2.37,
+     "amp": 4.4,
+     "amt": 6.48
+    },
+    {
+     "date": "2026-12-24",
+     "close": 38.6,
+     "chg": 4.07,
+     "amp": 5.93,
+     "amt": 9.57
+    },
+    {
+     "date": "2026-12-25",
+     "close": 37.3,
+     "chg": -3.37,
+     "amp": 4.84,
+     "amt": 6.64
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 1833.0,
+    "ratio": 1.92,
+    "balance": 5.6091,
+    "balRatio": 5.39,
+    "amt24": 9.57,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688382",
+   "name": "益方生物-U",
+   "mkt": "SH",
+   "price": 10.16,
+   "chg": -3.42,
+   "high": 11.11,
+   "low": 10.11,
+   "turn": 2.49,
+   "lb": 1.16,
+   "amt": 1.51,
+   "pe": -18.12,
+   "pb": 4.4788,
+   "mcap": 58.89,
+   "fcap": 58.89,
+   "amp": 9.51,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 75.0,
+    "20": 52.5,
+    "60": 47.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -6.7,
+   "amp3": 9.18,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 10.5,
+     "chg": -3.58,
+     "amp": 5.23,
+     "amt": 1.08
+    },
+    {
+     "date": "2026-12-24",
+     "close": 10.52,
+     "chg": 0.19,
+     "amp": 2.67,
+     "amt": 0.94
+    },
+    {
+     "date": "2026-12-25",
+     "close": 10.16,
+     "chg": -3.42,
+     "amp": 9.51,
+     "amt": 1.51
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 322.0,
+    "ratio": 3.43,
+    "balance": 1.1564,
+    "balRatio": 1.9,
+    "amt24": 0.94,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300394",
+   "name": "天孚通信",
+   "mkt": "SZ",
+   "price": 125.25,
+   "chg": -3.43,
+   "high": 133.42,
+   "low": 125.01,
+   "turn": 3.01,
+   "lb": 0.72,
+   "amt": 42.06,
+   "pe": 49.13,
+   "pb": 20.7417,
+   "mcap": 1364.76,
+   "fcap": 1361.71,
+   "amp": 6.48,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 5.0,
+    "20": 2.5,
+    "60": 15.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -8.62,
+   "amp3": 10.82,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 133.52,
+     "chg": -2.59,
+     "amp": 5.72,
+     "amt": 60.96
+    },
+    {
+     "date": "2026-12-24",
+     "close": 129.7,
+     "chg": -2.86,
+     "amp": 7.07,
+     "amt": 52.97
+    },
+    {
+     "date": "2026-12-25",
+     "close": 125.25,
+     "chg": -3.43,
+     "amp": 6.48,
+     "amt": 42.06
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -6665.0,
+    "ratio": -1.26,
+    "balance": 43.9516,
+    "balRatio": 3.12,
+    "amt24": 52.97,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688012",
+   "name": "中微公司",
+   "mkt": "SH",
+   "price": 244.33,
+   "chg": -3.46,
+   "high": 254.5,
+   "low": 241.5,
+   "turn": 1.65,
+   "lb": 1.0,
+   "amt": 38.6,
+   "pe": 42.46,
+   "pb": 7.4514,
+   "mcap": 2340.3,
+   "fcap": 2303.33,
+   "amp": 5.14,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 45.0,
+    "20": 22.5,
+    "60": 24.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -4.94,
+   "amp3": 6.81,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 250.5,
+     "chg": -2.54,
+     "amp": 4.28,
+     "amt": 41.5
+    },
+    {
+     "date": "2026-12-24",
+     "close": 253.08,
+     "chg": 1.03,
+     "amp": 3.83,
+     "amt": 37.93
+    },
+    {
+     "date": "2026-12-25",
+     "close": 244.33,
+     "chg": -3.46,
+     "amp": 5.14,
+     "amt": 38.6
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 4742.0,
+    "ratio": 1.25,
+    "balance": 41.1535,
+    "balRatio": 1.72,
+    "amt24": 37.93,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688548",
+   "name": "广钢气体",
+   "mkt": "SH",
+   "price": 20.21,
+   "chg": -3.53,
+   "high": 21.23,
+   "low": 20.01,
+   "turn": 1.02,
+   "lb": 1.12,
+   "amt": 2.75,
+   "pe": 48.44,
+   "pb": 4.2074,
+   "mcap": 266.65,
+   "fcap": 266.65,
+   "amp": 5.82,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 45.0,
+    "20": 22.5,
+    "60": 9.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -8.18,
+   "amp3": 10.04,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 21.23,
+     "chg": -3.54,
+     "amp": 5.04,
+     "amt": 2.52
+    },
+    {
+     "date": "2026-12-24",
+     "close": 20.95,
+     "chg": -1.32,
+     "amp": 3.63,
+     "amt": 2.14
+    },
+    {
+     "date": "2026-12-25",
+     "close": 20.21,
+     "chg": -3.53,
+     "amp": 5.82,
+     "amt": 2.75
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -119.0,
+    "ratio": -0.56,
+    "balance": 4.1355,
+    "balRatio": 1.5,
+    "amt24": 2.14,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "000426",
+   "name": "兴业银锡",
+   "mkt": "SZ",
+   "price": 20.54,
+   "chg": -3.84,
+   "high": 21.44,
+   "low": 20.38,
+   "turn": 2.45,
+   "lb": 1.05,
+   "amt": 9.06,
+   "pe": 10.82,
+   "pb": 3.1335,
+   "mcap": 364.72,
+   "fcap": 364.62,
+   "amp": 4.96,
+   "group": "cyc",
+   "groupName": "周期组",
+   "theme": "gold",
+   "themeName": "黄金·有色",
+   "turnPct": {
+    "10": 65.0,
+    "20": 32.5,
+    "60": 40.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.96,
+   "amp3": 6.97,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 20.8,
+     "chg": -0.72,
+     "amp": 5.63,
+     "amt": 11.23
+    },
+    {
+     "date": "2026-12-24",
+     "close": 21.36,
+     "chg": 2.69,
+     "amp": 3.51,
+     "amt": 10.29
+    },
+    {
+     "date": "2026-12-25",
+     "close": 20.54,
+     "chg": -3.84,
+     "amp": 4.96,
+     "amt": 9.06
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 1615.0,
+    "ratio": 1.57,
+    "balance": 30.0251,
+    "balRatio": 7.92,
+    "amt24": 10.29,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688256",
+   "name": "寒武纪",
+   "mkt": "SH",
+   "price": 854.0,
+   "chg": -3.92,
+   "high": 894.0,
+   "low": 844.0,
+   "turn": 1.22,
+   "lb": 1.09,
+   "amt": 66.32,
+   "pe": 108.43,
+   "pb": 35.51,
+   "mcap": 5370.41,
+   "fcap": 5370.41,
+   "amp": 5.63,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 75.0,
+    "20": 37.5,
+    "60": 19.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -5.11,
+   "amp3": 9.11,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 895,
+     "chg": -0.56,
+     "amp": 4.33,
+     "amt": 66.31
+    },
+    {
+     "date": "2026-12-24",
+     "close": 888.82,
+     "chg": -0.69,
+     "amp": 4.02,
+     "amt": 72.87
+    },
+    {
+     "date": "2026-12-25",
+     "close": 854,
+     "chg": -3.92,
+     "amp": 5.63,
+     "amt": 66.32
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 7158.0,
+    "ratio": 0.98,
+    "balance": 129.8167,
+    "balRatio": 2.32,
+    "amt24": 72.87,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688322",
+   "name": "奥比中光-W",
+   "mkt": "SH",
+   "price": 105.28,
+   "chg": -4.12,
+   "high": 110.0,
+   "low": 103.31,
+   "turn": 3.71,
+   "lb": 0.86,
+   "amt": 12.99,
+   "pe": 441.41,
+   "pb": 10.7505,
+   "mcap": 434.71,
+   "fcap": 347.88,
+   "amp": 6.09,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 15.0,
+    "20": 17.5,
+    "60": 25.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -1.97,
+   "amp3": 10.7,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 103,
+     "chg": -4.1,
+     "amp": 6.12,
+     "amt": 12.65
+    },
+    {
+     "date": "2026-12-24",
+     "close": 109.8,
+     "chg": 6.6,
+     "amp": 10.47,
+     "amt": 18.05
+    },
+    {
+     "date": "2026-12-25",
+     "close": 105.28,
+     "chg": -4.12,
+     "amp": 6.09,
+     "amt": 12.99
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 5402.0,
+    "ratio": 2.99,
+    "balance": 12.2973,
+    "balRatio": 3.39,
+    "amt24": 18.05,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688200",
+   "name": "华峰测控",
+   "mkt": "SH",
+   "price": 220.74,
+   "chg": -4.17,
+   "high": 232.5,
+   "low": 220.12,
+   "turn": 2.01,
+   "lb": 0.93,
+   "amt": 9.13,
+   "pe": 51.25,
+   "pb": 5.8267,
+   "mcap": 443.95,
+   "fcap": 443.95,
+   "amp": 5.37,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 25.0,
+    "20": 12.5,
+    "60": 17.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -5.05,
+   "amp3": 6.85,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 224.81,
+     "chg": -3.3,
+     "amp": 5.38,
+     "amt": 9.4
+    },
+    {
+     "date": "2026-12-24",
+     "close": 230.35,
+     "chg": 2.46,
+     "amp": 4.88,
+     "amt": 8.73
+    },
+    {
+     "date": "2026-12-25",
+     "close": 220.74,
+     "chg": -4.17,
+     "amp": 5.37,
+     "amt": 9.13
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -747.0,
+    "ratio": -0.86,
+    "balance": 3.9003,
+    "balRatio": 0.84,
+    "amt24": 8.73,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300308",
+   "name": "中际旭创",
+   "mkt": "SZ",
+   "price": 361.74,
+   "chg": -4.2,
+   "high": 379.57,
+   "low": 361.74,
+   "turn": 2.76,
+   "lb": 0.87,
+   "amt": 112.69,
+   "pe": 14.3,
+   "pb": 4.4938,
+   "mcap": 4240.52,
+   "fcap": 3994.64,
+   "amp": 4.72,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 45.0,
+    "20": 22.5,
+    "60": 29.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -9.89,
+   "amp3": 10.77,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 375.83,
+     "chg": -6.38,
+     "amp": 7.84,
+     "amt": 175.47
+    },
+    {
+     "date": "2026-12-24",
+     "close": 377.6,
+     "chg": 0.47,
+     "amp": 3.83,
+     "amt": 108.43
+    },
+    {
+     "date": "2026-12-25",
+     "close": 361.74,
+     "chg": -4.2,
+     "amp": 4.72,
+     "amt": 112.69
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 14947.0,
+    "ratio": 1.38,
+    "balance": 164.2025,
+    "balRatio": 3.94,
+    "amt24": 108.43,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688835",
+   "name": "高凯技术",
+   "mkt": "SH",
+   "price": 256.57,
+   "chg": -4.26,
+   "high": 275.5,
+   "low": 256.33,
+   "turn": 9.27,
+   "lb": 0.71,
+   "amt": 4.63,
+   "pe": 120.32,
+   "pb": 11.4039,
+   "mcap": 256.44,
+   "fcap": 48.19,
+   "amp": 7.15,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 15.0,
+    "20": 7.5,
+    "60": 37.5
+   },
+   "newHigh": null,
+   "covered": false,
+   "cum3": -6.4,
+   "amp3": 9.98,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 276.67,
+     "chg": 0.94,
+     "amp": 4.88,
+     "amt": 4.16
+    },
+    {
+     "date": "2026-12-24",
+     "close": 268,
+     "chg": -3.13,
+     "amp": 8.3,
+     "amt": 6.57
+    },
+    {
+     "date": "2026-12-25",
+     "close": 256.57,
+     "chg": -4.26,
+     "amp": 7.15,
+     "amt": 4.63
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -59.0,
+    "ratio": -0.09,
+    "balance": 2.1858,
+    "balRatio": 4.34,
+    "amt24": 6.57,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002008",
+   "name": "大族激光",
+   "mkt": "SZ",
+   "price": 44.33,
+   "chg": -4.3,
+   "high": 46.25,
+   "low": 44.18,
+   "turn": 3.25,
+   "lb": 0.79,
+   "amt": 14.01,
+   "pe": 15.72,
+   "pb": 2.049,
+   "mcap": 456.42,
+   "fcap": 424.12,
+   "amp": 4.47,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 15.0,
+    "20": 7.5,
+    "60": 7.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -4.89,
+   "amp3": 8.2,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 45.15,
+     "chg": -3.13,
+     "amp": 5.3,
+     "amt": 16.67
+    },
+    {
+     "date": "2026-12-24",
+     "close": 46.32,
+     "chg": 2.59,
+     "amp": 6.64,
+     "amt": 21.97
+    },
+    {
+     "date": "2026-12-25",
+     "close": 44.33,
+     "chg": -4.3,
+     "amp": 4.47,
+     "amt": 14.01
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -1479.0,
+    "ratio": -0.67,
+    "balance": 22.4099,
+    "balRatio": 5.06,
+    "amt24": 21.97,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688808",
+   "name": "联讯仪器",
+   "mkt": "SH",
+   "price": 592.0,
+   "chg": -4.96,
+   "high": 619.99,
+   "low": 578.21,
+   "turn": 8.19,
+   "lb": 1.01,
+   "amt": 14.84,
+   "pe": 33.63,
+   "pb": 18.6074,
+   "mcap": 899.52,
+   "fcap": 179.9,
+   "amp": 6.71,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 55.0,
+    "20": 32.5,
+    "60": 40.8
+   },
+   "newHigh": null,
+   "covered": false,
+   "cum3": -9.76,
+   "amp3": 14.75,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 619.33,
+     "chg": -5.59,
+     "amp": 9.57,
+     "amt": 17.69
+    },
+    {
+     "date": "2026-12-24",
+     "close": 622.92,
+     "chg": 0.58,
+     "amp": 3.56,
+     "amt": 11.0
+    },
+    {
+     "date": "2026-12-25",
+     "close": 592,
+     "chg": -4.96,
+     "amp": 6.71,
+     "amt": 14.84
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -858.0,
+    "ratio": -0.78,
+    "balance": 9.739,
+    "balRatio": 5.14,
+    "amt24": 11.0,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300820",
+   "name": "英杰电气",
+   "mkt": "SZ",
+   "price": 50.42,
+   "chg": -5.08,
+   "high": 54.11,
+   "low": 50.08,
+   "turn": 5.93,
+   "lb": 0.84,
+   "amt": 3.42,
+   "pe": 56.43,
+   "pb": 4.2667,
+   "mcap": 112.04,
+   "fcap": 56.36,
+   "amp": 7.59,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 65.0,
+    "20": 42.5,
+    "60": 60.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -7.84,
+   "amp3": 15.79,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 55.26,
+     "chg": 1.01,
+     "amp": 8.99,
+     "amt": 5.77
+    },
+    {
+     "date": "2026-12-24",
+     "close": 53.12,
+     "chg": -3.87,
+     "amp": 4.6,
+     "amt": 4.27
+    },
+    {
+     "date": "2026-12-25",
+     "close": 50.42,
+     "chg": -5.08,
+     "amp": 7.59,
+     "amt": 3.42
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 778.0,
+    "ratio": 1.82,
+    "balance": 2.1309,
+    "balRatio": 3.59,
+    "amt24": 4.27,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002821",
+   "name": "凯莱英",
+   "mkt": "SZ",
+   "price": 140.32,
+   "chg": -5.09,
+   "high": 149.4,
+   "low": 140.0,
+   "turn": 1.66,
+   "lb": 1.11,
+   "amt": 7.54,
+   "pe": 44.7,
+   "pb": 2.8521,
+   "mcap": 507.89,
+   "fcap": 444.64,
+   "amp": 6.36,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 75.0,
+    "20": 57.5,
+    "60": 27.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -3.09,
+   "amp3": 7.04,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 145.95,
+     "chg": 0.79,
+     "amp": 5.59,
+     "amt": 7.57
+    },
+    {
+     "date": "2026-12-24",
+     "close": 147.85,
+     "chg": 1.3,
+     "amp": 3.67,
+     "amt": 6.01
+    },
+    {
+     "date": "2026-12-25",
+     "close": 140.32,
+     "chg": -5.09,
+     "amp": 6.36,
+     "amt": 7.54
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -33.0,
+    "ratio": -0.05,
+    "balance": 6.1948,
+    "balRatio": 1.32,
+    "amt24": 6.01,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "002164",
+   "name": "宁波东力",
+   "mkt": "SZ",
+   "price": 24.16,
+   "chg": -5.37,
+   "high": 27.11,
+   "low": 24.0,
+   "turn": 15.54,
+   "lb": 1.13,
+   "amt": 18.89,
+   "pe": 118.3,
+   "pb": 8.1962,
+   "mcap": 128.57,
+   "fcap": 115.91,
+   "amp": 12.18,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 65.0,
+    "20": 47.5,
+    "60": 57.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -3.36,
+   "amp3": 17.24,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 23.21,
+     "chg": -7.16,
+     "amp": 7.88,
+     "amt": 12.95
+    },
+    {
+     "date": "2026-12-24",
+     "close": 25.53,
+     "chg": 10.0,
+     "amp": 9.82,
+     "amt": 14.92
+    },
+    {
+     "date": "2026-12-25",
+     "close": 24.16,
+     "chg": -5.37,
+     "amp": 12.18,
+     "amt": 18.89
+    }
+   ],
+   "flags": [
+    [
+     "振幅>12%",
+     "a"
+    ],
+    [
+     "换手≥10%",
+     "t"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 2389.0,
+    "ratio": 1.6,
+    "balance": 4.2198,
+    "balRatio": 3.45,
+    "amt24": 14.92,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688361",
+   "name": "中科飞测",
+   "mkt": "SH",
+   "price": 262.94,
+   "chg": -5.75,
+   "high": 278.91,
+   "low": 262.27,
+   "turn": 2.19,
+   "lb": 0.97,
+   "amt": 20.68,
+   "pe": -729.8,
+   "pb": 18.0589,
+   "mcap": 925.68,
+   "fcap": 925.68,
+   "amp": 5.96,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 15.0,
+    "20": 12.5,
+    "60": 15.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -8.38,
+   "amp3": 10.3,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 278,
+     "chg": -3.13,
+     "amp": 5.66,
+     "amt": 23.32
+    },
+    {
+     "date": "2026-12-24",
+     "close": 278.99,
+     "chg": 0.36,
+     "amp": 5.2,
+     "amt": 23.38
+    },
+    {
+     "date": "2026-12-25",
+     "close": 262.94,
+     "chg": -5.75,
+     "amp": 5.96,
+     "amt": 20.68
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 407.0,
+    "ratio": 0.17,
+    "balance": 7.1902,
+    "balRatio": 0.73,
+    "amt24": 23.38,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688369",
+   "name": "致远互联",
+   "mkt": "SH",
+   "price": 14.46,
+   "chg": -5.8,
+   "high": 15.59,
+   "low": 14.44,
+   "turn": 3.99,
+   "lb": 1.41,
+   "amt": 0.68757,
+   "pe": -6.24,
+   "pb": 2.4824,
+   "mcap": 16.66,
+   "fcap": 16.66,
+   "amp": 7.49,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 95.0,
+    "20": 92.5,
+    "60": 89.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -7.66,
+   "amp3": 9.39,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 14.91,
+     "chg": -4.79,
+     "amp": 4.85,
+     "amt": 0.43
+    },
+    {
+     "date": "2026-12-24",
+     "close": 15.35,
+     "chg": 2.95,
+     "amp": 5.3,
+     "amt": 0.5
+    },
+    {
+     "date": "2026-12-25",
+     "close": 14.46,
+     "chg": -5.8,
+     "amp": 7.49,
+     "amt": 0.69
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 51.0,
+    "ratio": 1.02,
+    "balance": 1.261,
+    "balRatio": 7.13,
+    "amt24": 0.5,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688137",
+   "name": "近岸蛋白",
+   "mkt": "SH",
+   "price": 114.56,
+   "chg": -7.39,
+   "high": 124.29,
+   "low": 114.0,
+   "turn": 9.37,
+   "lb": 0.76,
+   "amt": 7.73,
+   "pe": -125.4,
+   "pb": 4.0421,
+   "mcap": 80.1,
+   "fcap": 80.1,
+   "amp": 8.32,
+   "group": "pharma",
+   "groupName": "医药组",
+   "theme": "pharma",
+   "themeName": "医药生物",
+   "turnPct": {
+    "10": 45.0,
+    "20": 57.5,
+    "60": 34.2
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -13.53,
+   "amp3": 11.7,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 122.16,
+     "chg": -7.79,
+     "amp": 7.38,
+     "amt": 8.85
+    },
+    {
+     "date": "2026-12-24",
+     "close": 123.7,
+     "chg": 1.26,
+     "amp": 8.42,
+     "amt": 9.86
+    },
+    {
+     "date": "2026-12-25",
+     "close": 114.56,
+     "chg": -7.39,
+     "amp": 8.32,
+     "amt": 7.73
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -1341.0,
+    "ratio": -1.36,
+    "balance": 1.821,
+    "balRatio": 2.11,
+    "amt24": 9.86,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "300604",
+   "name": "长川科技",
+   "mkt": "SZ",
+   "price": 176.94,
+   "chg": -7.94,
+   "high": 192.0,
+   "low": 176.87,
+   "turn": 4.01,
+   "lb": 1.35,
+   "amt": 36.05,
+   "pe": 48.8,
+   "pb": 12.1668,
+   "mcap": 1148.23,
+   "fcap": 871.94,
+   "amp": 7.87,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 85.0,
+    "20": 52.5,
+    "60": 45.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -11.66,
+   "amp3": 12.49,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 190.39,
+     "chg": -4.95,
+     "amp": 5.98,
+     "amt": 32.5
+    },
+    {
+     "date": "2026-12-24",
+     "close": 192.2,
+     "chg": 0.95,
+     "amp": 3.65,
+     "amt": 22.4
+    },
+    {
+     "date": "2026-12-25",
+     "close": 176.94,
+     "chg": -7.94,
+     "amp": 7.87,
+     "amt": 36.05
+    }
+   ],
+   "flags": [],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -1773.0,
+    "ratio": -0.79,
+    "balance": 23.893,
+    "balRatio": 2.52,
+    "amt24": 22.4,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688785",
+   "name": "恒运昌",
+   "mkt": "SH",
+   "price": 245.06,
+   "chg": -8.39,
+   "high": 271.49,
+   "low": 245.06,
+   "turn": 7.39,
+   "lb": 0.99,
+   "amt": 2.55,
+   "pe": 135.98,
+   "pb": 7.3649,
+   "mcap": 165.91,
+   "fcap": 33.19,
+   "amp": 9.88,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "semi",
+   "themeName": "半导体设备·材料",
+   "turnPct": {
+    "10": 45.0,
+    "20": 37.5,
+    "60": 72.5
+   },
+   "newHigh": null,
+   "covered": false,
+   "cum3": -12.43,
+   "amp3": 16.45,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 277.39,
+     "chg": -0.88,
+     "amp": 6.46,
+     "amt": 3.01
+    },
+    {
+     "date": "2026-12-24",
+     "close": 267.51,
+     "chg": -3.56,
+     "amp": 6.1,
+     "amt": 2.55
+    },
+    {
+     "date": "2026-12-25",
+     "close": 245.06,
+     "chg": -8.39,
+     "amp": 9.88,
+     "amt": 2.55
+    }
+   ],
+   "flags": [
+    [
+     "跌幅>8%",
+     "dn"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 81.0,
+    "ratio": 0.32,
+    "balance": 1.2884,
+    "balRatio": 3.56,
+    "amt24": 2.55,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688498",
+   "name": "源杰科技",
+   "mkt": "SH",
+   "price": 654.0,
+   "chg": -8.79,
+   "high": 709.0,
+   "low": 650.88,
+   "turn": 5.1,
+   "lb": 0.89,
+   "amt": 42.25,
+   "pe": 59.72,
+   "pb": 23.1729,
+   "mcap": 815.28,
+   "fcap": 804.76,
+   "amp": 8.11,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 35.0,
+    "20": 17.5,
+    "60": 37.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -6.12,
+   "amp3": 12.51,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 696.14,
+     "chg": -0.07,
+     "amp": 6.9,
+     "amt": 57.1
+    },
+    {
+     "date": "2026-12-24",
+     "close": 717,
+     "chg": 3.0,
+     "amp": 6.61,
+     "amt": 48.09
+    },
+    {
+     "date": "2026-12-25",
+     "close": 654,
+     "chg": -8.79,
+     "amp": 8.11,
+     "amt": 42.25
+    }
+   ],
+   "flags": [
+    [
+     "跌幅>8%",
+     "dn"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": 8530.0,
+    "ratio": 1.77,
+    "balance": 27.7198,
+    "balRatio": 3.14,
+    "amt24": 48.09,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "301661",
+   "name": "猎奇智能",
+   "mkt": "SZ",
+   "price": 433.37,
+   "chg": -9.08,
+   "high": 468.32,
+   "low": 433.37,
+   "turn": 27.71,
+   "lb": 0.81,
+   "amt": 11.36,
+   "pe": 47.57,
+   "pb": 10.2426,
+   "mcap": 238.35,
+   "fcap": 39.61,
+   "amp": 7.33,
+   "group": "tech",
+   "groupName": "科技组（TMT）",
+   "theme": "compute",
+   "themeName": "AI算力·光通信",
+   "turnPct": {
+    "10": 25.0,
+    "20": 17.9,
+    "60": 17.9
+   },
+   "newHigh": null,
+   "covered": false,
+   "cum3": -9.19,
+   "amp3": 12.17,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 481.5,
+     "chg": 0.9,
+     "amp": 4.11,
+     "amt": 12.14
+    },
+    {
+     "date": "2026-12-24",
+     "close": 476.64,
+     "chg": -1.01,
+     "amp": 5.78,
+     "amt": 9.99
+    },
+    {
+     "date": "2026-12-25",
+     "close": 433.37,
+     "chg": -9.08,
+     "amp": 7.33,
+     "amt": 11.36
+    }
+   ],
+   "flags": [
+    [
+     "跌幅>8%",
+     "dn"
+    ],
+    [
+     "换手≥10%",
+     "t"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -3526.0,
+    "ratio": -3.53,
+    "balance": 3.5491,
+    "balRatio": 8.15,
+    "amt24": 9.99,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "605488",
+   "name": "福莱新材",
+   "mkt": "SH",
+   "price": 47.34,
+   "chg": -10.0,
+   "high": 52.71,
+   "low": 47.34,
+   "turn": 9.1,
+   "lb": 0.75,
+   "amt": 13.32,
+   "pe": 189.9,
+   "pb": 6.2825,
+   "mcap": 142.02,
+   "fcap": 141.3,
+   "amp": 10.21,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 15.0,
+    "20": 22.5,
+    "60": 32.5
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -12.27,
+   "amp3": 13.97,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 51.29,
+     "chg": -4.95,
+     "amp": 8.73,
+     "amt": 14.07
+    },
+    {
+     "date": "2026-12-24",
+     "close": 52.6,
+     "chg": 2.55,
+     "amp": 6.92,
+     "amt": 15.59
+    },
+    {
+     "date": "2026-12-25",
+     "close": 47.34,
+     "chg": -10.0,
+     "amp": 10.21,
+     "amt": 13.32
+    }
+   ],
+   "flags": [
+    [
+     "跌幅>8%",
+     "dn"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": false,
+    "net": null,
+    "ratio": null,
+    "balance": null,
+    "balRatio": null,
+    "amt24": 15.59,
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "code": "688585",
+   "name": "上纬新材",
+   "mkt": "SH",
+   "price": 151.27,
+   "chg": -12.98,
+   "high": 172.5,
+   "low": 148.6,
+   "turn": 2.67,
+   "lb": 1.34,
+   "amt": 17.11,
+   "pe": -108.45,
+   "pb": 65.5824,
+   "mcap": 610.17,
+   "fcap": 610.17,
+   "amp": 13.75,
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "turnPct": {
+    "10": 85.0,
+    "20": 67.5,
+    "60": 55.8
+   },
+   "newHigh": false,
+   "covered": true,
+   "cum3": -14.98,
+   "amp3": 18.2,
+   "hist": [
+    {
+     "date": "2026-12-23",
+     "close": 164.75,
+     "chg": -7.4,
+     "amp": 7.94,
+     "amt": 12.66
+    },
+    {
+     "date": "2026-12-24",
+     "close": 173.84,
+     "chg": 5.52,
+     "amp": 11.66,
+     "amt": 16.77
+    },
+    {
+     "date": "2026-12-25",
+     "close": 151.27,
+     "chg": -12.98,
+     "amp": 13.75,
+     "amt": 17.11
+    }
+   ],
+   "flags": [
+    [
+     "跌幅>8%",
+     "dn"
+    ],
+    [
+     "振幅>12%",
+     "a"
+    ]
+   ],
+   "tflag": false,
+   "margin": {
+    "has": true,
+    "net": -1114.0,
+    "ratio": -0.66,
+    "balance": 7.2663,
+    "balRatio": 1.04,
+    "amt24": 16.77,
+    "date": "2026-12-24"
+   }
+  }
+ ],
+ "yAnom": [
+  "688585",
+  "605488",
+  "301661",
+  "688498",
+  "688785",
+  "002164",
+  "002979",
+  "300369"
+ ],
+ "tAnom": [],
+ "tNear": {
+  "amp": {
+   "name": "上纬新材",
+   "code": "688585",
+   "amp3": 18.2,
+   "cum3": -14.98
+  }
+ },
+ "marginRows": [
+  "002612",
+  "002668",
+  "600276",
+  "688382",
+  "601069",
+  "688322",
+  "301367",
+  "688105",
+  "000975",
+  "300765",
+  "600988",
+  "000333",
+  "300378",
+  "300820",
+  "688498",
+  "002164",
+  "301333",
+  "000426",
+  "300308",
+  "688012",
+  "300760",
+  "600150",
+  "688369",
+  "688256",
+  "300750",
+  "600519",
+  "688825",
+  "688785",
+  "300347",
+  "688361",
+  "601168",
+  "688041",
+  "002821",
+  "688835",
+  "688131",
+  "688548",
+  "600415",
+  "688585",
+  "688293",
+  "002008",
+  "603799",
+  "688808",
+  "300604",
+  "688200",
+  "300369",
+  "002850",
+  "300394",
+  "688137",
+  "302132",
+  "603259",
+  "300979",
+  "002244",
+  "300759",
+  "002444",
+  "600547",
+  "601825",
+  "301661",
+  "002142",
+  "603587",
+  "002979",
+  "605488"
+ ],
+ "marginSummary": {
+  "n": 61,
+  "has": 58,
+  "missing": 3,
+  "net_total_yi": 3.86,
+  "buyers": 32,
+  "sellers": 26,
+  "date": "2026-12-24"
+ },
+ "lhb": {
+  "date": "2026-12-25",
+  "total_stocks": 72,
+  "total_items": 83,
+  "matched": []
+ },
+ "indices": [
+  {
+   "code": "000001.SH",
+   "name": "上证指数",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -0.73,
+   "d5": -1.71,
+   "d20": -1.35,
+   "ytd": -10.36,
+   "pe": 15.7,
+   "p3": 59.57,
+   "p5": 75.71,
+   "p10": 77.06
+  },
+  {
+   "code": "399006.SZ",
+   "name": "创业板指",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -2.18,
+   "d5": -6.37,
+   "d20": -10.42,
+   "ytd": -31.65,
+   "pe": 25.43,
+   "p3": 13.3,
+   "p5": 7.99,
+   "p10": 3.99
+  },
+  {
+   "code": "000688.SH",
+   "name": "科创50",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -2.25,
+   "d5": -8.13,
+   "d20": -8.29,
+   "ytd": -8.15,
+   "pe": 40.52,
+   "p3": 2.04,
+   "p5": 14.91,
+   "p10": 10.65
+  },
+  {
+   "code": "000300.SH",
+   "name": "沪深300",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -0.68,
+   "d5": -2.2,
+   "d20": -3.94,
+   "ytd": -15.7,
+   "pe": 13.1,
+   "p3": 50.34,
+   "p5": 66.83,
+   "p10": 57.1
+  },
+  {
+   "code": "000852.SH",
+   "name": "中证1000",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -2.21,
+   "d5": -3.26,
+   "d20": -0.88,
+   "ytd": -21.92,
+   "pe": 34.49,
+   "p3": 23.2,
+   "p5": 40.67,
+   "p10": 32.37
+  },
+  {
+   "code": "932000.CSI",
+   "name": "中证2000",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -3.55,
+   "d5": -4.34,
+   "d20": -2.06,
+   "ytd": -22.59,
+   "pe": 124.43,
+   "p3": 57.85,
+   "p5": 62.55,
+   "p10": 62.55
+  },
+  {
+   "code": "868008.WI",
+   "name": "万得微盘股指数",
+   "mkt": "A股",
+   "date": "2026-12-25",
+   "chg": -4.75,
+   "d5": -7.01,
+   "d20": -3.45,
+   "ytd": -15.6,
+   "pe": null,
+   "p3": null,
+   "p5": null,
+   "p10": null,
+   "note": "整体法 PE 为负（-23.3），分位不适用"
+  },
+  {
+   "code": "HSI.HI",
+   "name": "恒生指数",
+   "mkt": "港股",
+   "date": "2026-12-24",
+   "chg": 0.46,
+   "d5": 3.77,
+   "d20": 2.12,
+   "ytd": -11.44,
+   "pe": 10.27,
+   "p3": 45.73,
+   "p5": 60.55,
+   "p10": 45.83
+  },
+  {
+   "code": "HSTECH.HI",
+   "name": "恒生科技",
+   "mkt": "港股",
+   "date": "2026-12-24",
+   "chg": 0.81,
+   "d5": 1.91,
+   "d20": 5.98,
+   "ytd": -34.34,
+   "pe": 17.33,
+   "p3": 7.33,
+   "p5": 4.48,
+   "p10": 3.48
+  }
+ ],
+ "bond": {
+  "date": "2026-12-25",
+  "index": "同花顺全A(加权) 700001.TI",
+  "pe": 19.3488,
+  "earn_yield": 5.17,
+  "cgb10": 1.5497,
+  "spread": 3.62,
+  "chg": -1.64,
+  "ytd": -17.45
+ },
+ "bondHist": {
+  "date": "2026-12-25",
+  "freq": "周频（每周最后交易日）",
+  "points": [
+   {
+    "d": "2021-12-31",
+    "s": 2.18,
+    "pe": 20.18,
+    "y": 2.775
+   },
+   {
+    "d": "2022-01-07",
+    "s": 2.239,
+    "pe": 19.78,
+    "y": 2.818
+   },
+   {
+    "d": "2022-01-14",
+    "s": 2.319,
+    "pe": 19.56,
+    "y": 2.793
+   },
+   {
+    "d": "2022-01-21",
+    "s": 2.496,
+    "pe": 19.21,
+    "y": 2.71
+   },
+   {
+    "d": "2022-01-30",
+    "s": 2.758,
+    "pe": 18.32,
+    "y": 2.7
+   },
+   {
+    "d": "2022-02-11",
+    "s": 2.557,
+    "pe": 18.71,
+    "y": 2.789
+   },
+   {
+    "d": "2022-02-18",
+    "s": 2.475,
+    "pe": 18.97,
+    "y": 2.797
+   },
+   {
+    "d": "2022-02-25",
+    "s": 2.536,
+    "pe": 18.83,
+    "y": 2.775
+   },
+   {
+    "d": "2022-03-04",
+    "s": 2.539,
+    "pe": 18.69,
+    "y": 2.812
+   },
+   {
+    "d": "2022-03-11",
+    "s": 2.779,
+    "pe": 17.95,
+    "y": 2.79
+   },
+   {
+    "d": "2022-03-18",
+    "s": 2.839,
+    "pe": 17.76,
+    "y": 2.793
+   },
+   {
+    "d": "2022-03-25",
+    "s": 2.908,
+    "pe": 17.53,
+    "y": 2.797
+   },
+   {
+    "d": "2022-04-02",
+    "s": 2.883,
+    "pe": 17.68,
+    "y": 2.771
+   },
+   {
+    "d": "2022-04-08",
+    "s": 2.983,
+    "pe": 17.43,
+    "y": 2.753
+   },
+   {
+    "d": "2022-04-15",
+    "s": 3.119,
+    "pe": 17.02,
+    "y": 2.758
+   },
+   {
+    "d": "2022-04-24",
+    "s": 3.282,
+    "pe": 16.35,
+    "y": 2.833
+   },
+   {
+    "d": "2022-04-29",
+    "s": 3.381,
+    "pe": 16.08,
+    "y": 2.839
+   },
+   {
+    "d": "2022-05-07",
+    "s": 3.396,
+    "pe": 16.07,
+    "y": 2.826
+   },
+   {
+    "d": "2022-05-13",
+    "s": 3.274,
+    "pe": 16.43,
+    "y": 2.814
+   },
+   {
+    "d": "2022-05-20",
+    "s": 3.158,
+    "pe": 16.81,
+    "y": 2.79
+   },
+   {
+    "d": "2022-05-27",
+    "s": 3.299,
+    "pe": 16.68,
+    "y": 2.697
+   },
+   {
+    "d": "2022-06-02",
+    "s": 3.093,
+    "pe": 17.09,
+    "y": 2.76
+   },
+   {
+    "d": "2022-06-10",
+    "s": 2.937,
+    "pe": 17.57,
+    "y": 2.753
+   },
+   {
+    "d": "2022-06-17",
+    "s": 2.846,
+    "pe": 17.79,
+    "y": 2.775
+   },
+   {
+    "d": "2022-06-24",
+    "s": 2.744,
+    "pe": 18.04,
+    "y": 2.798
+   },
+   {
+    "d": "2022-07-01",
+    "s": 2.663,
+    "pe": 18.22,
+    "y": 2.825
+   },
+   {
+    "d": "2022-07-08",
+    "s": 2.68,
+    "pe": 18.12,
+    "y": 2.838
+   },
+   {
+    "d": "2022-07-15",
+    "s": 2.925,
+    "pe": 17.51,
+    "y": 2.786
+   },
+   {
+    "d": "2022-07-22",
+    "s": 2.848,
+    "pe": 17.75,
+    "y": 2.787
+   },
+   {
+    "d": "2022-07-29",
+    "s": 2.901,
+    "pe": 17.68,
+    "y": 2.756
+   },
+   {
+    "d": "2022-08-05",
+    "s": 2.958,
+    "pe": 17.57,
+    "y": 2.734
+   },
+   {
+    "d": "2022-08-12",
+    "s": 2.877,
+    "pe": 17.82,
+    "y": 2.735
+   },
+   {
+    "d": "2022-08-19",
+    "s": 3.049,
+    "pe": 17.74,
+    "y": 2.587
+   },
+   {
+    "d": "2022-08-26",
+    "s": 3.107,
+    "pe": 17.39,
+    "y": 2.643
+   },
+   {
+    "d": "2022-09-02",
+    "s": 3.179,
+    "pe": 17.24,
+    "y": 2.623
+   },
+   {
+    "d": "2022-09-09",
+    "s": 3.047,
+    "pe": 17.6,
+    "y": 2.635
+   },
+   {
+    "d": "2022-09-16",
+    "s": 3.267,
+    "pe": 16.84,
+    "y": 2.673
+   },
+   {
+    "d": "2022-09-23",
+    "s": 3.334,
+    "pe": 16.63,
+    "y": 2.68
+   },
+   {
+    "d": "2022-09-30",
+    "s": 3.391,
+    "pe": 16.26,
+    "y": 2.76
+   },
+   {
+    "d": "2022-10-09",
+    "s": 3.406,
+    "pe": 16.26,
+    "y": 2.745
+   },
+   {
+    "d": "2022-10-14",
+    "s": 3.31,
+    "pe": 16.65,
+    "y": 2.698
+   },
+   {
+    "d": "2022-10-21",
+    "s": 3.354,
+    "pe": 16.44,
+    "y": 2.728
+   },
+   {
+    "d": "2022-10-28",
+    "s": 3.709,
+    "pe": 15.69,
+    "y": 2.665
+   },
+   {
+    "d": "2022-11-04",
+    "s": 3.254,
+    "pe": 16.79,
+    "y": 2.702
+   },
+   {
+    "d": "2022-11-11",
+    "s": 3.206,
+    "pe": 16.83,
+    "y": 2.735
+   },
+   {
+    "d": "2022-11-18",
+    "s": 3.09,
+    "pe": 16.91,
+    "y": 2.825
+   },
+   {
+    "d": "2022-11-25",
+    "s": 3.113,
+    "pe": 16.83,
+    "y": 2.83
+   },
+   {
+    "d": "2022-12-02",
+    "s": 2.949,
+    "pe": 17.19,
+    "y": 2.868
+   },
+   {
+    "d": "2022-12-09",
+    "s": 2.837,
+    "pe": 17.46,
+    "y": 2.89
+   },
+   {
+    "d": "2022-12-16",
+    "s": 2.925,
+    "pe": 17.21,
+    "y": 2.886
+   },
+   {
+    "d": "2022-12-23",
+    "s": 3.222,
+    "pe": 16.54,
+    "y": 2.825
+   },
+   {
+    "d": "2022-12-31",
+    "s": 3.13,
+    "pe": 16.76,
+    "y": 2.835
+   },
+   {
+    "d": "2023-01-06",
+    "s": 2.971,
+    "pe": 17.23,
+    "y": 2.833
+   },
+   {
+    "d": "2023-01-13",
+    "s": 2.826,
+    "pe": 17.46,
+    "y": 2.901
+   },
+   {
+    "d": "2023-01-20",
+    "s": 2.646,
+    "pe": 17.92,
+    "y": 2.933
+   },
+   {
+    "d": "2023-01-29",
+    "s": 2.657,
+    "pe": 17.92,
+    "y": 2.922
+   },
+   {
+    "d": "2023-02-03",
+    "s": 2.646,
+    "pe": 18.05,
+    "y": 2.894
+   },
+   {
+    "d": "2023-02-10",
+    "s": 2.643,
+    "pe": 18.04,
+    "y": 2.9
+   },
+   {
+    "d": "2023-02-17",
+    "s": 2.73,
+    "pe": 17.79,
+    "y": 2.892
+   },
+   {
+    "d": "2023-02-24",
+    "s": 2.646,
+    "pe": 17.99,
+    "y": 2.913
+   },
+   {
+    "d": "2023-03-03",
+    "s": 2.567,
+    "pe": 18.28,
+    "y": 2.903
+   },
+   {
+    "d": "2023-03-10",
+    "s": 2.773,
+    "pe": 17.74,
+    "y": 2.863
+   },
+   {
+    "d": "2023-03-17",
+    "s": 2.746,
+    "pe": 17.84,
+    "y": 2.86
+   },
+   {
+    "d": "2023-03-24",
+    "s": 2.676,
+    "pe": 18.04,
+    "y": 2.868
+   },
+   {
+    "d": "2023-03-31",
+    "s": 2.7,
+    "pe": 18.01,
+    "y": 2.853
+   },
+   {
+    "d": "2023-04-07",
+    "s": 2.588,
+    "pe": 18.4,
+    "y": 2.846
+   },
+   {
+    "d": "2023-04-14",
+    "s": 2.612,
+    "pe": 18.38,
+    "y": 2.828
+   },
+   {
+    "d": "2023-04-23",
+    "s": 2.663,
+    "pe": 18.23,
+    "y": 2.822
+   },
+   {
+    "d": "2023-04-28",
+    "s": 2.733,
+    "pe": 18.14,
+    "y": 2.779
+   },
+   {
+    "d": "2023-05-06",
+    "s": 2.743,
+    "pe": 18.27,
+    "y": 2.731
+   },
+   {
+    "d": "2023-05-12",
+    "s": 2.865,
+    "pe": 17.95,
+    "y": 2.706
+   },
+   {
+    "d": "2023-05-19",
+    "s": 2.823,
+    "pe": 18.06,
+    "y": 2.715
+   },
+   {
+    "d": "2023-05-26",
+    "s": 2.914,
+    "pe": 17.75,
+    "y": 2.72
+   },
+   {
+    "d": "2023-06-02",
+    "s": 2.892,
+    "pe": 17.9,
+    "y": 2.695
+   },
+   {
+    "d": "2023-06-09",
+    "s": 2.961,
+    "pe": 17.76,
+    "y": 2.67
+   },
+   {
+    "d": "2023-06-16",
+    "s": 2.869,
+    "pe": 18.08,
+    "y": 2.663
+   },
+   {
+    "d": "2023-06-25",
+    "s": 3.003,
+    "pe": 17.67,
+    "y": 2.658
+   },
+   {
+    "d": "2023-06-30",
+    "s": 3.023,
+    "pe": 17.67,
+    "y": 2.635
+   },
+   {
+    "d": "2023-07-07",
+    "s": 3.055,
+    "pe": 17.56,
+    "y": 2.64
+   },
+   {
+    "d": "2023-07-14",
+    "s": 2.982,
+    "pe": 17.77,
+    "y": 2.644
+   },
+   {
+    "d": "2023-07-21",
+    "s": 3.152,
+    "pe": 17.36,
+    "y": 2.608
+   },
+   {
+    "d": "2023-07-28",
+    "s": 2.957,
+    "pe": 17.82,
+    "y": 2.653
+   },
+   {
+    "d": "2023-08-04",
+    "s": 2.929,
+    "pe": 17.93,
+    "y": 2.647
+   },
+   {
+    "d": "2023-08-11",
+    "s": 3.12,
+    "pe": 17.37,
+    "y": 2.638
+   },
+   {
+    "d": "2023-08-18",
+    "s": 3.303,
+    "pe": 17.05,
+    "y": 2.564
+   },
+   {
+    "d": "2023-08-25",
+    "s": 3.419,
+    "pe": 16.7,
+    "y": 2.57
+   },
+   {
+    "d": "2023-09-01",
+    "s": 3.102,
+    "pe": 17.59,
+    "y": 2.585
+   },
+   {
+    "d": "2023-09-08",
+    "s": 3.08,
+    "pe": 17.49,
+    "y": 2.638
+   },
+   {
+    "d": "2023-09-15",
+    "s": 3.095,
+    "pe": 17.44,
+    "y": 2.64
+   },
+   {
+    "d": "2023-09-22",
+    "s": 3.035,
+    "pe": 17.5,
+    "y": 2.678
+   },
+   {
+    "d": "2023-09-28",
+    "s": 3.068,
+    "pe": 17.41,
+    "y": 2.675
+   },
+   {
+    "d": "2023-10-08",
+    "s": 3.081,
+    "pe": 17.41,
+    "y": 2.663
+   },
+   {
+    "d": "2023-10-13",
+    "s": 3.088,
+    "pe": 17.37,
+    "y": 2.67
+   },
+   {
+    "d": "2023-10-20",
+    "s": 3.287,
+    "pe": 16.69,
+    "y": 2.705
+   },
+   {
+    "d": "2023-10-27",
+    "s": 3.21,
+    "pe": 16.88,
+    "y": 2.713
+   },
+   {
+    "d": "2023-11-03",
+    "s": 3.216,
+    "pe": 17.01,
+    "y": 2.661
+   },
+   {
+    "d": "2023-11-10",
+    "s": 3.194,
+    "pe": 17.13,
+    "y": 2.644
+   },
+   {
+    "d": "2023-11-17",
+    "s": 3.153,
+    "pe": 17.23,
+    "y": 2.652
+   },
+   {
+    "d": "2023-11-24",
+    "s": 3.135,
+    "pe": 17.12,
+    "y": 2.705
+   },
+   {
+    "d": "2023-12-01",
+    "s": 3.199,
+    "pe": 17.06,
+    "y": 2.663
+   },
+   {
+    "d": "2023-12-08",
+    "s": 3.31,
+    "pe": 16.74,
+    "y": 2.664
+   },
+   {
+    "d": "2023-12-15",
+    "s": 3.404,
+    "pe": 16.59,
+    "y": 2.623
+   },
+   {
+    "d": "2023-12-22",
+    "s": 3.518,
+    "pe": 16.38,
+    "y": 2.588
+   },
+   {
+    "d": "2023-12-31",
+    "s": 3.401,
+    "pe": 16.79,
+    "y": 2.555
+   },
+   {
+    "d": "2024-01-05",
+    "s": 3.564,
+    "pe": 16.44,
+    "y": 2.518
+   },
+   {
+    "d": "2024-01-12",
+    "s": 3.667,
+    "pe": 16.17,
+    "y": 2.517
+   },
+   {
+    "d": "2024-01-19",
+    "s": 3.818,
+    "pe": 15.82,
+    "y": 2.503
+   },
+   {
+    "d": "2024-01-26",
+    "s": 3.708,
+    "pe": 16.11,
+    "y": 2.499
+   },
+   {
+    "d": "2024-02-04",
+    "s": 4.302,
+    "pe": 14.91,
+    "y": 2.405
+   },
+   {
+    "d": "2024-02-09",
+    "s": 3.992,
+    "pe": 15.57,
+    "y": 2.43
+   },
+   {
+    "d": "2024-02-18",
+    "s": 3.983,
+    "pe": 15.57,
+    "y": 2.439
+   },
+   {
+    "d": "2024-02-23",
+    "s": 3.699,
+    "pe": 16.39,
+    "y": 2.401
+   },
+   {
+    "d": "2024-03-01",
+    "s": 3.648,
+    "pe": 16.62,
+    "y": 2.368
+   },
+   {
+    "d": "2024-03-08",
+    "s": 3.693,
+    "pe": 16.74,
+    "y": 2.283
+   },
+   {
+    "d": "2024-03-15",
+    "s": 3.6,
+    "pe": 16.89,
+    "y": 2.32
+   },
+   {
+    "d": "2024-03-22",
+    "s": 3.62,
+    "pe": 16.88,
+    "y": 2.305
+   },
+   {
+    "d": "2024-03-29",
+    "s": 3.692,
+    "pe": 16.72,
+    "y": 2.29
+   },
+   {
+    "d": "2024-04-07",
+    "s": 3.654,
+    "pe": 16.81,
+    "y": 2.294
+   },
+   {
+    "d": "2024-04-12",
+    "s": 3.807,
+    "pe": 16.42,
+    "y": 2.284
+   },
+   {
+    "d": "2024-04-19",
+    "s": 3.795,
+    "pe": 16.53,
+    "y": 2.254
+   },
+   {
+    "d": "2024-04-28",
+    "s": 3.621,
+    "pe": 16.82,
+    "y": 2.324
+   },
+   {
+    "d": "2024-04-30",
+    "s": 3.543,
+    "pe": 17.11,
+    "y": 2.303
+   },
+   {
+    "d": "2024-05-11",
+    "s": 3.428,
+    "pe": 17.35,
+    "y": 2.336
+   },
+   {
+    "d": "2024-05-17",
+    "s": 3.463,
+    "pe": 17.33,
+    "y": 2.308
+   },
+   {
+    "d": "2024-05-24",
+    "s": 3.59,
+    "pe": 16.94,
+    "y": 2.313
+   },
+   {
+    "d": "2024-05-31",
+    "s": 3.606,
+    "pe": 16.95,
+    "y": 2.293
+   },
+   {
+    "d": "2024-06-07",
+    "s": 3.708,
+    "pe": 16.69,
+    "y": 2.283
+   },
+   {
+    "d": "2024-06-14",
+    "s": 3.733,
+    "pe": 16.7,
+    "y": 2.256
+   },
+   {
+    "d": "2024-06-21",
+    "s": 3.815,
+    "pe": 16.47,
+    "y": 2.257
+   },
+   {
+    "d": "2024-06-28",
+    "s": 3.933,
+    "pe": 16.29,
+    "y": 2.206
+   },
+   {
+    "d": "2024-07-05",
+    "s": 3.912,
+    "pe": 16.16,
+    "y": 2.275
+   },
+   {
+    "d": "2024-07-12",
+    "s": 3.88,
+    "pe": 16.29,
+    "y": 2.26
+   },
+   {
+    "d": "2024-07-19",
+    "s": 3.874,
+    "pe": 16.3,
+    "y": 2.261
+   },
+   {
+    "d": "2024-07-26",
+    "s": 4.133,
+    "pe": 15.8,
+    "y": 2.194
+   },
+   {
+    "d": "2024-08-02",
+    "s": 4.17,
+    "pe": 15.88,
+    "y": 2.128
+   },
+   {
+    "d": "2024-08-09",
+    "s": 4.222,
+    "pe": 15.57,
+    "y": 2.199
+   },
+   {
+    "d": "2024-08-16",
+    "s": 4.194,
+    "pe": 15.64,
+    "y": 2.198
+   },
+   {
+    "d": "2024-08-23",
+    "s": 4.34,
+    "pe": 15.4,
+    "y": 2.155
+   },
+   {
+    "d": "2024-08-30",
+    "s": 4.303,
+    "pe": 15.45,
+    "y": 2.17
+   },
+   {
+    "d": "2024-09-06",
+    "s": 4.461,
+    "pe": 15.15,
+    "y": 2.139
+   },
+   {
+    "d": "2024-09-14",
+    "s": 4.697,
+    "pe": 14.84,
+    "y": 2.042
+   },
+   {
+    "d": "2024-09-20",
+    "s": 4.607,
+    "pe": 15.04,
+    "y": 2.043
+   },
+   {
+    "d": "2024-09-29",
+    "s": 3.62,
+    "pe": 17.03,
+    "y": 2.253
+   },
+   {
+    "d": "2024-09-30",
+    "s": 3.243,
+    "pe": 18.54,
+    "y": 2.152
+   },
+   {
+    "d": "2024-10-12",
+    "s": 3.45,
+    "pe": 17.87,
+    "y": 2.144
+   },
+   {
+    "d": "2024-10-18",
+    "s": 3.354,
+    "pe": 18.27,
+    "y": 2.121
+   },
+   {
+    "d": "2024-10-25",
+    "s": 3.273,
+    "pe": 18.43,
+    "y": 2.154
+   },
+   {
+    "d": "2024-11-01",
+    "s": 3.367,
+    "pe": 18.16,
+    "y": 2.141
+   },
+   {
+    "d": "2024-11-08",
+    "s": 3.089,
+    "pe": 19.25,
+    "y": 2.107
+   },
+   {
+    "d": "2024-11-15",
+    "s": 3.286,
+    "pe": 18.58,
+    "y": 2.095
+   },
+   {
+    "d": "2024-11-22",
+    "s": 3.404,
+    "pe": 18.22,
+    "y": 2.083
+   },
+   {
+    "d": "2024-11-29",
+    "s": 3.357,
+    "pe": 18.59,
+    "y": 2.021
+   },
+   {
+    "d": "2024-12-06",
+    "s": 3.3,
+    "pe": 19.03,
+    "y": 1.954
+   },
+   {
+    "d": "2024-12-13",
+    "s": 3.486,
+    "pe": 19.0,
+    "y": 1.777
+   },
+   {
+    "d": "2024-12-20",
+    "s": 3.597,
+    "pe": 18.87,
+    "y": 1.702
+   },
+   {
+    "d": "2024-12-27",
+    "s": 3.585,
+    "pe": 18.95,
+    "y": 1.693
+   },
+   {
+    "d": "2025-01-03",
+    "s": 4.012,
+    "pe": 17.81,
+    "y": 1.604
+   },
+   {
+    "d": "2025-01-10",
+    "s": 4.052,
+    "pe": 17.59,
+    "y": 1.634
+   },
+   {
+    "d": "2025-01-17",
+    "s": 3.861,
+    "pe": 18.12,
+    "y": 1.659
+   },
+   {
+    "d": "2025-01-26",
+    "s": 3.834,
+    "pe": 18.22,
+    "y": 1.654
+   },
+   {
+    "d": "2025-01-27",
+    "s": 3.88,
+    "pe": 18.15,
+    "y": 1.63
+   },
+   {
+    "d": "2025-02-08",
+    "s": 3.774,
+    "pe": 18.59,
+    "y": 1.606
+   },
+   {
+    "d": "2025-02-14",
+    "s": 3.636,
+    "pe": 18.9,
+    "y": 1.655
+   },
+   {
+    "d": "2025-02-21",
+    "s": 3.489,
+    "pe": 19.2,
+    "y": 1.72
+   },
+   {
+    "d": "2025-02-28",
+    "s": 3.615,
+    "pe": 18.76,
+    "y": 1.715
+   },
+   {
+    "d": "2025-03-07",
+    "s": 3.444,
+    "pe": 19.07,
+    "y": 1.8
+   },
+   {
+    "d": "2025-03-14",
+    "s": 3.336,
+    "pe": 19.35,
+    "y": 1.832
+   },
+   {
+    "d": "2025-03-21",
+    "s": 3.438,
+    "pe": 18.92,
+    "y": 1.846
+   },
+   {
+    "d": "2025-03-28",
+    "s": 3.587,
+    "pe": 18.52,
+    "y": 1.813
+   },
+   {
+    "d": "2025-04-03",
+    "s": 3.692,
+    "pe": 18.48,
+    "y": 1.718
+   },
+   {
+    "d": "2025-04-11",
+    "s": 3.965,
+    "pe": 17.79,
+    "y": 1.657
+   },
+   {
+    "d": "2025-04-18",
+    "s": 3.92,
+    "pe": 17.96,
+    "y": 1.649
+   },
+   {
+    "d": "2025-04-27",
+    "s": 3.8,
+    "pe": 18.31,
+    "y": 1.661
+   },
+   {
+    "d": "2025-04-30",
+    "s": 3.762,
+    "pe": 18.57,
+    "y": 1.624
+   },
+   {
+    "d": "2025-05-09",
+    "s": 3.638,
+    "pe": 18.96,
+    "y": 1.635
+   },
+   {
+    "d": "2025-05-16",
+    "s": 3.557,
+    "pe": 19.1,
+    "y": 1.679
+   },
+   {
+    "d": "2025-05-23",
+    "s": 3.541,
+    "pe": 19.01,
+    "y": 1.721
+   },
+   {
+    "d": "2025-05-30",
+    "s": 3.594,
+    "pe": 18.99,
+    "y": 1.671
+   },
+   {
+    "d": "2025-06-06",
+    "s": 3.543,
+    "pe": 19.24,
+    "y": 1.655
+   },
+   {
+    "d": "2025-06-13",
+    "s": 3.527,
+    "pe": 19.34,
+    "y": 1.644
+   },
+   {
+    "d": "2025-06-20",
+    "s": 3.558,
+    "pe": 19.24,
+    "y": 1.64
+   },
+   {
+    "d": "2025-06-27",
+    "s": 3.411,
+    "pe": 19.77,
+    "y": 1.646
+   },
+   {
+    "d": "2025-07-04",
+    "s": 3.35,
+    "pe": 20.03,
+    "y": 1.643
+   },
+   {
+    "d": "2025-07-11",
+    "s": 3.266,
+    "pe": 20.28,
+    "y": 1.665
+   },
+   {
+    "d": "2025-07-18",
+    "s": 3.221,
+    "pe": 20.46,
+    "y": 1.665
+   },
+   {
+    "d": "2025-07-25",
+    "s": 3.074,
+    "pe": 20.81,
+    "y": 1.732
+   },
+   {
+    "d": "2025-08-01",
+    "s": 3.2,
+    "pe": 20.38,
+    "y": 1.706
+   },
+   {
+    "d": "2025-08-08",
+    "s": 3.126,
+    "pe": 20.77,
+    "y": 1.689
+   },
+   {
+    "d": "2025-08-15",
+    "s": 2.974,
+    "pe": 21.18,
+    "y": 1.746
+   },
+   {
+    "d": "2025-08-22",
+    "s": 2.774,
+    "pe": 21.95,
+    "y": 1.782
+   },
+   {
+    "d": "2025-08-29",
+    "s": 2.655,
+    "pe": 22.26,
+    "y": 1.838
+   },
+   {
+    "d": "2025-09-05",
+    "s": 2.724,
+    "pe": 21.98,
+    "y": 1.826
+   },
+   {
+    "d": "2025-09-12",
+    "s": 2.615,
+    "pe": 22.31,
+    "y": 1.867
+   },
+   {
+    "d": "2025-09-19",
+    "s": 2.629,
+    "pe": 22.18,
+    "y": 1.879
+   },
+   {
+    "d": "2025-09-28",
+    "s": 2.625,
+    "pe": 22.21,
+    "y": 1.878
+   },
+   {
+    "d": "2025-09-30",
+    "s": 2.941,
+    "pe": 20.83,
+    "y": 1.861
+   },
+   {
+    "d": "2025-10-11",
+    "s": 2.614,
+    "pe": 22.55,
+    "y": 1.821
+   },
+   {
+    "d": "2025-10-17",
+    "s": 2.713,
+    "pe": 22.04,
+    "y": 1.825
+   },
+   {
+    "d": "2025-10-24",
+    "s": 2.786,
+    "pe": 21.57,
+    "y": 1.849
+   },
+   {
+    "d": "2025-10-31",
+    "s": 2.721,
+    "pe": 22.14,
+    "y": 1.795
+   },
+   {
+    "d": "2025-11-07",
+    "s": 2.664,
+    "pe": 22.33,
+    "y": 1.814
+   },
+   {
+    "d": "2025-11-14",
+    "s": 2.664,
+    "pe": 22.33,
+    "y": 1.814
+   },
+   {
+    "d": "2025-11-21",
+    "s": 2.856,
+    "pe": 21.4,
+    "y": 1.817
+   },
+   {
+    "d": "2025-11-28",
+    "s": 2.743,
+    "pe": 21.81,
+    "y": 1.841
+   },
+   {
+    "d": "2025-12-05",
+    "s": 2.716,
+    "pe": 21.91,
+    "y": 1.848
+   },
+   {
+    "d": "2025-12-12",
+    "s": 2.736,
+    "pe": 21.86,
+    "y": 1.84
+   },
+   {
+    "d": "2025-12-19",
+    "s": 2.732,
+    "pe": 21.92,
+    "y": 1.831
+   },
+   {
+    "d": "2025-12-26",
+    "s": 2.628,
+    "pe": 22.39,
+    "y": 1.838
+   },
+   {
+    "d": "2026-01-04",
+    "s": 2.612,
+    "pe": 22.45,
+    "y": 1.843
+   },
+   {
+    "d": "2026-01-09",
+    "s": 2.406,
+    "pe": 23.34,
+    "y": 1.878
+   },
+   {
+    "d": "2026-01-16",
+    "s": 2.427,
+    "pe": 23.42,
+    "y": 1.842
+   },
+   {
+    "d": "2026-01-23",
+    "s": 2.393,
+    "pe": 23.68,
+    "y": 1.83
+   },
+   {
+    "d": "2026-01-30",
+    "s": 2.448,
+    "pe": 23.48,
+    "y": 1.811
+   },
+   {
+    "d": "2026-02-06",
+    "s": 2.505,
+    "pe": 23.18,
+    "y": 1.81
+   },
+   {
+    "d": "2026-02-14",
+    "s": 2.495,
+    "pe": 23.34,
+    "y": 1.79
+   },
+   {
+    "d": "2026-02-28",
+    "s": 2.416,
+    "pe": 23.86,
+    "y": 1.775
+   },
+   {
+    "d": "2026-03-06",
+    "s": 2.461,
+    "pe": 23.57,
+    "y": 1.781
+   },
+   {
+    "d": "2026-03-13",
+    "s": 2.45,
+    "pe": 23.45,
+    "y": 1.814
+   },
+   {
+    "d": "2026-03-20",
+    "s": 2.572,
+    "pe": 22.72,
+    "y": 1.83
+   },
+   {
+    "d": "2026-03-27",
+    "s": 2.613,
+    "pe": 22.57,
+    "y": 1.817
+   },
+   {
+    "d": "2026-04-03",
+    "s": 2.641,
+    "pe": 22.41,
+    "y": 1.82
+   },
+   {
+    "d": "2026-04-10",
+    "s": 2.488,
+    "pe": 23.25,
+    "y": 1.813
+   },
+   {
+    "d": "2026-04-17",
+    "s": 2.456,
+    "pe": 23.7,
+    "y": 1.762
+   },
+   {
+    "d": "2026-04-24",
+    "s": 2.444,
+    "pe": 23.79,
+    "y": 1.76
+   },
+   {
+    "d": "2026-04-30",
+    "s": 2.429,
+    "pe": 23.95,
+    "y": 1.747
+   },
+   {
+    "d": "2026-05-09",
+    "s": 2.314,
+    "pe": 24.51,
+    "y": 1.767
+   },
+   {
+    "d": "2026-05-15",
+    "s": 2.344,
+    "pe": 24.33,
+    "y": 1.766
+   },
+   {
+    "d": "2026-05-22",
+    "s": 2.368,
+    "pe": 24.27,
+    "y": 1.752
+   },
+   {
+    "d": "2026-05-29",
+    "s": 2.464,
+    "pe": 23.97,
+    "y": 1.709
+   },
+   {
+    "d": "2026-06-05",
+    "s": 2.497,
+    "pe": 23.71,
+    "y": 1.721
+   },
+   {
+    "d": "2026-06-12",
+    "s": 2.513,
+    "pe": 23.5,
+    "y": 1.743
+   },
+   {
+    "d": "2026-06-18",
+    "s": 2.416,
+    "pe": 24.12,
+    "y": 1.73
+   },
+   {
+    "d": "2026-06-26",
+    "s": 2.438,
+    "pe": 23.98,
+    "y": 1.731
+   },
+   {
+    "d": "2026-07-03",
+    "s": 2.465,
+    "pe": 23.75,
+    "y": 1.746
+   },
+   {
+    "d": "2026-07-10",
+    "s": 2.54,
+    "pe": 23.37,
+    "y": 1.74
+   },
+   {
+    "d": "2026-07-17",
+    "s": 2.792,
+    "pe": 22.06,
+    "y": 1.74
+   },
+   {
+    "d": "2026-07-24",
+    "s": 2.822,
+    "pe": 21.98,
+    "y": 1.728
+   },
+   {
+    "d": "2026-07-31",
+    "s": 2.836,
+    "pe": 21.98,
+    "y": 1.714
+   },
+   {
+    "d": "2026-08-07",
+    "s": 2.682,
+    "pe": 22.76,
+    "y": 1.711
+   },
+   {
+    "d": "2026-08-14",
+    "s": 2.606,
+    "pe": 23.24,
+    "y": 1.696
+   },
+   {
+    "d": "2026-08-21",
+    "s": 2.707,
+    "pe": 22.77,
+    "y": 1.684
+   },
+   {
+    "d": "2026-08-28",
+    "s": 2.806,
+    "pe": 22.22,
+    "y": 1.695
+   },
+   {
+    "d": "2026-09-04",
+    "s": 2.899,
+    "pe": 21.84,
+    "y": 1.68
+   },
+   {
+    "d": "2026-09-11",
+    "s": 2.939,
+    "pe": 21.6,
+    "y": 1.69
+   },
+   {
+    "d": "2026-09-20",
+    "s": 2.953,
+    "pe": 21.58,
+    "y": 1.682
+   },
+   {
+    "d": "2026-09-24",
+    "s": 2.944,
+    "pe": 21.66,
+    "y": 1.674
+   },
+   {
+    "d": "2026-09-30",
+    "s": 3.013,
+    "pe": 21.3,
+    "y": 1.682
+   },
+   {
+    "d": "2026-10-10",
+    "s": 3.113,
+    "pe": 20.84,
+    "y": 1.685
+   },
+   {
+    "d": "2026-10-16",
+    "s": 3.338,
+    "pe": 20.06,
+    "y": 1.648
+   },
+   {
+    "d": "2026-10-23",
+    "s": 3.404,
+    "pe": 19.82,
+    "y": 1.64
+   },
+   {
+    "d": "2026-10-30",
+    "s": 3.542,
+    "pe": 19.26,
+    "y": 1.65
+   },
+   {
+    "d": "2026-11-06",
+    "s": 3.363,
+    "pe": 20.2,
+    "y": 1.587
+   },
+   {
+    "d": "2026-11-13",
+    "s": 3.37,
+    "pe": 20.07,
+    "y": 1.612
+   },
+   {
+    "d": "2026-11-20",
+    "s": 3.622,
+    "pe": 19.22,
+    "y": 1.58
+   },
+   {
+    "d": "2026-11-27",
+    "s": 3.393,
+    "pe": 20.04,
+    "y": 1.597
+   },
+   {
+    "d": "2026-12-04",
+    "s": 3.433,
+    "pe": 20.04,
+    "y": 1.558
+   },
+   {
+    "d": "2026-12-11",
+    "s": 3.459,
+    "pe": 20.1,
+    "y": 1.517
+   },
+   {
+    "d": "2026-12-18",
+    "s": 3.552,
+    "pe": 19.77,
+    "y": 1.505
+   },
+   {
+    "d": "2026-12-25",
+    "s": 3.619,
+    "pe": 19.35,
+    "y": 1.55
+   }
+  ],
+  "stats": {
+   "mean": 3.147,
+   "sd": 0.499,
+   "cur": 3.619,
+   "pct": 81.9,
+   "z": 0.95,
+   "m1": 2.65,
+   "p1": 3.65,
+   "m2": 2.15,
+   "p2": 4.15,
+   "n": 259,
+   "vmin": 2.18,
+   "vmax": 4.7
+  }
+ },
+ "deltas": {
+  "added": [
+   {
+    "code": "002668",
+    "name": "TCL智家"
+   }
+  ]
+ }
+}

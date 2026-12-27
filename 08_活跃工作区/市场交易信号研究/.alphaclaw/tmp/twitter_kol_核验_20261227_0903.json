@@ -1,0 +1,113 @@
+{
+ "rows": [
+  {
+   "id": "2136899505484443773",
+   "url": "https://x.com/gdb/status/2136899505484443773",
+   "owner": "gdb",
+   "author": "gdb",
+   "kind": "串帖续帖",
+   "time_bj": "2026-12-27 02:58",
+   "time_utc": "2026-12-26 18:58 UTC",
+   "ts": 1798311518,
+   "text": "even more behind the scenes: https://t.co/PkTmltLyr4",
+   "likes": 98,
+   "views": 33739,
+   "replies": 11,
+   "reposts": 4,
+   "quotes": 12,
+   "replying_to": "gdb",
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "replying_to_status": "2136195685477486879",
+   "verify": "api",
+   "in_window": true
+  },
+  {
+   "id": "2136754199035625669",
+   "url": "https://x.com/elonmusk/status/2136754199035625669",
+   "owner": "elonmusk",
+   "author": "elonmusk",
+   "kind": "引用",
+   "time_bj": "2026-12-26 17:21",
+   "time_utc": "2026-12-26 09:21 UTC",
+   "ts": 1798276874,
+   "text": "You can now talk to your Tesla as if you had a professional chauffeur",
+   "likes": 25306,
+   "views": 4394040,
+   "replies": 2167,
+   "reposts": 2171,
+   "quotes": 324,
+   "replying_to": null,
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "quoted": {
+    "url": "https://x.com/DevinOlsenn/status/2136713710513381383",
+    "id": "2136713710513381383",
+    "author": "DevinOlsenn",
+    "text": "I just finished my first voice only drive on FSD V15.2 and it felt like the future. \n“Hey Grok, take me to the grocery store”\n\nGrok then started FSD, the car backed out of the driveway and then we parked at IGA a few minutes later without me having to do a thing. \n\nWe are living in the future and it’s incredible."
+   },
+   "verify": "api",
+   "in_window": true
+  },
+  {
+   "id": "2136883838664200474",
+   "url": "https://x.com/elonmusk/status/2136883838664200474",
+   "owner": "elonmusk",
+   "author": "elonmusk",
+   "kind": "引用",
+   "time_bj": "2026-12-27 01:56",
+   "time_utc": "2026-12-26 17:56 UTC",
+   "ts": 1798307783,
+   "text": "Join the SpaceX super intelligence team and help build towards a K3 civilization!\n\nWe still believe in hiring junior engineers who have demonstrated exceptional ability.",
+   "likes": 13584,
+   "views": 1534081,
+   "replies": 1602,
+   "reposts": 1316,
+   "quotes": 170,
+   "replying_to": null,
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "quoted": {
+    "url": "https://x.com/forwarddeploy/status/2136869690941362219",
+    "id": "2136869690941362219",
+    "author": "forwarddeploy",
+    "text": "Grateful to be working with @larsencc 🚀\n\nCome build with exceptional engineers on the most consequential work of our generation here at @SpaceXSI"
+   },
+   "verify": "api",
+   "in_window": true
+  },
+  {
+   "id": "2136846314289926478",
+   "url": "https://x.com/chamath/status/2136846314289926478",
+   "owner": "chamath",
+   "author": "chamath",
+   "kind": "引用",
+   "time_bj": "2026-12-26 23:27",
+   "time_utc": "2026-12-26 15:27 UTC",
+   "ts": 1798298836,
+   "text": "A powerful example of what happens when EVERYONE has access to a leading AI. \n\nIn this example, debunking experts and holding people accountable for not lying in published research.",
+   "likes": 4178,
+   "views": 176835,
+   "replies": 196,
+   "reposts": 535,
+   "quotes": 40,
+   "replying_to": null,
+   "reposted_by": null,
+   "is_note_tweet": false,
+   "quoted": {
+    "url": "https://x.com/LiveAncestral/status/2135858907281256765",
+    "id": "2135858907281256765",
+    "author": "LiveAncestral",
+    "text": "Two outsiders just used AI to catch 740 published science studies with made-up numbers.\n\nNot a university. Not the journals.\n\nA startup founder named Derik Kauffman (Blacklight Science) and a Boston nonprofit called the Metascience Observatory (run by Dan Elton).\n\nThey scanned millions of papers and found 740 studies where the \"real\" patient and lab results weren't measured at all.\n\nThey matched numbers spat out by a computer's random number generator.\n\nEven a paper from a Nobel Prize winner's lab got caught.\n\nThey could only check journals that force scientists to show their raw numbers.\n\nMos"
+   },
+   "verify": "api",
+   "in_window": true
+  }
+ ],
+ "new_ids": [
+  "2136195685477486879",
+  "2136713710513381383",
+  "2136869690941362219",
+  "2135858907281256765"
+ ]
+}
