@@ -35,7 +35,7 @@
    "key": "consumer",
    "name": "消费·出口",
    "color": "#DC6803",
-   "count": 7,
+   "count": 8,
    "short": "消费·出口"
   },
   {
@@ -1319,6 +1319,27 @@
    "amp": 13.75,
    "theme": "robot",
    "themeName": "锂电·机器人·软件",
+   "short": null
+  },
+  {
+   "code": "002668",
+   "name": "TCL智家",
+   "mkt": "SZ",
+   "price": 10.48,
+   "chg": 2.64,
+   "high": 10.58,
+   "low": 10.13,
+   "turn": 1.7,
+   "lb": 1.68,
+   "vol": 1847.19,
+   "amt": 1.92,
+   "pe": 10.99,
+   "pb": 2.7737,
+   "mcap": 113.61,
+   "fcap": 113.61,
+   "amp": 4.41,
+   "theme": "consumer",
+   "themeName": "消费·出口",
    "short": null
   }
  ]

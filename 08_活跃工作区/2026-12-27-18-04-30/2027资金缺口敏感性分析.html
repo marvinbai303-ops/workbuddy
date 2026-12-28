@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 年 A 股机构资金缺口 · 敏感性分析</title>
+<style>
+  :root{
+    --ink:#1b2330; --muted:#5d6676; --faint:#8a93a3;
+    --line:#e3e1da; --paper:#ffffff; --bg:#f4f2ec;
+    --card:#ffffff; --chip:#f0eee8;
+    --gap:#c0392b; --gap-soft:#f3d9d5;
+    --surplus:#2c5f8a; --surplus-soft:#d7e4ef;
+    --gold:#9a7b3f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 28px 70px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+    border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
+  header .kicker{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+  header h1{margin:6px 0 4px;font-size:29px;letter-spacing:-.01em;font-weight:700}
+  header .sub{color:var(--muted);font-size:13px}
+  header .meta{text-align:right;font-size:12px;color:var(--faint);line-height:1.7;white-space:nowrap}
+
+  h2{font-size:17px;margin:0 0 4px;letter-spacing:.01em}
+  h2 .n{color:var(--gold);margin-right:8px;font-weight:600;font-size:13px;letter-spacing:.08em}
+  .lead{color:var(--muted);font-size:13px;margin:0 0 16px;max-width:860px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(27,35,48,.04)}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fbfaf7}
+  .kpi .lab{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .kpi .val{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .note{font-size:11.5px;color:var(--faint);margin-top:2px}
+  .val.gap{color:var(--gap)} .val.surplus{color:var(--surplus)}
+
+  /* locked */
+  .lockrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .lockbox{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fbfaf7}
+  .lockbox h3{margin:0 0 10px;font-size:13px;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .lockbox h3 b{color:var(--ink)}
+  .items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px}
+  .it{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0;font-size:12.5px}
+  .it span{color:var(--muted)} .it b{font-variant-numeric:tabular-nums;font-weight:600}
+  .total{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;
+    border-top:1.5px solid var(--ink);padding-top:6px}
+  .total b{color:var(--ink);font-size:15px}
+  .anchors{margin-top:16px}
+  .anchors h3{font-size:12px;letter-spacing:.08em;color:var(--faint);margin:0 0 8px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:var(--chip);border-radius:5px;padding:5px 9px;font-size:11.5px;color:var(--muted)}
+  .chip b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .chip.red b{color:var(--gap)} .chip.blue b{color:var(--surplus)}
+
+  /* interactive */
+  .model{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}
+  .sliders .row{margin-bottom:15px}
+  .sliders label{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+  .sliders label b{font-variant-numeric:tabular-nums}
+  .sliders input[type=range]{width:100%;accent-color:#1b2330;height:18px}
+  .sliders .rng{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:-2px}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .toggle input{accent-color:#1b2330;width:15px;height:15px}
+  .outbox{border-left:3px solid var(--ink);padding:2px 0 2px 18px;display:flex;flex-direction:column;justify-content:center}
+  .outbox .cap{font-size:12px;color:var(--muted);letter-spacing:.06em}
+  .outbox .big{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+  .outbox .big small{font-size:16px;font-weight:600;margin-left:4px;letter-spacing:0}
+  .outbox .tag{display:inline-block;margin-top:4px;font-size:12px;padding:2px 8px;border-radius:3px;width:max-content}
+  .tag.gap{background:var(--gap-soft);color:#8f2a1f} .tag.surplus{background:var(--surplus-soft);color:#1f4a6e}
+  .eq{margin-top:14px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.9}
+  .eq b{color:var(--ink)}
+  .bar{height:10px;border-radius:2px;background:#e9e7e0;overflow:hidden;display:flex;margin-top:4px}
+  .bar i{display:block;height:100%}
+  .bar .d{background:#2b3442} .bar .s{background:#b9b3a5}
+
+  /* tornado */
+  .torn{display:grid;grid-template-columns:150px 1fr 74px;gap:0;align-items:center;font-size:12px}
+  .torn .gl{text-align:right;padding-right:12px;color:var(--ink);white-space:nowrap}
+  .torn .gr{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:8px}
+  .torn .track{position:relative;height:26px}
+  .torn .track svg{display:block;width:100%;height:26px;overflow:visible}
+  .axis{display:grid;grid-template-columns:150px 1fr 74px;font-size:10.5px;color:var(--faint);margin-top:4px}
+  .axis .ticks{position:relative;height:16px}
+  .axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .legend{display:flex;gap:18px;font-size:11.5px;color:var(--muted);margin:2px 0 12px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+  /* matrix */
+  table.mx{border-collapse:separate;border-spacing:3px;width:100%;font-variant-numeric:tabular-nums}
+  table.mx th{font-weight:500;font-size:11px;color:var(--muted);padding:2px 4px;text-align:center}
+  table.mx th.rowh{text-align:right;white-space:nowrap;padding-right:8px}
+  table.mx td{text-align:center;padding:7px 2px;font-size:12px;border-radius:4px;font-weight:600;cursor:default;position:relative}
+  table.mx td.cur{outline:2px solid var(--ink);outline-offset:1px}
+  .mxnote{font-size:11.5px;color:var(--faint);margin-top:10px}
+  .mxwrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .mxpanel h3{font-size:13px;margin:0 0 8px;font-weight:600}
+  .mxpanel h3 span{font-weight:400;color:var(--faint);font-size:11.5px;margin-left:6px}
+
+  /* histogram */
+  .hist{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:10px}
+  .hist .b{flex:1;position:relative;background:var(--surplus);border-radius:2px 2px 0 0;min-height:2px}
+  .hist .b.pos{background:var(--gap)}
+  .hist .x{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:4px}
+  .mcgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+  .mc{border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fbfaf7}
+  .mc .l{font-size:11px;color:var(--muted)} .mc .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* table */
+  table.data{width:100%;border-collapse:collapse;font-size:12px}
+  table.data th,table.data td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.data th{color:var(--muted);font-weight:600;background:#fbfaf7}
+  table.data td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:3px;background:var(--chip);color:var(--muted)}
+  .pill.hard{background:#e4efe6;color:#2f5c3a}
+  .pill.est{background:#f1e7d3;color:#7a5b22}
+
+  .notes{font-size:12.5px;color:var(--muted);margin:0;padding-left:18px}
+  .notes li{margin-bottom:6px}
+  footer{margin-top:26px;font-size:11.5px;color:var(--faint);text-align:center;line-height:1.8}
+  @media(max-width:860px){
+    .kpis{grid-template-columns:1fr 1fr}.lockrow,.model,.mxwrap{grid-template-columns:1fr}
+    header{flex-direction:column;align-items:flex-start}
+    .mcgrid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="kicker">机构资金供需 · 压力测试</div>
+    <h1>2027 年 A 股资金缺口敏感性分析</h1>
+    <div class="sub">已核验数据锁死 · 可变量情景与蒙特卡洛 · 季度级压力测算</div>
+  </div>
+  <div class="meta">基准：国泰海通策略会「机构资金供需表」中性情景<br>核验数据：iFinD / 中基协 / 财政部 / 证监会 / 交易所<br>2026-12-27</div>
+</header>
+
+<!-- KPI -->
+<div class="kpis">
+  <div class="kpi"><div class="lab">基准缺口（视频口径）</div><div class="val gap" id="kpi1">+3,000</div><div class="note">回购按 1,600 亿落地 · 私募 −2,000 亿</div></div>
+  <div class="kpi"><div class="lab">原表中性（回购 6,000 亿）</div><div class="val surplus">−1,400</div><div class="note">即盈余 1,400 亿元</div></div>
+  <div class="kpi"><div class="lab">蒙特卡洛中位数 / P95</div><div class="val">+2,892</div><div class="note">P5 −2,928 · 缺口概率 79.2%</div></div>
+  <div class="kpi"><div class="lab">2027Q2 基准缺口</div><div class="val gap">+750</div><div class="note">未含私募集中赎回与 ETF 救市</div></div>
+</div>
+
+<!-- 01 locked -->
+<section>
+  <h2><span class="n">01</span>锁定项：不再改动</h2>
+  <p class="lead">下列数字作为常量固定：需求端 4 项、供给端 6 项取原表 2027 年中性值（本模型不对其做假设变动）；2026 年已核验实盘数据仅作为区间锚与校验，不进入公式。</p>
+  <div class="lockrow">
+    <div class="lockbox">
+      <h3>需求端（锁定）<b>15,100 亿元</b></h3>
+      <div class="items">
+        <div class="it"><span>IPO</span><b>2,000</b></div>
+        <div class="it"><span>再融资</span><b>5,000</b></div>
+        <div class="it"><span>产业资本减持</span><b>3,500</b></div>
+        <div class="it"><span>交易税费</span><b>4,600</b></div>
+      </div>
+      <div class="total"><span>合计（中性）</span><b>15,100</b></div>
+    </div>
+    <div class="lockbox">
+      <h3>供给端固定项（锁定）<b>9,000 亿元</b></h3>
+      <div class="items">
+        <div class="it"><span>保险资金</span><b>4,300</b></div>
+        <div class="it"><span>两融（融资端）</span><b>1,100</b></div>
+        <div class="it"><span>外资（北向）</span><b>0</b></div>
+        <div class="it"><span>银行理财</span><b>1,200</b></div>
+        <div class="it"><span>年金（企业+职业）</span><b>1,550</b></div>
+        <div class="it"><span>全国社保基金</span><b>850</b></div>
+      </div>
+      <div class="total"><span>合计（不含公募/私募/回购）</span><b>9,000</b></div>
+    </div>
+  </div>
+  <div class="anchors">
+    <h3>已核验的 2026 年实盘锚（常量，仅用于设定可变量区间）</h3>
+    <div class="chips">
+      <span class="chip">股票型 ETF 1–6 月 <b>−16,400 亿</b></span>
+      <span class="chip blue">7–10 月救市回流 <b>+7,922 亿</b></span>
+      <span class="chip">1–10 月 ETF <b>−8,478 亿</b></span>
+      <span class="chip">两融峰值 <b>30,009</b> → 低点 <b>20,986</b>（−9,024）</span>
+      <span class="chip">两融 1–10 月 <b>−2,227 亿</b></span>
+      <span class="chip">2026 回购实施 <b>1,600 亿</b> / 四行签约 <b>6,000 亿</b></span>
+      <span class="chip">私募 Q2 <b>+5,774 亿</b> · 10 月 <b>−8,635 亿</b>（净值）</span>
+      <span class="chip">IPO 1–10 月 <b>2,033 亿</b></span>
+      <span class="chip">印花税 3–10 月 <b>2,012 亿</b></span>
+      <span class="chip">沪深总市值 <b>99.3 万亿</b>（10 月末）</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 interactive -->
+<section>
+  <h2><span class="n">02</span>可变量实时模型</h2>
+  <p class="lead">公式只有一条：<b>缺口 ＝ 15,100 − (7,900 ＋ 两融 ＋ 公募含ETF ＋ 私募 ＋ 回购)</b>。拖动滑块即可看全年缺口如何变化。</p>
+  <div class="model">
+    <div class="sliders">
+      <div class="row">
+        <label>回购实际落地 <b><span id="v-bb">1,600</span> 亿</b></label>
+        <input type="range" id="s-bb" min="0" max="6000" step="100" value="1600">
+        <div class="rng"><span>0</span><span>签约 6,000</span></div>
+      </div>
+      <div class="row">
+        <label>证券私募全年净流入 <b><span id="v-pv">−2,000</span> 亿</b></label>
+        <input type="range" id="s-pv" min="-6000" max="2000" step="100" value="-2000">
+        <div class="rng"><span>−6,000</span><span>+2,000</span></div>
+      </div>
+      <div class="row">
+        <label>公募基金（含 ETF）净流入 <b><span id="v-fd">3,500</span> 亿</b></label>
+        <input type="range" id="s-fd" min="-1500" max="6500" step="100" value="3500">
+        <div class="rng"><span>−1,500</span><span>+6,500</span></div>
+      </div>
+      <div class="row">
+        <label>两融（融资端） <b><span id="v-mg">1,100</span> 亿</b></label>
+        <input type="range" id="s-mg" min="-2500" max="4500" step="100" value="1100">
+        <div class="rng"><span>−2,500</span><span>+4,500</span></div>
+      </div>
+      <div class="toggle"><input type="checkbox" id="c-tax" checked><label for="c-tax" style="margin:0">将「交易税费 4,600 亿」计为资金流出（取消勾选则视为摩擦成本）</label></div>
+    </div>
+    <div class="outbox">
+      <div class="cap">2027 年资金缺口（正＝净流出/压力，负＝净流入/盈余）</div>
+      <div class="big" id="gapval">+3,000<small>亿元</small></div>
+      <div class="tag gap" id="gaptag">净流出 · 缺口</div>
+      <div class="eq" id="eqline"></div>
+      <div class="bar"><i class="d" id="bard" style="width:60%"></i><i class="s" id="bars" style="width:40%"></i></div>
+      <div class="rng" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint)">
+        <span>需求 <b id="bd">15,100</b></span><span>修正后供给 <b id="bs">12,100</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 tornado -->
+<section>
+  <h2><span class="n">03</span>单变量敏感性排序（Tornado）</h2>
+  <p class="lead">以视频口径基准缺口 +3,000 亿为中心，每个变量单独在其区间内移动、其余锁定。区间取原表审慎–乐观边界（回购与私募另按 2026 实盘锚调整）。</p>
+  <div class="legend"><span><i style="background:var(--gap)"></i>使缺口扩大（压力↑）</span><span><i style="background:var(--surplus)"></i>使缺口收窄（压力↓）</span></div>
+  <div id="tornado" class="torn"></div>
+  <div class="axis"><div></div><div class="ticks" id="ticks"></div><div></div></div>
+</section>
+
+<!-- 04 matrix -->
+<section>
+  <h2><span class="n">04</span>双变量矩阵：回购落地 × 私募净流入</h2>
+  <p class="lead">其余全部锁定。单元格＝2027 年全年缺口（亿元），红＝净流出，蓝＝净流入。点击任一格可把该组合写入上方滑块；粗框为当前滑块位置（回购按最近 1,000 亿档取整）。</p>
+  <div id="mx1"></div>
+  <div class="mxnote">公式：缺口 ＝ 2,600 − 私募净流入 − 回购落地。平衡线：回购落地 ＋ 私募净流入 ＝ 2,600。</div>
+</section>
+
+<!-- 05 Q2 -->
+<section>
+  <h2><span class="n">05</span>2027Q2 季度级压力矩阵</h2>
+  <p class="lead">全年按季度均匀分摊（基准 3,000／4＝+750），叠加「二季度私募集中赎回」与「国家队 ETF 救市」两项季度冲击。</p>
+  <div id="mx2"></div>
+  <div class="mxnote">Q2 缺口 ＝ 750 ＋ 私募 Q2 集中赎回 − 国家队 ETF 净买入。锚：2026Q2 私募证券规模 +5,774 亿（若 2027Q2 赎回 30%–60% 约 1,700–3,500 亿）；2026 年 7–10 月股票 ETF 累计净流入 7,922 亿（单季 2,000–4,000 亿量级）。若按原表中性（全年 −1,400），各格统一减 1,100。</div>
+</section>
+
+<!-- 06 monte carlo -->
+<section>
+  <h2><span class="n">06</span>蒙特卡洛：全变量联动分布</h2>
+  <p class="lead">11 个变量按三角分布独立抽样 20,000 次（下限＝审慎边界、众数＝中性/视频基准、上限＝乐观边界；回购 0–6,000 众数 1,600、私募 −6,000 至 +2,000 众数 −2,000）。</p>
+  <div class="mcgrid">
+    <div class="mc"><div class="l">P5（偏乐观）</div><div class="v" style="color:var(--surplus)">−2,928</div></div>
+    <div class="mc"><div class="l">P25</div><div class="v">+488</div></div>
+    <div class="mc"><div class="l">中位数</div><div class="v" style="color:var(--gap)">+2,892</div></div>
+    <div class="mc"><div class="l">P75</div><div class="v">+5,290</div></div>
+    <div class="mc"><div class="l">P95（偏悲观）</div><div class="v" style="color:var(--gap)">+8,615</div></div>
+  </div>
+  <div class="hist" id="hist"></div>
+  <div class="x"><span>−4,000</span><span>−2,000</span><span>0</span><span>+2,000</span><span>+4,000</span><span>+6,000</span><span>+8,000 亿</span></div>
+  <div class="mcgrid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="mc"><div class="l">缺口概率 P(缺口&gt;0)</div><div class="v" style="color:var(--gap)">79.2%</div></div>
+    <div class="mc"><div class="l">缺口 &gt; 3,000 亿</div><div class="v">48.8%</div></div>
+    <div class="mc"><div class="l">盈余 &gt; 1,000 亿</div><div class="v" style="color:var(--surplus)">13.7%</div></div>
+    <div class="mc"><div class="l">若剔除交易税费：中位数 / P(缺口&gt;0)</div><div class="v">−1,708 / 31.2%</div></div>
+  </div>
+</section>
+
+<!-- 07 scenarios -->
+<section>
+  <h2><span class="n">07</span>三档情景与口径对照</h2>
+  <p class="lead">原表三档情景（按分项加总修正）与视频修正口径并列。</p>
+  <table class="data">
+    <thead><tr><th>情景</th><th class="num">需求</th><th class="num">供给</th><th class="num">缺口</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>审慎（原表分项加总）</td><td class="num">14,300</td><td class="num">7,950</td><td class="num" style="color:var(--gap);font-weight:700">+6,350</td><td>原表印 4,350，与分项加总不符；若照抄为 +9,950</td></tr>
+      <tr><td>中性（原表）</td><td class="num">15,100</td><td class="num">16,500</td><td class="num" style="color:var(--surplus);font-weight:700">−1,400</td><td>回购 6,000 亿全额计入</td></tr>
+      <tr style="background:#fbf6f5"><td><b>中性（视频口径）</b></td><td class="num">15,100</td><td class="num">12,100</td><td class="num" style="color:var(--gap);font-weight:700">+3,000</td><td>回购按 2026 实际 1,600 亿；视频结论</td></tr>
+      <tr><td>中性（视频 + 2026 执行率折算）</td><td class="num">15,100</td><td class="num">13,260</td><td class="num" style="color:var(--gap);font-weight:700">+1,840</td><td>回购 6,000×46%＝2,760</td></tr>
+      <tr><td>乐观（原表）</td><td class="num">15,800</td><td class="num">28,200</td><td class="num" style="color:var(--surplus);font-weight:700">−12,400</td><td>回购 8,000 亿</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 08 sources -->
+<section>
+  <h2><span class="n">08</span>数据锚与属性</h2>
+  <table class="data">
+    <thead><tr><th>项目</th><th class="num">数值</th><th>来源</th><th>属性</th></tr></thead>
+    <tbody>
+      <tr><td>2026 ETF 1–6 月累计净流入</td><td class="num">−16,400 亿</td><td>iFinD 场内基金资金流向</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>2026 7–10 月 ETF 累计净流入</td><td class="num">+7,922 亿</td><td>iFinD</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>2026 1–10 月 ETF 净流入</td><td class="num">−8,478 亿</td><td>iFinD（股票型 ETF）</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>融资余额：2025 年末 / 6-25 峰值 / 11-26 低点</td><td class="num">25,305 / 30,009 / 20,986 亿</td><td>iFinD</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>2026 实施回购（截至 11-26）</td><td class="num">&gt;1,600 亿（1,377 家）</td><td>Wind（媒体引述）</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>工农中建回购增持贷款签约（11-26）</td><td class="num">&gt;6,000 亿</td><td>各行披露 / 媒体</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>私募证券规模：2025-12 / 2026-06 / 2026-10</td><td class="num">70,804 / 80,324 / 82,646 亿</td><td>中基协月报</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>A 股 IPO 2026 1–10 月</td><td class="num">2,033 亿</td><td>证监会（iFinD EDB）</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>证券交易印花税 2026 3–10 月</td><td class="num">2,012 亿</td><td>财政部</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>沪深两市总市值（2026-10-30）</td><td class="num">约 99.3 万亿</td><td>上交所、深交所</td><td><span class="pill hard">已核验</span></td></tr>
+      <tr><td>2027 年各分项中性值、审慎/乐观边界</td><td class="num">如表</td><td>国泰海通策略会 PPT</td><td><span class="pill est">情景假设</span></td></tr>
+      <tr><td>北向、年金、社保、保险、佣金率</td><td class="num">—</td><td>原表模型估算 / 推算</td><td><span class="pill est">估算</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">09</span>使用注意</h2>
+  <ol class="notes">
+    <li><b>审慎/乐观边界不是置信区间。</b>"审慎—乐观"是一条情景路径上的上下限，单变量在边界之间移动的 Tornado 弹性用于排序，不代表发生概率。</li>
+    <li><b>变量高度相关，蒙特卡洛会低估左尾。</b>市场下跌时私募赎回↑、两融↓、ETF 救市↑ 会同时发生；独立抽样给出的是"平均意义上的离散度"，极端情景应看第 05 节的联合矩阵。</li>
+    <li><b>缺口 100% 来自「交易税费 − 回购实际」。</b>除回购外 8 个科目的中性值恰好供需相抵（10,500 对 10,500）；若交易税费视为摩擦成本不计入，基准直接转为盈余 1,600 亿。</li>
+    <li><b>季度分摊为均匀假设。</b>第 05 节除私募赎回外的季度缺口仅按 750 亿均匀分布，实际受 IPO 节奏、解禁高峰影响会前低后高或集中。</li>
+    <li><b>相对规模很小。</b>3,000 亿≈沪深总市值的 0.30%、11 月日均成交（约 1.5 万亿）的 0.2 天；它解释年度慢变量，不解释年内波动。</li>
+  </ol>
+</section>
+
+<footer>
+  数据来源：同花顺 iFinD、中国证券投资基金业协会、财政部、中国证监会、上交所、深交所、国泰海通证券研究（经视频画面提取）<br>
+  本页为研究分析工具，不构成投资建议。
+</footer>
+</div>
+
+<script>
+/* ---------- 常量 ---------- */
+const DEMAND_TOTAL = 15100;
+const FIXED_NO_MARGIN = 7900;      // 保险4300 + 外资0 + 理财1200 + 年金1550 + 社保850
+const BASE_VIDEO = {bb:1600, pv:-2000, fd:3500, mg:1100, tax:true};
+
+function calc(st){
+  const demand = st.tax ? DEMAND_TOTAL : DEMAND_TOTAL - 4600;
+  const supply = FIXED_NO_MARGIN + st.mg + st.fd + st.pv + st.bb;
+  return {demand, supply, gap: demand - supply};
+}
+function fmt(n){ const s = Math.abs(n).toLocaleString('en-US'); return (n>0?'+':(n<0?'−':'')) + s; }
+function colGap(n){
+  // n>0 gap -> red, n<0 -> blue
+  const a = Math.min(1, Math.abs(n)/6500);
+  if(n > 0) return `hsl(6 ${Math.round(42+38*a)}% ${Math.round(94-40*a)}%)`;
+  if(n < 0) return `hsl(208 ${Math.round(30+30*a)}% ${Math.round(93-38*a)}%)`;
+  return '#eceae3';
+}
+function txtGap(n){ return Math.abs(n) > 3000 ? '#fff' : '#1b2330'; }
+
+/* ---------- 02 interactive ---------- */
+const els = {bb:document.getElementById('s-bb'), pv:document.getElementById('s-pv'),
+  fd:document.getElementById('s-fd'), mg:document.getElementById('s-mg'), tax:document.getElementById('c-tax')};
+
+function sync(){
+  const st = {bb:+els.bb.value, pv:+els.pv.value, fd:+els.fd.value, mg:+els.mg.value, tax:els.tax.checked};
+  document.getElementById('v-bb').textContent = fmt(st.bb).replace('+','');
+  document.getElementById('v-pv').textContent = fmt(st.pv);
+  document.getElementById('v-fd').textContent = fmt(st.fd);
+  document.getElementById('v-mg').textContent = fmt(st.mg);
+  const r = calc(st);
+  const gv = document.getElementById('gapval');
+  gv.textContent = fmt(r.gap);
+  gv.innerHTML = fmt(r.gap) + '<small>亿元</small>';
+  gv.className = 'big';
+  gv.style.color = r.gap>0 ? 'var(--gap)' : (r.gap<0 ? 'var(--surplus)' : 'var(--ink)');
+  const tag = document.getElementById('gaptag');
+  tag.textContent = r.gap>0 ? '净流出 · 缺口' : (r.gap<0 ? '净流入 · 盈余' : '供需平衡');
+  tag.className = 'tag ' + (r.gap>0?'gap':'surplus');
+  document.getElementById('bd').textContent = r.demand.toLocaleString('en-US');
+  document.getElementById('bs').textContent = r.supply.toLocaleString('en-US');
+  document.getElementById('eqline').innerHTML =
+    `需求 <b>${r.demand.toLocaleString('en-US')}</b> − [固定 7,900 ＋ 两融 ${fmt(st.mg)} ＋ 公募ETF ${fmt(st.fd)} ＋ 私募 ${fmt(st.pv)} ＋ 回购 ${fmt(st.bb)}] = <b>${fmt(r.gap)}</b>`;
+  const tot = r.demand + r.supply;
+  document.getElementById('bard').style.width = (r.demand/tot*100) + '%';
+  document.getElementById('bars').style.width = (r.supply/tot*100) + '%';
+  // highlight matrix cell (nearest buyback column)
+  const bcol = Math.round(st.bb/1000)*1000;
+  document.querySelectorAll('#mx1 td[data-bb]').forEach(td=>{
+    td.classList.toggle('cur', +td.dataset.bb === bcol && +td.dataset.pv === st.pv);
+  });
+}
+Object.values(els).forEach(e=>e.addEventListener('input', sync));
+sync();
+
+/* ---------- 03 tornado ---------- */
+const TORN = [
+  ['证券私募净流入', 7000, -1000, '−6,000 → +2,000'],
+  ['公募基金（含ETF）', 8000, 0, '−1,500 → +6,500'],
+  ['年金（企业+职业）', 6900, -850, '−2,350 → +5,400'],
+  ['两融（融资端）', 6600, -400, '−2,500 → +4,500'],
+  ['回购实际落地', 4600, -1400, '0 → 6,000'],
+  ['交易税费（计/不计）', -1600, 3000, '0 → 4,600'],
+  ['外资（北向）', 4000, 1500, '−1,000 → +1,500'],
+  ['银行理财', 4200, 1850, '0 → 2,350'],
+  ['产业资本减持', 2000, 4000, '2,500 → 4,500'],
+  ['再融资', 2000, 4000, '4,000 → 6,000'],
+  ['全国社保基金', 4050, 2600, '−200 → 1,250'],
+  ['IPO', 2500, 3500, '1,500 → 2,500'],
+  ['保险资金', 3400, 2600, '3,900 → 4,700'],
+];
+const XMIN = -2500, XMAX = 8500, BASE = 3000;
+const W = 750, x = v => (v - XMIN) / (XMAX - XMIN) * W;
+let html = '';
+TORN.forEach(([name, lo, hi, rng])=>{
+  const left = Math.min(lo, hi), right = Math.max(lo, hi);
+  let rects = '';
+  if(left < BASE) rects += `<rect x="${x(left)}" y="5" width="${x(BASE)-x(left)}" height="16" rx="2" fill="var(--surplus)" opacity=".88"/>`;
+  if(right > BASE) rects += `<rect x="${x(BASE)}" y="5" width="${x(right)-x(BASE)}" height="16" rx="2" fill="var(--gap)" opacity=".88"/>`;
+  const vline = `<line x1="${x(BASE)}" y1="2" x2="${x(BASE)}" y2="24" stroke="#1b2330" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/>`;
+  const lbl = Math.abs(right-left) >= 3000 ? `<text x="${(x(left)+x(right))/2}" y="17" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="600">${Math.abs(right-left).toLocaleString('en-US')}</text>` : '';
+  html += `<div class="gl">${name}</div>
+    <div class="track"><svg viewBox="0 0 ${W} 26" preserveAspectRatio="none">${vline}${rects}${lbl}</svg></div>
+    <div class="gr"><b>${Math.abs(right-left).toLocaleString('en-US')}</b></div>`;
+});
+document.getElementById('tornado').innerHTML = html;
+let ticks = '';
+[-2000,0,2000,4000,6000,8000].forEach(t=>{
+  ticks += `<span style="left:${(t-XMIN)/(XMAX-XMIN)*100}%">${t>0?'+':''}${t.toLocaleString('en-US')}</span>`;
+});
+document.getElementById('ticks').innerHTML = ticks;
+
+/* ---------- 04 matrix 1 ---------- */
+const BB = [0,1000,2000,3000,4000,5000,6000];
+const PV = [2000,1000,0,-1000,-2000,-3000,-4000,-5000,-6000];
+let m1 = '<table class="mx"><thead><tr><th class="rowh">私募净流入 ↓ / 回购落地 →</th>' +
+  BB.map(b=>`<th>${b.toLocaleString('en-US')}</th>`).join('') + '</tr></thead><tbody>';
+PV.forEach(p=>{
+  m1 += `<tr><th class="rowh">${p>0?'+':''}${p.toLocaleString('en-US').replace('-','−')}</th>`;
+  BB.forEach(b=>{
+    const g = 2600 - p - b;
+    m1 += `<td data-bb="${b}" data-pv="${p}" style="background:${colGap(g)};color:${txtGap(g)}" onclick="setCell(${b},${p})">${g>0?'+':''}${g.toLocaleString('en-US').replace('-','−')}</td>`;
+  });
+  m1 += '</tr>';
+});
+m1 += '</tbody></table>';
+document.getElementById('mx1').innerHTML = m1;
+function setCell(b,p){
+  els.bb.value = b; els.pv.value = p; els.fd.value = 3500; els.mg.value = 1100; els.tax.checked = true;
+  sync();
+  document.getElementById('gapval').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ---------- 05 matrix 2 (Q2) ---------- */
+const R = [0,1000,2000,3000,4000], S = [0,1000,2000,3000,4000];
+let m2 = '<table class="mx"><thead><tr><th class="rowh">私募 Q2 集中赎回 ↓ / 国家队 ETF 净买入 →</th>' +
+  S.map(s=>`<th>${s.toLocaleString('en-US')}</th>`).join('') + '</tr></thead><tbody>';
+R.forEach(r=>{
+  m2 += `<tr><th class="rowh">${r.toLocaleString('en-US')}</th>`;
+  S.forEach(s=>{
+    const g = 750 + r - s;
+    m2 += `<td style="background:${colGap(g)};color:${txtGap(g)}">${g>0?'+':''}${g.toLocaleString('en-US').replace('-','−')}</td>`;
+  });
+  m2 += '</tr>';
+});
+m2 += '</tbody></table>';
+document.getElementById('mx2').innerHTML = m2;
+sync();
+
+/* ---------- 06 histogram ---------- */
+const HIST = [211,255,301,416,459,611,656,748,871,924,981,1080,1093,1147,1160,1082,1050,967,868,839,732,623,527,471];
+const maxH = Math.max(...HIST);
+let hh = '';
+HIST.forEach((c,i)=>{
+  const bin = -4000 + i*500;
+  const h = Math.round(c/maxH*100);
+  hh += `<div class="b ${bin+250>0?'pos':''}" style="height:${Math.max(2,h)}%" title="${bin>0?'+':''}${bin} 至 ${bin+500>0?'+':''}${bin+500} 亿：${c} 次"></div>`;
+});
+document.getElementById('hist').innerHTML = hh;
+</script>
+</body>
+</html>

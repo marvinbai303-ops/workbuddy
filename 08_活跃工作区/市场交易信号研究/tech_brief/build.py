@@ -282,6 +282,9 @@ def render_c():
     INK = "#16181D"
     GRAY = "#71757E"
 
+    R1_SIGN = "+" if RET1Y >= 0 else ""
+    R1_COL = RED if RET1Y >= 0 else GRN
+
     def hl(text):
         """把 多方/空方/后续 关键词上色"""
         t = esc(text)
@@ -353,7 +356,7 @@ def render_c():
     </div>
     <div style="flex:1;padding:13px 0 13px 20px;border-left:1px solid #E7E9EF;">
       <div style="font-size:12px;color:{GRAY};">中证TMT 近一年涨跌幅</div>
-      <div style="font-size:25px;color:{RED};margin-top:5px;">+{RET1Y:.2f}<span style="font-size:13px;color:{GRAY};">%</span></div>
+      <div style="font-size:25px;color:{R1_COL};margin-top:5px;">{R1_SIGN}{RET1Y:.2f}<span style="font-size:13px;color:{GRAY};">%</span></div>
     </div>
     <div style="flex:1;padding:13px 0 13px 20px;border-left:1px solid #E7E9EF;">
       <div style="font-size:12.5px;color:{GRAY};">隐含赔率 · 60 日</div>

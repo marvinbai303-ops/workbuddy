@@ -1,0 +1,54 @@
+{
+  "aweme_id": "7714881164619681051",
+  "title": "“世界模型may work、WAM不work”？ 硅谷聊机器人的下一步｜硅谷101年度线下大会",
+  "hashtags": [
+    "机器人",
+    "具身智能",
+    "AI",
+    "全球100个产业揭秘",
+    "燃起来了大国重器"
+  ],
+  "author": "硅谷101陈茜",
+  "author_signature": "📙分享商业财经·前沿科技·创业访谈\n🎙️硅谷101联合创始人｜毕业于斯坦福｜前CNBC主持人\n👁️关注我 一同了解当下最前沿的技术、科技与思想\n📩合作请私信\n近期有诈骗团伙冒充账号，我们不会以任何推荐投资要求转账，也没有在Tiktok开号，请各位谨慎",
+  "published_at": "2026-12-03T11:00:00+08:00",
+  "duration_seconds": 2537.15,
+  "resolution": "1920x1080",
+  "stats_snapshot": {
+    "aweme_id": "7714881164619681051",
+    "comment_count": 16,
+    "digg_count": 708,
+    "play_count": 0,
+    "share_count": 81,
+    "collect_count": 296
+  },
+  "source_url": "https://www.douyin.com/video/7714881164619681051",
+  "event": "硅谷101 Alignment 2026 年度科技大会（2026-10-10/11，Sunnyvale Plug and Play Tech Center）",
+  "panel_title": "Has the Robot Scaling Law Arrived?（Robotics Panel）",
+  "panelists": [
+    {
+      "name": "Junwu Zhang",
+      "role": "Moderator · Sr Robotics Software Engineer, Blue River Technology"
+    },
+    {
+      "name": "Bayley Wang",
+      "role": "Co-founder & CEO, PrismaX"
+    },
+    {
+      "name": "Haozhi Qi",
+      "role": "Member of Technical Staff, Amazon Frontier AI & Robotics (FAR); University of Chicago faculty"
+    },
+    {
+      "name": "Jiachen Zhu",
+      "role": "Research Scientist, Skild AI（现场背景板另标注 Founder & CEO, Humix AI）"
+    }
+  ],
+  "files": {
+    "video": "video_1080p.mp4",
+    "frames_dir": "frames_overview/ (127 frames, 1 frame / 20 s, 1920x1080)",
+    "contact_sheets": "sheets/sheet_01.jpg ... sheet_11.jpg",
+    "transcript_raw": "transcript/transcript_raw.txt",
+    "transcript_speaker_labeled": "transcript/transcript_speaker_labeled.md",
+    "frame_index": "transcript/frame_index.csv",
+    "summary": "机器人圆桌_要点总结.md"
+  }
+}

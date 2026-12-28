@@ -1,0 +1,396 @@
+{
+  "loaderData": {
+    "video_layout": null,
+    "video_(id)/page": {
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+      "isSpider": false,
+      "webId": "7723924047431484963",
+      "query": {},
+      "renderInSSR": 1,
+      "lastPath": "7714881164619681051",
+      "appName": "safari",
+      "host": "www.iesdouyin.com",
+      "isNotSupportWebp": false,
+      "commonContext": {
+        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+        "isSpider": false,
+        "webId": "7723924047431484963",
+        "query": {},
+        "renderInSSR": 1,
+        "lastPath": "7714881164619681051",
+        "appName": "safari",
+        "host": "www.iesdouyin.com",
+        "isNotSupportWebp": false
+      },
+      "isAiDouyinOpt": "",
+      "videoInfoRes": {
+        "extra": {
+          "logid": "20261227181020FBAA417521D7051380F7",
+          "now": 1798366220845
+        },
+        "filter_list": [],
+        "is_oversea": 0,
+        "item_list": [
+          {
+            "aweme_id": "7714881164619681051",
+            "desc": "“世界模型may work、WAM不work”？ 硅谷聊机器人的下一步｜硅谷101年度线下大会\n#机器人 #具身智能 #AI #全球100个产业揭秘 #燃起来了大国重器",
+            "create_time": 1796266800,
+            "author": {
+              "short_id": "3548177212",
+              "nickname": "硅谷101陈茜",
+              "signature": "📙分享商业财经·前沿科技·创业访谈\n🎙️硅谷101联合创始人｜毕业于斯坦福｜前CNBC主持人\n👁️关注我 一同了解当下最前沿的技术、科技与思想\n📩合作请私信\n近期有诈骗团伙冒充账号，我们不会以任何推荐投资要求转账，也没有在Tiktok开号，请各位谨慎",
+              "avatar_thumb": {
+                "uri": "100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73",
+                "url_list": [
+                  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "avatar_medium": {
+                "uri": "100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73",
+                "url_list": [
+                  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "follow_status": 0,
+              "aweme_count": 397,
+              "following_count": 0,
+              "favoriting_count": 0,
+              "unique_id": "Thevalley_Qian",
+              "mplatform_followers_count": 0,
+              "followers_detail": null,
+              "platform_sync_info": null,
+              "geofencing": null,
+              "policy_version": null,
+              "sec_uid": "MS4wLjABAAAAe-hAJmfhgoauAnPMn7xIKixL6QX22o-WF3jYVX1Mztg",
+              "type_label": null,
+              "card_entries": null,
+              "mix_info": null
+            },
+            "music": {
+              "mid": "7714685671553878838",
+              "title": "@硅谷101陈茜创作的原声一硅谷101陈茜",
+              "author": "硅谷101陈茜",
+              "cover_hd": {
+                "uri": "1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73",
+                "url_list": [
+                  "https://p11.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p26.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "cover_large": {
+                "uri": "1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73",
+                "url_list": [
+                  "https://p11.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p26.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "cover_medium": {
+                "uri": "720x720/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73",
+                "url_list": [
+                  "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062",
+                  "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73.jpeg?from=327834062"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "cover_thumb": {
+                "uri": "168x168/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73",
+                "url_list": [
+                  "https://p3.douyinpic.com/img/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73~c5_168x168.jpeg?from=327834062",
+                  "https://p11.douyinpic.com/img/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73~c5_168x168.jpeg?from=327834062",
+                  "https://p26.douyinpic.com/img/aweme-avatar/tos-cn-avt-0015_fd8cf3e812a49275fdb802334efcff73~c5_168x168.jpeg?from=327834062"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "duration": 2537,
+              "position": null,
+              "status": 1
+            },
+            "cha_list": null,
+            "video": {
+              "play_addr": {
+                "uri": "v0200fg10000dc8c75nog65to98a9h50",
+                "url_list": [
+                  "https://aweme.snssdk.com/aweme/v1/playwm/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v0200fg10000dc8c75nog65to98a9h50"
+                ]
+              },
+              "cover": {
+                "uri": "tos-cn-i-dy/e418e69d84634f418fac1b546dc09cb2",
+                "url_list": [
+                  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-dy/e418e69d84634f418fac1b546dc09cb2~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1799575200&x-signature=LJ9eVRDwtDgOgiioMBv1U36X3dc%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261227181020FBAA417521D7051380F7",
+                  "https://p26-sign.douyinpic.com/tos-cn-i-dy/e418e69d84634f418fac1b546dc09cb2~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1799575200&x-signature=IWkA0z01QF%2Bgu3prhHgGCou3ha4%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261227181020FBAA417521D7051380F7",
+                  "https://p11-sign.douyinpic.com/tos-cn-i-dy/e418e69d84634f418fac1b546dc09cb2~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1799575200&x-signature=lS4v4A%2BWqHQZb%2FCnHKUcubjjYVs%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261227181020FBAA417521D7051380F7",
+                  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-dy/e418e69d84634f418fac1b546dc09cb2~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&x-expires=1799575200&x-signature=qi71PndOVY6VTpC2WErvnWw1amc%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261227181020FBAA417521D7051380F7"
+                ],
+                "width": 540,
+                "height": 721
+              },
+              "height": 1080,
+              "width": 1920,
+              "bit_rate": null,
+              "duration": 2537153,
+              "big_thumbs": null
+            },
+            "statistics": {
+              "aweme_id": "7714881164619681051",
+              "comment_count": 16,
+              "digg_count": 708,
+              "play_count": 0,
+              "share_count": 81,
+              "collect_count": 296
+            },
+            "text_extra": [
+              {
+                "start": 48,
+                "end": 52,
+                "type": 1,
+                "hashtag_name": "机器人",
+                "hashtag_id": 1554128813871105
+              },
+              {
+                "start": 53,
+                "end": 58,
+                "type": 1,
+                "hashtag_name": "具身智能",
+                "hashtag_id": 1766192191027211
+              },
+              {
+                "start": 59,
+                "end": 62,
+                "type": 1,
+                "hashtag_name": "AI",
+                "hashtag_id": 1582049556616206
+              },
+              {
+                "start": 63,
+                "end": 74,
+                "type": 1,
+                "hashtag_name": "全球100个产业揭秘",
+                "hashtag_id": 7701266839061563000
+              },
+              {
+                "start": 75,
+                "end": 84,
+                "type": 1,
+                "hashtag_name": "燃起来了大国重器",
+                "hashtag_id": 7569462588111587000
+              }
+            ],
+            "video_labels": null,
+            "aweme_type": 4,
+            "image_infos": null,
+            "risk_infos": {
+              "warn": true,
+              "type": 351,
+              "content": "个人观点，仅供参考",
+              "reflow_unplayable": 0
+            },
+            "comment_list": null,
+            "geofencing": null,
+            "video_text": null,
+            "label_top_text": null,
+            "promotions": null,
+            "long_video": null,
+            "mix_info": {
+              "mix_id": "7563119308571445294",
+              "mix_name": "硅谷101科技大会",
+              "cover_url": {
+                "uri": "tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0",
+                "url_list": [
+                  "https://p11-sign.douyinpic.com/obj/tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0?lk3s=138a59ce&x-expires=1798387200&x-signature=3D9gnk%2FNyIEX%2FWmZv%2B6Uuh6heTc%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=mix_cover&biz_tag=aweme_mix&l=20261227181020FBAA417521D7051380F7",
+                  "https://p5-ex-gddgtc-sign.douyinpic.com/obj/tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0?lk3s=138a59ce&x-expires=1798387200&x-signature=Rm8riwnRCjtmR%2FBow6CuQ9xv2W8%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=mix_cover&biz_tag=aweme_mix&l=20261227181020FBAA417521D7051380F7",
+                  "https://p26-sign.douyinpic.com/obj/tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0?lk3s=138a59ce&x-expires=1798387200&x-signature=wS0Eww0x9qwM1rYLEYqdlkESqLA%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=mix_cover&biz_tag=aweme_mix&l=20261227181020FBAA417521D7051380F7"
+                ],
+                "width": 720,
+                "height": 720
+              },
+              "status": {
+                "status": 2,
+                "is_collected": 0
+              },
+              "statis": {
+                "play_vv": 0,
+                "collect_vv": 0,
+                "current_episode": 12,
+                "updated_to_episode": 12
+              },
+              "desc": "",
+              "extra": "{\"create_source\":0,\"first_reviewed\":1,\"is_author_set_self_see\":0,\"last_added_item_time\":1796260760,\"mix_ad_info\":{\"copy_right_item_count\":12,\"music_physical_game_count\":0,\"risk_copy_right_item_count\":0},\"mix_pic_type\":0,\"next_info\":{\"cover\":\"tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0\",\"desc\":\"\",\"name\":\"硅谷101科技大会\"},\"pic_item_count\":0,\"segmentation\":\"硅谷 101 科技 大会\",\"top_item_content_label\":{\"-1\":1,\"2007\":1,\"2010\":1,\"2026\":9},\"total_duration\":22010}",
+              "create_time": 1760925936,
+              "next_info": {
+                "mix_name": "硅谷101科技大会",
+                "desc": "",
+                "cover_url": {
+                  "uri": "tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0",
+                  "url_list": [
+                    "https://p11-sign.douyinpic.com/obj/tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0?lk3s=2aa63f9f&x-expires=1798387200&x-signature=3D9gnk%2FNyIEX%2FWmZv%2B6Uuh6heTc%3D&from=715538335",
+                    "https://p5-sign.douyinpic.com/obj/tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0?lk3s=2aa63f9f&x-expires=1798387200&x-signature=p4olr2ySiIjM7Fnmu9H8uaztBPA%3D&from=715538335",
+                    "https://p5-ex-gddgtc-sign.douyinpic.com/obj/tos-cn-i-dy/e2a79359faaf4cd0a9dac5313bb0ffd0?lk3s=2aa63f9f&x-expires=1798387200&x-signature=Rm8riwnRCjtmR%2FBow6CuQ9xv2W8%3D&from=715538335"
+                  ]
+                }
+              },
+              "charge_episodes": null,
+              "deleted_index": null,
+              "charge_skus": null
+            },
+            "images": null,
+            "group_id_str": "7714881164619681051",
+            "chapter_list": null,
+            "interaction_stickers": null,
+            "img_bitrate": null,
+            "chapter_bar_color": null,
+            "common_labels": [
+              {
+                "business_id": "daily_recommend",
+                "priority": 9417,
+                "type": 0,
+                "static_label": {
+                  "style": {
+                    "container_number": 1,
+                    "padding": null
+                  },
+                  "containers": [
+                    {
+                      "id": "main_frame_label",
+                      "template": 4,
+                      "style": {
+                        "color": "#FFFFFF",
+                        "transparency": 100,
+                        "border_radius": 4,
+                        "padding": [
+                          4,
+                          3,
+                          0,
+                          2
+                        ],
+                        "height": 20
+                      },
+                      "elements": [
+                        {
+                          "type": 2,
+                          "multi_images": {
+                            "images": [
+                              {
+                                "image": {
+                                  "uri": "aweme-client-static-resource/selected_dark_icon.png",
+                                  "url_list": [
+                                    "https://p11-sign.douyinpic.com/obj/aweme-client-static-resource/selected_dark_icon.png?lk3s=138a59ce&x-expires=1799575200&x-signature=F1kVaiPEYLWNJZEH7dPi3bvyWyY%3D&from=327834062",
+                                    "https://p26-sign.douyinpic.com/obj/aweme-client-static-resource/selected_dark_icon.png?lk3s=138a59ce&x-expires=1799575200&x-signature=8Z60B%2BQhKj8IE4XJPGZHJWt%2Fgxc%3D&from=327834062",
+                                    "https://p9-sign.douyinpic.com/obj/aweme-client-static-resource/selected_dark_icon.png?lk3s=138a59ce&x-expires=1799575200&x-signature=SDAvMj8OFuepaPiamo3quOTTE5w%3D&from=327834062"
+                                  ]
+                                },
+                                "style": {
+                                  "shape": 0,
+                                  "size": 12
+                                }
+                              }
+                            ],
+                            "style": {
+                              "layout": 0,
+                              "padding": null
+                            }
+                          },
+                          "data_ref": "default_data"
+                        },
+                        {
+                          "type": 0,
+                          "text": {
+                            "content": "抖音精选内容",
+                            "style": {
+                              "size": 12,
+                              "bold": true,
+                              "omit_strategy": 0,
+                              "max_character": 6,
+                              "font_color": "#161823"
+                            }
+                          }
+                        },
+                        {
+                          "type": 2,
+                          "multi_images": {
+                            "images": [
+                              {
+                                "image": {
+                                  "uri": "aweme-client-static-resource/ic_s_s_arrowrightmini@3x.png",
+                                  "url_list": [
+                                    "https://p5-ex-gddgtc-sign.douyinpic.com/obj/aweme-client-static-resource/ic_s_s_arrowrightmini@3x.png?lk3s=138a59ce&x-expires=1799575200&x-signature=YrZV4g73FLyk1naoUYDqRt5hFQ8%3D&from=327834062",
+                                    "https://p3-sign.douyinpic.com/obj/aweme-client-static-resource/ic_s_s_arrowrightmini@3x.png?lk3s=138a59ce&x-expires=1799575200&x-signature=Hu9SQiXaPRHsFlPLonQ7gpTGB84%3D&from=327834062",
+                                    "https://p11-sign.douyinpic.com/obj/aweme-client-static-resource/ic_s_s_arrowrightmini@3x.png?lk3s=138a59ce&x-expires=1799575200&x-signature=CaFc%2F11eDvpvNkihJ4z9v9uqZ2I%3D&from=327834062"
+                                  ]
+                                },
+                                "style": {
+                                  "shape": 0,
+                                  "size": 12
+                                }
+                              }
+                            ]
+                          },
+                          "data_ref": "default_data"
+                        }
+                      ],
+                      "event_id": "daily_recommend",
+                      "schema": "snssdk568863://aweme/push_detail?hot=detail&cold=detail&gids=7714881164619681051&web_id=7723924047431484963"
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "event_id": "daily_recommend",
+                      "action_type": 6,
+                      "data": null,
+                      "data_ref": "default_data"
+                    }
+                  ],
+                  "tracking_info": ""
+                }
+              }
+            ]
+          }
+        ],
+        "status_code": 0
+      },
+      "itemId": "7714881164619681051",
+      "isVideoOptimize": true,
+      "openDirectGroup": "4",
+      "isVideoStyleOptimize": true,
+      "isButtonOptimize": true,
+      "isAutoOpenApp": true,
+      "darkModeAdaptation": true,
+      "serverToken": "",
+      "abParams": {
+        "reflow_video_page_optimize": "2",
+        "search_video_mark_abtest": "0",
+        "share_page_dark_mode_adaptation": "1",
+        "reflow_page_open_app_optimize": "4",
+        "reflow_page_auto_open_optimize": "0",
+        "reflow_to_featured_app": "1",
+        "select_pool_data": {
+          "use_new_select_scope": 0
+        },
+        "jx_label_display_position_list": [
+          "main",
+          "related_card"
+        ],
+        "reflow_page_615883_optimaze": false,
+        "show_rec_group_list": "0",
+        "is_use_ulink": false
+      }
+    }
+  },
+  "errors": null
+}

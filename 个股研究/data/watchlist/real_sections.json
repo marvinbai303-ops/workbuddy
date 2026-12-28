@@ -1,0 +1,11 @@
+{
+ "as_of": "2026-12-28 09:20",
+ "sources": {
+  "notices": "妙想 mx_finance_search_notice（东财公告库），窗口 2026-12-24~12-28，命中 8 条",
+  "sellside": "AlphaClue research_report_search（12-20~12-28 命中 7 篇）+ 妙想 mx_finance_search_news（补充近两月 3 篇）",
+  "zsxq": "zsxq-cli 2 个星球（浑水调研Plus 28512858211281、短评&信息 15552822254242），180K Research 28888222154481 无 Skill 权限；240 条主题中 48 条提及自选股（30 只）",
+  "calendar": "AlphaClue stock_events（20261228~20270111，61 只分 7 批），17 条事件"
+ },
+ "zsxq_topics_file": "data/watchlist/raw/zsxq_recent.json",
+ "zsxq_hits_file": "data/watchlist/raw/zsxq_hits.json"
+}

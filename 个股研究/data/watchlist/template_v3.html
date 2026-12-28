@@ -156,7 +156,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <span class="pill">交易日 <b>2026-12-25</b> 收盘</span>
     <span class="pill">自选 <b>61 只</b>（+1）</span>
     <span class="pill">六组 <b>科技/制造/周期/消费/医药/金融地产</b></span>
-    <span class="pill">融资数据日 <b>12-24</b>（降序）</span>
+    <span class="pill">融资数据日 <b>12-25</b>（降序）</span>
     <span class="pill">股债利差 <b>周频 · 3.62%</b></span>
     <span class="pill">情绪信源 <b>仅知识星球</b></span>
   </div>
@@ -176,8 +176,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
 
 <div class="callout ok" style="margin-top:12px;">
   <span class="tagline">数据范围</span>
-  <b>真实数据：</b>自选清单、12-25 行情快照、近两年日线（换手率分位 / 一年新高 / 三日振幅）、12-24 融资、12-25 龙虎榜筛选、A/港股指数与 PE 分位、同花顺全A加权 PE 与 10Y 国债五年周频序列。<b>占位示例：</b>公告矩阵、卖方观点、知识星球帖子、事件日历（均带“示例”标签）。
-</div>
+  <b>真实数据：</b>自选清单（妙想自选接口 12-28 刷新）、12-25 行情快照、近两年日线（换手率分位 / 一年新高 / 三日振幅）、12-25 融资（iFinD）、12-25 龙虎榜筛选、<b>公告（妙想公告检索）、卖方观点（AlphaClue 研报库，仅近一周 12-21~12-28）、知识星球（2 个星球 240 条主题抓取）、事件日历（AlphaClue stock_events）</b>、A/港股指数与 PE 分位（Wind）、股债利差（iFinD，周一重算）。除 180K Research 星球无接口权限、事件日历未含解禁/业绩预告外，本页各板块均使用上述真实数据。</div>
 
 <!-- ================= 00 六组概况 ================= -->
 <section class="card" id="s0">
@@ -201,7 +200,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <div class="card-sub">抽样子样、阈值与时点固定在此</div>
   </div>
   <div class="rules">
-    <div class="rule"><span class="rn">R1</span><b>样本 = 最新自选清单。</b>每交易日生成前先调用<b>妙想自选接口（mx_zixuan）</b>刷新，以最新清单为唯一样本；新增标的若未在 mapping.json 归类则落入“未分组”并提示。本次刷新：<b><span id="r1-n">61</span> 只</b>，新增 <b id="r1-added">TCL智家（002668）</b>，归入 消费组 / 消费·出口。</div>
+    <div class="rule"><span class="rn">R1</span><b>样本 = 最新自选清单。</b>每交易日生成前先调用<b>妙想自选接口（mx_zixuan）</b>刷新，以最新清单为唯一样本；新增标的若未在 mapping.json 归类则落入“未分组”并提示。本次刷新：<b><span id="r1-n">61</span> 只</b>，较上次新增 <b id="r1-added">无</b>（与 12-26 刷新清单一致）。</div>
     <div class="rule"><span class="rn">R2</span><b>一视同仁。</b>不区分核心持仓/重仓，也不设 P0/P1/P2；能进自选即为核心观察池。所有标的按同一组规则与同一阈值展示；页面不读取、也不需要你的持仓数据。</div>
     <div class="rule"><span class="rn">R3</span><b>触发阈值（任一命中即入报）。</b>单日 |涨跌幅| &gt; <b>8%</b>；单日振幅 &gt; <b>12%</b>；换手率 ≥ 10%；<b>三日累计 |涨跌幅| &gt; 20% 或 三日振幅 &gt; 30%</b>；融资净买入 / 成交额 ≥ 5%；A 类公告；评级/目标价变动；龙虎榜上榜。<b>量比不再作为触发条件</b>（仅展示）。</div>
     <div class="rule"><span class="rn">R4</span><b>每条信息四要素。</b>事实（带来源与时间）→ 变化（相对昨日/上期）→ 归因（组级 β / 个股 α）→ 影响与置信度。缺项只入线索池。</div>
@@ -216,18 +215,22 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <div class="card-title"><span class="no">01</span>增量基本面 · 重要公告</div>
     <div class="card-sub">只报改变盈利假设或持有逻辑的新增事实；A 类强制点评</div>
   </div>
-  <div class="callout demo"><span class="tagline">示例数据</span>下表为公告矩阵排版示例（非真实公告）；接入公告抓取后按 A/B/C 分类填入并附原文链接。</div>
-  <div class="tbl-wrap sample">
+  <div class="callout ok"><span class="tagline">真实数据</span>公告取自<b>妙想·公告检索</b>（东方财富公告库），检索窗口 2026-12-24 07:41 ~ 2026-12-28 08:xx，命中自选股公告 8 条（去重为 7 家次）；已按 A/B/C 分级并附原文链接。日度例行披露（回购、付息、理财）归 C 级，不强制点评。</div>
+  <div class="tbl-wrap">
     <table class="tbl">
-      <thead><tr><th style="width:145px">代码 / 名称</th><th style="width:95px">公告类型</th><th>事件要点（≤40 字）</th><th style="width:58px" class="num">影响</th><th style="width:74px">超预期</th><th style="width:86px">披露时点</th><th style="width:100px">来源</th></tr></thead>
+      <thead><tr><th style="width:145px">代码 / 名称</th><th style="width:110px">公告类型</th><th>事件要点（≤40 字）</th><th style="width:58px" class="num">影响</th><th style="width:80px">超预期</th><th style="width:90px">披露时点</th><th style="width:110px">来源</th></tr></thead>
       <tbody>
-        <tr><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>重大合同<span class="sample-tag">示例</span></td><td>与某北美云厂商签订 1.6T 光模块框架协议，金额约 XX 亿元（示例占位）</td><td class="num"><span class="grade A">A</span></td><td><span class="dir-pos">超预期</span></td><td class="mono">12-24 盘后</td><td>巨潮 / 交易所</td></tr>
-        <tr><td class="name-cell"><span class="nm">恒瑞医药</span><span class="cd">600276</span></td><td>临床进展<span class="sample-tag">示例</span></td><td>XX Ⅲ期达到主要终点，拟申报上市（示例占位）</td><td class="num"><span class="grade A">A</span></td><td>符合预期</td><td class="mono">12-25 盘前</td><td>巨潮 / 交易所</td></tr>
-        <tr><td class="name-cell"><span class="nm">中微公司</span><span class="cd">688012</span></td><td>股权激励<span class="sample-tag">示例</span></td><td>发布限制性股票激励草案，2027 年营收考核较 2026 年 +30%（示例占位）</td><td class="num"><span class="grade B">B</span></td><td>中性</td><td class="mono">12-25 盘后</td><td>巨潮 / 交易所</td></tr>
-        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>回购进展<span class="sample-tag">示例</span></td><td>本月累计回购 XX 万股，均价 XX 元（示例占位）</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-25 盘后</td><td>巨潮 / 交易所</td></tr>
+        <tr><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>投资者关系（电话会）</td><td>12-23 电话会：绝大部分客户已下达 2027 年订单、未现砍单，NPO 2027H2 起量</td><td class="num"><span class="grade B">B</span></td><td><span class="dir-pos">偏正面</span></td><td class="mono">12-24 盘前</td><td>巨潮 / 东财</td></tr>
+        <tr><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>H 股翌日披露（回购）</td><td>12-24 回购 7.95 万股，价格区间 376.71~377.31 元</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-25 盘前</td><td>港交所披露易</td></tr>
+        <tr><td class="name-cell"><span class="nm">宁德时代</span><span class="cd">300750</span></td><td>股东捐赠进展</td><td>厦门瑞庭 150 万股捐赠过户完成，持股 22.037%→22.005%</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-24 盘后</td><td>巨潮 / 东财</td></tr>
+        <tr><td class="name-cell"><span class="nm">源杰科技</span><span class="cd">688498</span></td><td>临时股东会决议</td><td>12-24 临时股东会通过补选第二届独董及津贴标准议案</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-25 盘前</td><td>上交所</td></tr>
+        <tr><td class="name-cell"><span class="nm">福莱新材</span><span class="cd">605488</span></td><td>关联交易进展</td><td>放弃上海福聚源优先认购权落地，持股 100%→66.67%，完成工商变更</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-26 盘前</td><td>上交所</td></tr>
+        <tr><td class="name-cell"><span class="nm">福莱新材</span><span class="cd">605488</span></td><td>可转债付息</td><td>福新转债第四年付息每张 1.80 元（含税）：登记日 12-31，兑息日 01-04</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-28 盘前</td><td>上交所</td></tr>
+        <tr><td class="name-cell"><span class="nm">恒瑞医药</span><span class="cd">600276</span></td><td>H 股翌日披露（回购）</td><td>12-24、12-25 各回购约 30 万股 A 股用于员工持股，均价 43.8 / 43.3 元</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-25/28 盘前</td><td>港交所披露易</td></tr>
       </tbody>
     </table>
   </div>
+  <div class="tbl-cap">原文链接：中际旭创投资者关系记录 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612241833064523_1.PDF">pdf</a>；宁德时代捐赠进展 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612241833094885_1.PDF">pdf</a>；福莱新材付息公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612271833195152_1.pdf">pdf</a>。电话会内容为公司 12-23 20:00 交流，公告于 12-24 07:41 披露，属 B 类经营线索，不改变盈利预测模型；数据源：妙想 mx_finance_search_notice。</div>
   <h3 class="sec">1.1 公告分级口径</h3>
   <div class="rules">
     <div class="rule"><span class="grade A">A</span> <b>改变盈利或持有逻辑：</b>业绩预告/快报、重大合同或中标、并购重组、回购与大股东增持、股权激励、定增、减持计划、创新药临床/获批、立案调查、监管问询。→ 强制点评。</div>
@@ -243,37 +246,53 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <div class="card-title"><span class="no">02</span>情绪 · 卖方观点 / 知识星球小作文</div>
     <div class="card-sub">识别预期差与未经证实的扰动；小作文信源限定知识星球</div>
   </div>
-  <h3 class="sec">2.1 卖方观点与评级变动</h3>
+  <h3 class="sec">2.1 卖方观点与评级变动（近一周：12-21~12-28）</h3>
   <div class="chips">
-    <div class="chip">覆盖机构数（近 90 日）<b>— 例 42</b></div><div class="chip">今日新增研报<b>— 例 7</b></div>
-    <div class="chip">评级上调<b class="up">— 例 1</b></div><div class="chip">评级下调<b class="dn">— 例 2</b></div>
-    <div class="chip">目标价中位数空间<b>— 例 +24%</b></div>
+    <div class="chip">研报命中（12-21~12-28）<b>13 条</b></div><div class="chip">涉及机构<b>11 家</b></div>
+    <div class="chip">评级上调<b class="up">0</b></div><div class="chip">评级下调<b class="dn">0</b></div>
+    <div class="chip">明确目标价<b>2 条</b></div>
   </div>
-  <div class="tbl-wrap sample">
+  <div class="tbl-wrap">
     <table class="tbl">
-      <thead><tr><th style="width:145px">代码 / 名称</th><th style="width:150px">机构 / 分析师</th><th style="width:80px">动作</th><th class="num" style="width:90px">目标价</th><th>核心观点（一句话）</th><th style="width:70px">日期</th></tr></thead>
+      <thead><tr><th style="width:145px">代码 / 名称</th><th style="width:160px">机构 / 分析师</th><th style="width:110px">动作</th><th class="num" style="width:82px">目标价</th><th>核心观点（一句话）</th><th style="width:66px">日期</th></tr></thead>
       <tbody>
-        <tr><td class="name-cell"><span class="nm">中国船舶</span><span class="cd">600150</span><span class="sample-tag">示例</span></td><td>某券商 · 张三</td><td><span class="dir-pos">上调</span></td><td class="num">— 例 48 元</td><td>新造船价周期延续，2027 年交付结构改善带动毛利（示例）</td><td class="mono">12-25</td></tr>
-        <tr><td class="name-cell"><span class="nm">寒武纪</span><span class="cd">688256</span><span class="sample-tag">示例</span></td><td>某券商 · 李四</td><td>首次覆盖</td><td class="num">— 例 980 元</td><td>国产算力订单可见度提升，但估值已计入较多预期（示例）</td><td class="mono">12-25</td></tr>
-        <tr><td class="name-cell"><span class="nm">凯莱英</span><span class="cd">002821</span><span class="sample-tag">示例</span></td><td>某券商 · 王五</td><td><span class="dir-neg">下调</span></td><td class="num">— 例 150 元</td><td>大订单交付节奏递延，下调 2027 年收入预测 8%（示例）</td><td class="mono">12-25</td></tr>
+        <tr><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>国海证券 · 张钰莹</td><td>行业专题（深度）</td><td class="num">—</td><td>光模块设备专题拆解公司 NPO 路线：硅光单片集成 16+ 通道、可插拔共封装、混合载板与 OIO 紧凑布局</td><td class="mono">12-21</td></tr>
+        <tr><td class="name-cell"><span class="nm">中微公司</span><span class="cd">688012</span></td><td>野村 · Clint Su 等</td><td><span class="dir-pos">买入（维持）</span></td><td class="num">480 元</td><td>11 月中国 WFE 进口 37 亿美元同比 +52%，维持 WFE 积极看法，首选拓荆科技/中微公司；目标价基于 2027F 20x EV/Sales</td><td class="mono">12-21</td></tr>
+        <tr><td class="name-cell"><span class="nm">宁德时代</span><span class="cd">300750</span></td><td>Bernstein · Neil Beveridge 等</td><td><span class="dir-pos">增持（O）</span></td><td class="num">480 元</td><td>全球储能电池周报：2026E PE 10.3x、EV/EBITDA 7.4x，目标价 480 元，较 12-17 收盘价 206.73 元空间显著</td><td class="mono">12-21</td></tr>
+        <tr><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>摩根士丹利 · Andy Meng</td><td><span class="dir-pos">增持（维持）</span></td><td class="num">—</td><td>大中华科技硬件覆盖更新，中际旭创评级维持 O（评级起始 2026-09-07），12-21 收盘 445.58 元</td><td class="mono">12-22</td></tr>
+        <tr><td class="name-cell"><span class="nm">上纬新材</span><span class="cd">688585</span></td><td>广发证券 · 孙柏阳/蒲明琪</td><td>行业策略推荐</td><td class="num">—</td><td>人形机器人 2027 策略：通用模型补齐本体算力短板，建议关注已逐步进入量产的本体厂商上纬新材等</td><td class="mono">12-22</td></tr>
+        <tr><td class="name-cell"><span class="nm">福莱新材</span><span class="cd">605488</span></td><td>广发证券 · 孙柏阳/蒲明琪</td><td>行业策略推荐</td><td class="num">—</td><td>模型迭代依赖高质量多模态数据采集，建议关注触觉手套相关标的福莱新材等</td><td class="mono">12-22</td></tr>
+        <tr><td class="name-cell"><span class="nm">寒武纪</span><span class="cd">688256</span></td><td>华龙证券 · 孙伯文/朱凌萱</td><td><span class="dir-pos">增持</span></td><td class="num">—</td><td>GPT-Ada 定向开放点评：公司 2026E PE 107.1x、2027E 48.6x，AI 芯片需求延续，给予增持</td><td class="mono">12-22</td></tr>
+        <tr><td class="name-cell"><span class="nm">思源电气</span><span class="cd">002028</span></td><td>花旗 · Pierre Lau</td><td><span class="dir-pos">买入</span></td><td class="num">—</td><td>美国 DOE 电网设备新规好于预期，偏好思源电气：2027E PER 18.6x，2026-28E EPS CAGR 超 26%</td><td class="mono">12-23</td></tr>
+        <tr><td class="name-cell"><span class="nm">中科飞测</span><span class="cd">688361</span></td><td>浙商证券 · 王彦凯</td><td>行业深度关注</td><td class="num">—</td><td>先进封装深度：暗场纳米图形缺陷检测设备已批量销售，3D AOI/三维形貌量测通过头部客户验证，部分海外批量销售</td><td class="mono">12-25</td></tr>
+        <tr><td class="name-cell"><span class="nm">宁德时代</span><span class="cd">300750</span></td><td>东吴证券 · 曾朵红/阮巧燕</td><td>行业周报首推</td><td class="num">—</td><td>电新周报：锂电龙头估值已调整至 8-12x，2027 年需求预计仍有 20%+ 增长，首推宁德时代、亿纬锂能</td><td class="mono">12-27</td></tr>
+        <tr><td class="name-cell"><span class="nm">科达利</span><span class="cd">002850</span></td><td>东吴证券 · 曾朵红/阮巧燕</td><td>行业周报推荐</td><td class="num">—</td><td>电新周报推荐：结构件全球龙头、人形机器人零部件布局、物理 AI 方向</td><td class="mono">12-27</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>开源证券 · 张宇光/张思敏</td><td><span class="dir-pos">买入</span></td><td class="num">—</td><td>食饮周报《资金再平衡启动，三重底部构筑配置窗口》：2026E EPS 67.81 元、PE 22.6x，维持买入</td><td class="mono">12-27</td></tr>
+        <tr><td class="name-cell"><span class="nm">源杰科技</span><span class="cd">688498</span></td><td>招商证券 · 李昊阳等</td><td>策略周报提及</td><td class="num">—</td><td>12-22 公告获 C 客户大功率激光器芯片订单约 24.6 亿元（不含税），预计对经营业绩产生积极影响</td><td class="mono">12-27</td></tr>
       </tbody>
     </table>
   </div>
-  <h3 class="sec">2.2 小作文 / 舆情（信源：仅知识星球 MCP）</h3>
+  <div class="tbl-cap">来源：AlphaClue 研报库（<b>仅取 2026-12-21~12-28 窗口</b>，按半导体设备/光模块/电力设备/机器人/消费/医药等主题分批检索并去重）。超出一周窗口的旧报告已全部剔除。窗口内未检索到对自选股的评级上调或下调；动作以维持评级、行业周报推荐与深度覆盖为主。目标价为机构观点，非本页预测。</div>
+  <h3 class="sec">2.2 小作文 / 舆情（信源：仅知识星球）</h3>
   <div class="chips">
-    <div class="chip">今日星球提及自选股<b>— 例 4 条</b></div><div class="chip">可交叉验证<b>— 例 1 条</b></div>
-    <div class="chip">未证实<b>— 例 3 条</b></div><div class="chip">已排除信源<b>公众号 / 股吧 / 雪球</b></div>
+    <div class="chip">覆盖星球<b>2 个</b></div><div class="chip">抓取主题<b>240 条</b></div>
+    <div class="chip">提及自选股<b>48 条 / 30 只</b></div><div class="chip">已排除信源<b>公众号 / 股吧 / 雪球</b></div>
   </div>
-  <div class="tbl-wrap sample">
+  <div class="tbl-wrap">
     <table class="tbl">
-      <thead><tr><th style="width:130px">知识星球（示例）</th><th style="width:145px">代码 / 名称</th><th>帖文要点（≤40 字）</th><th style="width:90px">首次出现</th><th style="width:64px">可信度</th><th style="width:100px">证实状态</th><th style="width:150px">处置</th></tr></thead>
+      <thead><tr><th style="width:120px">知识星球</th><th style="width:145px">代码 / 名称</th><th>帖文要点（≤40 字）</th><th style="width:90px">首次出现</th><th style="width:56px">可信度</th><th style="width:120px">证实状态</th><th style="width:150px">处置</th></tr></thead>
       <tbody>
-        <tr><td>某产业跟踪星球<span class="sample-tag">示例</span></td><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>星球内称 1.6T 加单、Q1 排产上修（示例占位，非真实帖文）</td><td class="mono">12-25 09:41</td><td>中</td><td>部分被公告印证</td><td>纳入 B 类线索，与 §01 公告核对</td></tr>
-        <tr><td>某电子研究星球<span class="sample-tag">示例</span></td><td class="name-cell"><span class="nm">源杰科技</span><span class="cd">688498</span></td><td>星球内称光芯片良率低于预期（示例占位，非真实帖文）</td><td class="mono">12-25 13:05</td><td>低</td><td>未证实</td><td>不入正文；48h 无跟进自动剔除</td></tr>
-        <tr><td>某制造观察星球<span class="sample-tag">示例</span></td><td class="name-cell"><span class="nm">上纬新材</span><span class="cd">688585</span></td><td>星球内讨论大客户订单推迟（示例占位，非真实帖文）</td><td class="mono">12-25 14:12</td><td>低</td><td>未证实</td><td>对应 −12.98%，列入次日验证清单</td></tr>
+        <tr><td>浑水调研Plus</td><td class="name-cell"><span class="nm">猎奇智能</span><span class="cd">301661</span></td><td>广发机械调研：在手订单饱满，光芯片扩产带动订单较快增长，TCB 键合在头部客户验证</td><td class="mono">12-28 00:59</td><td>中</td><td>未证实（调研观点）</td><td>入 B 类线索；对照 12-25 换手 27.7%</td></tr>
+        <tr><td>短评&信息</td><td class="name-cell"><span class="nm">上纬新材</span><span class="cd">688585</span></td><td>中金具身智能：董事会 12-14 通过新增机器人研发/销售等经营范围</td><td class="mono">12-27 19:41</td><td>中</td><td>部分被公告印证</td><td>与公告核对；关注 12-30 临时股东会</td></tr>
+        <tr><td>浑水调研Plus</td><td class="name-cell"><span class="nm">绿盟科技</span><span class="cd">300369</span></td><td>天风计算机：银企直连遭 AI 攻击，网安/密码/银行 IT 三大机会</td><td class="mono">12-27 14:06</td><td>中</td><td>事件已公开报道；业绩未证实</td><td>列主题催化，不入盈利预测</td></tr>
+        <tr><td>短评&信息</td><td class="name-cell"><span class="nm">寒武纪</span><span class="cd">688256</span></td><td>中信电子本周核心推荐寒武纪等；电子板块本周 −8.86%，排名 30/30</td><td class="mono">12-27 19:40</td><td>中</td><td>未证实（卖方观点）</td><td>入 B 类；交易面偏弱需警惕</td></tr>
+        <tr><td>浑水调研Plus</td><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>渠道商会：2026 投放量增超 10%，2027 稳量提结构，当前均衡与红利为主</td><td class="mono">12-27 02:13</td><td>中</td><td>未证实（会议纪要）</td><td>待批价与月度经营数据验证</td></tr>
+        <tr><td>短评&信息</td><td class="name-cell"><span class="nm">宁德时代</span><span class="cd">300750</span></td><td>长江电新：工信部定调锂电池产能调控，强化中期供需改善预期</td><td class="mono">12-28 00:55</td><td>中</td><td>政策公开；影响未证实</td><td>入 B 类，跟踪月度排产</td></tr>
+        <tr><td>短评&信息</td><td class="name-cell"><span class="nm">福莱新材</span><span class="cd">605488</span></td><td>机器人热管理或成最大增量：特斯拉招聘机器人风扇与主动散热工程师</td><td class="mono">12-28 09:12</td><td>低</td><td>未证实（题材联想）</td><td>仅线索；48h 无跟进自动剔除</td></tr>
       </tbody>
     </table>
   </div>
+  <div class="tbl-cap">抓取范围：知识星球账号已加入 3 个星球，其中 <b>浑水调研Plus</b>、<b>短评&amp;信息（可接AI）</b> 可读，<b>180K Research</b> 提示“未开通 Skill 权限”未能读取；12-24 12:32 ~ 12-28 09:13 共 240 条主题，命中自选股 48 条（涉及 30 只），上表为去重后 7 条代表条目。星球内容多为卖方观点转贴与调研纪要，已按“可信度/证实状态/处置”标注，未证实信息不写入盈利预测。</div>
   <div class="callout warn" style="margin-bottom:0;"><span class="tagline">信源与红线</span>只接入知识星球 MCP 的星球帖作为小作文来源；<b>不使用公众号、股吧、雪球等外部平台内容</b>。星球信息须标注星球名、首次出现时间与可信度，并与公告/互动易交叉验证；未证实传闻不得写入盈利预测或作为操作依据。</div>
 </section>
 
@@ -281,7 +300,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
 <section class="card" id="s3">
   <div class="card-h">
     <div class="card-title"><span class="no">03</span>交易 · 融资净买入（全部自选，降序）与龙虎榜席位</div>
-    <div class="card-sub">融资数据日 2026-12-24（T+1 盘前发布，12-25 数据尚未出）· 按“融资净买入 / 成交额”从高到低</div>
+    <div class="card-sub">融资数据日 2026-12-25（T+1 早间披露，最新可得）· 按“融资净买入 / 成交额”从高到低</div>
   </div>
   <div class="chips" id="margin-chips"></div>
   <div class="tbl-wrap scroll">
@@ -290,7 +309,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
       <tbody id="margin-body"></tbody>
     </table>
   </div>
-  <div class="tbl-cap">口径：融资净买入 = 融资买入额 − 融资偿还额；占成交额 = 融资净买入 / 当日成交额（12-24 同花顺历史行情）；融资余额占流通市值 = 融资余额 / 流通市值（12-24，iFinD）；<b>按占成交额降序</b>，无数据者置底（非两融标的或接口未返回，共 <span id="m-missing"></span> 只）。正值红=杠杆资金净买入，负值绿=净偿还。</div>
+  <div class="tbl-cap">口径：融资净买入 = 融资买入额 − 融资偿还额；占成交额 = 融资净买入 / 当日成交额（12-25 同花顺历史行情）；融资余额占流通市值 = 融资余额 / 流通市值（12-25，iFinD）；<b>按占成交额降序</b>，无数据者置底（非两融标的或接口未返回，共 <span id="m-missing"></span> 只）。正值红=杠杆资金净买入，负值绿=净偿还。</div>
 
   <h3 class="sec">3.2 龙虎榜上榜与买卖席位（如有）</h3>
   <div id="lhb-box"></div>
@@ -307,7 +326,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <div class="dim">
       <div class="dim-h"><span class="dim-no">D2</span><span class="dim-name">产业链高频代理变量</span></div>
       <div class="dim-why">给每个主题绑定 1–2 个日频价格或景气变量，日报只画“代理变量昨日变动 → 对应标的”，常在公告前 1–2 个季度反映变化。</div>
-      <div class="dim-meta"><b>映射示例：</b>COMEX 金价 → 山东黄金 / 赤峰黄金 / 山金国际 / 西部黄金 / 兴业银锡；铜、钴、镍价 → 西部矿业 / 华友钴业；DRAM/NAND 现货价 → 长鑫科技；北美 CSP CapEx 与光芯片交期 → 中际旭创 / 天孚通信 / 源杰科技；锂价与电池排产 → 宁德时代 / 科达利；飞天茅台批价 → 贵州茅台；新造船价指数 → 中国船舶；半导体设备招标与出口管制 → 中微公司 / 中科飞测 / 华峰测控 / 长川科技；美债利率与生物安全政策 → 药明康德 / 康龙化成 / 凯莱英。<b>来源：</b>iFinD EDB / Wind / 公开报价。</div>
+      <div class="dim-meta"><b>映射口径：</b>COMEX 金价 → 山东黄金 / 赤峰黄金 / 山金国际 / 西部黄金 / 兴业银锡；铜、钴、镍价 → 西部矿业 / 华友钴业；DRAM/NAND 现货价 → 长鑫科技；北美 CSP CapEx 与光芯片交期 → 中际旭创 / 天孚通信 / 源杰科技；锂价与电池排产 → 宁德时代 / 科达利；飞天茅台批价 → 贵州茅台；新造船价指数 → 中国船舶；半导体设备招标与出口管制 → 中微公司 / 中科飞测 / 华峰测控 / 长川科技；美债利率与生物安全政策 → 药明康德 / 康龙化成 / 凯莱英。<b>来源：</b>iFinD EDB / Wind / 公开报价。</div>
     </div>
     <div class="dim">
       <div class="dim-h"><span class="dim-no">D3</span><span class="dim-name">事件日历与 T−N 倒计时（至少 T−10）</span></div>
@@ -317,7 +336,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <div class="dim">
       <div class="dim-h"><span class="dim-no">D4</span><span class="dim-name">拥挤度与筹码结构（仅三项）</span></div>
       <div class="dim-why">回答“是不是都上车了”；只保留信噪比最高的三项，避免指标堆叠。</div>
-      <div class="dim-meta"><b>三项：</b>① 换手率分位（10 / 20 / 60 日，组卡已展示）；② 融资余额占流通市值分位；③ 成交额分位（当日成交额 / 20 日均额或 60 日分位）。<br><b>阈值示例：</b>换手率 60 日分位 &gt;90% 且股价处 20 日高位 → 兑现风险提示；三项同时低位且缩量止跌 → 观察企稳。<br><b>来源：</b>行情与融资历史自算。</div>
+      <div class="dim-meta"><b>三项：</b>① 换手率分位（10 / 20 / 60 日，组卡已展示）；② 融资余额占流通市值分位；③ 成交额分位（当日成交额 / 20 日均额或 60 日分位）。<br><b>阈值口径：</b>换手率 60 日分位 &gt;90% 且股价处 20 日高位 → 兑现风险提示；三项同时低位且缩量止跌 → 观察企稳。<br><b>来源：</b>行情与融资历史自算。</div>
     </div>
     <div class="dim">
       <div class="dim-h"><span class="dim-no">D6</span><span class="dim-name">尾部风险与合规扫描</span></div>
@@ -380,17 +399,17 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <table class="tbl">
       <thead><tr><th style="width:112px">模块</th><th style="width:190px">字段</th><th>本次实际来源</th><th style="width:110px">更新时点</th><th style="width:230px">备注</th></tr></thead>
       <tbody>
-        <tr><td><b>自选清单</b></td><td>最新自选列表</td><td>妙想 · 自选接口（mx_zixuan，R1 生成前刷新）</td><td>生成前</td><td>本次 61 只，新增 TCL智家；未归类会提示</td></tr>
+        <tr><td><b>自选清单</b></td><td>最新自选列表</td><td>妙想 · 自选接口（mx_zixuan，R1 生成前刷新）</td><td>生成前</td><td>本次 61 只，与上次持平；未归类会提示</td></tr>
         <tr><td><b>行情快照</b></td><td>收盘、涨跌、振幅、换手、量比、成交额、PE/PB、市值</td><td>妙想 · 自选接口</td><td>收盘后 15:05</td><td>12-25 收盘</td></tr>
         <tr><td><b>历史日线</b></td><td>近两年 OHLCV（算换手分位、一年新高、三日振幅）</td><td>同花顺 fuyao · market history-batch（7 批 ×≤10 只）</td><td>收盘后 15:05</td><td>换手率按 成交量 / 流通股本 折算，与快照口径误差中位 0.15%</td></tr>
-        <tr><td><b>融资融券</b></td><td>融资买入、偿还、净买入、余额、流通市值</td><td>iFinD · get_security_indicators（5 批 ×≤15 只）</td><td><b>T+1 早间</b></td><td>本页数据日 12-24；3 只无数据置底</td></tr>
+        <tr><td><b>融资融券</b></td><td>融资买入、偿还、净买入、余额、流通市值</td><td>iFinD · get_security_indicators（5 批 ×≤15 只）</td><td><b>T+1 早间</b></td><td>本页数据日 12-25；3 只无数据置底</td></tr>
         <tr><td><b>龙虎榜</b></td><td>全市场榜单与自选交集、上榜席位</td><td>同花顺 fuyao · special.dragon-tiger</td><td>盘后 18:00 后</td><td>本次交集 0 只；席位明细命中时才拉</td></tr>
-        <tr><td><b>公告</b></td><td>标题、类型、摘要、链接</td><td>巨潮/交易所 → 妙想 → iFinD（待接入）</td><td>盘后 17:00 后</td><td>A/B/C 分类（当前示例）</td></tr>
-        <tr><td><b>卖方观点</b></td><td>评级、目标价、观点、分析师</td><td>妙想研报 → iFinD → Wind（待接入）</td><td>盘前 / 盘后</td><td>当前示例</td></tr>
-        <tr><td><b>小作文/舆情</b></td><td>星球、标的、要点、可信度、证实状态</td><td><b>知识星球 MCP（zsxq）</b></td><td>盘后汇总</td><td>仅知识星球；排除公众号/股吧/雪球；当前示例</td></tr>
-        <tr><td><b>事件日历</b></td><td>解禁、减持、股东大会、分红、调样、审批</td><td>Wind / iFinD 日历 + 公告（待接入）</td><td>盘后</td><td>窗口至少 T−10（当前示例）</td></tr>
-        <tr><td><b>指数与估值</b></td><td>上证/创业板/科创50/沪深300/中证1000/中证2000/微盘股/恒指/恒生科技 的涨跌、PE、3/5/10年分位</td><td>Wind · get_index_price_indicators + get_index_fundamentals</td><td>收盘后</td><td>港股 12-24 休市；微盘股 PE 为负不展示分位</td></tr>
-        <tr><td><b>股债利差</b></td><td>同花顺全A加权 PE 与 10Y 国债收益率 → 利差五年周频序列、均值±1/2σ、历史分位</td><td>iFinD 历史 PE 全量 CSV + iFinD EDB 中债 10Y</td><td><b>周更（周五）</b></td><td>低频数据，周频足够；图见 §08</td></tr>
+        <tr><td><b>公告</b></td><td>标题、类型、摘要、链接</td><td>妙想 · 公告检索（mx_finance_search_notice）</td><td>盘后 17:00 后</td><td>已接入：12-24~12-28 命中 8 条，A/B/C 分类</td></tr>
+        <tr><td><b>卖方观点</b></td><td>评级、目标价、观点、分析师</td><td>AlphaClue 研报库（近一周）</td><td>盘前 / 盘后</td><td>已接入：12-21~12-28 命中 13 条（超窗旧报告已剔除）</td></tr>
+        <tr><td><b>小作文/舆情</b></td><td>星球、标的、要点、可信度、证实状态</td><td><b>知识星球（zsxq-cli）</b></td><td>盘后汇总</td><td>已接入：2 个星球 240 条 / 命中 48 条；180K Research 无权限；排除公众号/股吧/雪球</td></tr>
+        <tr><td><b>事件日历</b></td><td>解禁、减持、股东大会、分红、调样、审批</td><td>AlphaClue stock_events（T+1）+ 公告校验</td><td>盘后</td><td>已接入：窗口 12-28~01-11 命中 17 条；无解禁/业绩预告</td></tr>
+        <tr><td><b>指数与估值</b></td><td>上证/创业板/科创50/沪深300/中证1000/中证2000/微盘股/恒指/恒生科技 的涨跌、PE、3/5/10年分位</td><td>Wind · get_index_price_indicators + get_index_fundamentals</td><td>收盘后</td><td>港股取 12-24（12-25 圣诞休市）；微盘股 PE 为负不展示分位</td></tr>
+        <tr><td><b>股债利差</b></td><td>同花顺全A加权 PE 与 10Y 国债收益率 → 利差五年周频序列、均值±1/2σ、历史分位</td><td>iFinD 历史 PE 全量 CSV + iFinD EDB 中债 10Y</td><td><b>周更（每周一）</b></td><td>每周一随 09:00 批次重算；图见 §08</td></tr>
         <tr><td><b>D2/D4/D6/D8</b></td><td>代理变量、拥挤度分位、风险事件、调研</td><td>iFinD EDB / Wind / 互动易（待接入）</td><td>每日</td><td>跟踪点保留，未接入数据</td></tr>
       </tbody>
     </table>
@@ -413,26 +432,33 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
 <section class="card" id="s7">
   <div class="card-h">
     <div class="card-title"><span class="no">07</span>未来 10 个交易日事件日历（至少 T−10）</div>
-    <div class="card-sub">窗口 2026-12-28 ~ 2027-01-11 · 示例占位，接入日历后自动滚动</div>
+    <div class="card-sub">窗口 2026-12-28 ~ 2027-01-11 · 数据源 AlphaClue stock_events（T+1）+ 公告校验</div>
   </div>
-  <div class="tbl-wrap sample">
+  <div class="tbl-wrap">
     <table class="tbl">
-      <thead><tr><th style="width:110px">日期 / T</th><th style="width:165px">标的</th><th style="width:120px">事件类型</th><th>要点</th><th style="width:130px">规模 / 占流通比</th><th style="width:60px">级别</th></tr></thead>
+      <thead><tr><th style="width:110px">日期 / T</th><th style="width:165px">标的</th><th style="width:120px">事件类型</th><th>要点</th><th style="width:150px">规模 / 占比</th><th style="width:60px">级别</th></tr></thead>
       <tbody>
-        <tr><td class="mono">12-28 · T+1</td><td class="name-cell"><span class="nm">长鑫科技</span><span class="cd">688825</span><span class="sample-tag">示例</span></td><td>限售解禁</td><td>首发原股东限售股份上市流通（示例占位）</td><td class="mono">— 例 1.8 亿股 / 8.4%</td><td><span class="grade B">B</span></td></tr>
-        <tr><td class="mono">12-29 · T+2</td><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span><span class="sample-tag">示例</span></td><td>股东大会</td><td>临时股东大会审议中期分红方案（示例占位）</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
-        <tr><td class="mono">12-30 · T+3</td><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span><span class="sample-tag">示例</span></td><td>业绩预告窗口</td><td>年报业绩预告披露截止日前节点（示例占位）</td><td class="mono">—</td><td><span class="grade A">A</span></td></tr>
-        <tr><td class="mono">12-31 · T+4</td><td class="name-cell"><span class="nm">宁德时代</span><span class="cd">300750</span><span class="sample-tag">示例</span></td><td>指数调样</td><td>样本股定期调整生效前最后交易日（示例占位）</td><td class="mono">— 被动资金流待估</td><td><span class="grade B">B</span></td></tr>
-        <tr><td class="mono">01-04 · T+5</td><td class="name-cell"><span class="nm">恒瑞医药</span><span class="cd">600276</span><span class="sample-tag">示例</span></td><td>审批节点</td><td>某适应症上市申请预计审评结论窗口（示例占位）</td><td class="mono">—</td><td><span class="grade A">A</span></td></tr>
-        <tr><td class="mono">01-05 · T+6</td><td class="name-cell"><span class="nm">雷赛智能</span><span class="cd">002979</span><span class="sample-tag">示例</span></td><td>限售解禁</td><td>股权激励限售股份解禁（示例占位）</td><td class="mono">— 例 120 万股 / 0.4%</td><td><span class="grade C">C</span></td></tr>
-        <tr><td class="mono">01-06 · T+7</td><td class="name-cell"><span class="nm">药明康德</span><span class="cd">603259</span><span class="sample-tag">示例</span></td><td>股东大会</td><td>年度第一次临时股东大会（示例占位）</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
-        <tr><td class="mono">01-07 · T+8</td><td class="name-cell"><span class="nm">赤峰黄金</span><span class="cd">600988</span><span class="sample-tag">示例</span></td><td>分红除权</td><td>三季度分红派息股权登记日（示例占位）</td><td class="mono">— 例 每 10 股派 1.2 元</td><td><span class="grade C">C</span></td></tr>
-        <tr><td class="mono">01-08 · T+9</td><td class="name-cell"><span class="nm">寒武纪</span><span class="cd">688256</span><span class="sample-tag">示例</span></td><td>业绩预告窗口</td><td>年度业绩预告披露窗口开启（示例占位）</td><td class="mono">—</td><td><span class="grade A">A</span></td></tr>
-        <tr><td class="mono">01-11 · T+10</td><td class="name-cell"><span class="nm">美的集团</span><span class="cd">000333</span><span class="sample-tag">示例</span></td><td>限售解禁</td><td>员工持股计划解锁上市（示例占位）</td><td class="mono">— 例 2,000 万股 / 0.3%</td><td><span class="grade B">B</span></td></tr>
+        <tr><td class="mono">12-28 · T+1</td><td class="name-cell"><span class="nm">山金国际</span><span class="cd">000975</span></td><td>临时股东大会</td><td>2026 年第三次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-28 · T+1</td><td class="name-cell"><span class="nm">近岸蛋白</span><span class="cd">688137</span></td><td>临时股东大会</td><td>2026 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-29 · T+2</td><td class="name-cell"><span class="nm">科达利</span><span class="cd">002850</span></td><td>临时股东大会</td><td>2026 年第二次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-29 · T+2</td><td class="name-cell"><span class="nm">皓元医药</span><span class="cd">688131</span></td><td>临时股东大会</td><td>2026 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-29 · T+2</td><td class="name-cell"><span class="nm">高凯技术</span><span class="cd">688835</span></td><td>分红送配</td><td>2026 年三季度权益分派实施</td><td class="mono">10 派 4.0 元（税前）</td><td><span class="grade B">B</span></td></tr>
+        <tr><td class="mono">12-30 · T+3</td><td class="name-cell"><span class="nm">上纬新材</span><span class="cd">688585</span></td><td>临时股东大会</td><td>2026 年临时股东大会（机器人业务经营范围等议案）</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-30 · T+3</td><td class="name-cell"><span class="nm">中航成飞</span><span class="cd">302132</span></td><td>临时股东大会</td><td>2026 年第五次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-30 · T+3</td><td class="name-cell"><span class="nm">西部矿业</span><span class="cd">601168</span></td><td>临时股东大会</td><td>2026 年第四次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-30 · T+3</td><td class="name-cell"><span class="nm">中科飞测</span><span class="cd">688361</span></td><td>临时股东大会</td><td>2026 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-31 · T+4</td><td class="name-cell"><span class="nm">福莱新材</span><span class="cd">605488</span></td><td>可转债付息登记</td><td>福新转债付息债权登记日；兑息日 2027-01-04</td><td class="mono">每张 1.80 元（含税）</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-01 · 生效</td><td class="name-cell"><span class="nm">山金国际</span><span class="cd">000975</span></td><td>对外担保额度</td><td>为资产负债率 70% 以上子公司提供担保额度</td><td class="mono">≤ 30 亿元 / 12 个月</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-01 · 生效</td><td class="name-cell"><span class="nm">山东黄金</span><span class="cd">600547</span></td><td>子公司担保额度</td><td>控股子公司山金国际为境外子公司提供担保额度</td><td class="mono">≤ 10.9 亿元 / 12 个月</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-05 · T+6</td><td class="name-cell"><span class="nm">联讯仪器</span><span class="cd">688808</span></td><td>临时股东大会</td><td>2027 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-06 · T+7</td><td class="name-cell"><span class="nm">中国船舶</span><span class="cd">600150</span></td><td>临时股东大会</td><td>2027 年第一次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-07 · T+8</td><td class="name-cell"><span class="nm">奥浦迈</span><span class="cd">688293</span></td><td>临时股东大会</td><td>2027 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-11 · T+10</td><td class="name-cell"><span class="nm">山金国际</span><span class="cd">000975</span></td><td>临时股东大会</td><td>2027 年第一次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-11 · T+10</td><td class="name-cell"><span class="nm">广钢气体</span><span class="cd">688548</span></td><td>临时股东大会</td><td>2027 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
       </tbody>
     </table>
   </div>
-  <div class="tbl-cap">固定展示未来 10 个交易日（至少 T−10）；同标的多个事件合并；级别：A=可能改变供需/盈利，B=影响流动性或情绪，C=例行。休市日自动跳过。</div>
+  <div class="tbl-cap">窗口 2026-12-28 ~ 2027-01-11 内，自选股命中 17 条事件：临时股东大会 13 条、分红送配 1 条、可转债付息登记 1 条、担保额度生效 2 条；<b>未检索到限售解禁、业绩预告、减持计划类事件</b>（不代表不存在，仅表示该数据源在窗口内未返回）。级别：A=可能改变供需/盈利，B=影响流动性或情绪，C=例行；股东大会按 C 级展示、不单独点评。</div>
 </section>
 
 <!-- ================= 08 市场环境 ================= -->
@@ -469,8 +495,8 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
 </section>
 
 <div class="footer">
-  <p><b>数据与口径说明：</b>自选清单为妙想自选接口 2026-12-26 刷新结果（61 只，新增 TCL智家 002668）；行情快照为 2026-12-25 收盘；近两年日线与三日行情为同花顺 fuyao；融资融券为 iFinD 2026-12-24 数据（12-25 尚未发布）；龙虎榜为同花顺 2026-12-25 全市场榜单；指数、PE 与分位为 Wind；股债利差由 iFinD 同花顺全A加权 PE 全量历史与中债 10 年期国债收益率构造，周频，截至 2026-12-25。</p>
-  <p><b>关于示例：</b>带“示例”标签的公告、卖方观点、知识星球帖文与事件日历均为排版占位，不代表真实信息。</p>
+  <p><b>数据与口径说明：</b>自选清单为妙想自选接口 2026-12-28 刷新结果（61 只，与 12-26 持平）；行情快照为 2026-12-25 收盘；近两年日线与三日行情为同花顺 fuyao；融资融券为 iFinD 2026-12-25 数据（T+1 早间披露，最新可得）；龙虎榜为同花顺 2026-12-25 全市场榜单；指数、PE 与分位为 Wind；股债利差由 iFinD 同花顺全A加权 PE 全量历史与中债 10 年期国债收益率构造，周频，截至 2026-12-25。</p>
+  <p><b>信源与局限：</b>公告为妙想（东财公告库）12-24~12-28 检索结果，附原文链接；卖方观点为 AlphaClue 研报库近一周（12-21~12-28）检索结果，超出一周的报告一律不展示，评级与目标价仅代表机构观点；知识星球仅取自有权限的 2 个星球（浑水调研Plus、短评&amp;信息），180K Research 因未开通 Skill 权限未读取，星球内容须经公告交叉验证；事件日历为 AlphaClue stock_events（T+1），窗口内未返回解禁/业绩预告类事件。</p>
   <p><b>免责声明：</b>本页为个人研究模板，不构成投资建议。股市有风险，决策需独立判断。</p>
 </div>
 

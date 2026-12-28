@@ -1,0 +1,286 @@
+# 原始语音转写（ASR 逐字稿，未经校对）
+# 来源视频：https://www.douyin.com/video/7714881164619681051
+# 格式：[起始,结束,说话人编号] 文本
+#
+[0:0.000,0:3.470,0]  最近，机器人行业正在经历新一轮技术范式的变化，
+[0:3.470,0:11.630,0]  从 vla到世界模型 world model再到世界动作模型 wam机器人正在探索如何更好地理解物理世界，
+[0:11.630,0:14.030,0]  并在其中采取行动。与此同时，
+[0:14.030,0:21.530,0]  以 astra为代表的通用大模型也在展现出越来越强的机器人智能对专用机器人模型形成挑战，
+[0:21.530,0:26.050,0]  而通用人工智能和具身智能之间的边界正在变得模糊，
+[0:26.450,0:28.970,0]  这也带来了几个值得讨论的问题啊。
+[0:28.970,0:33.830,0]  当智能逐渐成为一种通用能力机器人公司真正的护城河在哪里？
+[0:33.830,0:38.210,0]  是模型，数据，硬件还是场景与规模化的部署能力呢？
+[0:38.210,0:42.170,0]  面对基础模型公司的入局，机器人公司应该继续全栈自研，
+[0:42.170,0:45.970,0]  还是重新思考自己的技术路线和产业定位呢？
+[0:46.370,0:49.990,0]  在硅谷幺零幺的 alignment二零二六年度科技大会上，
+[0:50.030,0:57.560,0]  我们与硅谷的几家前沿机器人公司来聊一聊这个行业的下一步以及未来产业价值将如何重新分配。
+[0:58.840,1:2.920,1]  All right. Thank you, Chen. How's everyone doing this afternoon good?。
+[1:3.580,1:7.470,1]  Yeah, hope we can bring some more energy into this into this audience. 
+[1:7.630,1:11.310,1]  I think for robotics, it's a very interesting time. 
+[1:11.890,1:15.070,1]  I am a robotics engineer at Blue River, and my name is Jing Wu. 
+[1:15.070,1:22.150,1]  When I first started working in robotics, I remember robotics is still called robotics, right? It's called industrial robot. 
+[1:22.150,1:47.550,1]  Back then last year, I've heard names like, you know, embodied intelligence and now it's called physical Ai and Ai in the physical world, so there are so many buzzwords, but I guess jokes aside us, calling it Ai and intelligence really reflects our hope that maybe one day robots can be as easy to use in our life just as Chatgpt, maybe right? Because that's the Ai that we know today. 
+[1:47.770,2:3.520,1]  But has robotics really scaled to that point? I'm sure that's what folks here are also curious about, right? Is this all just the hype, or are we actually getting closer to the generalization of robotics? Well, today, we're really lucky to have three guests on three different aspects of that. 
+[2:3.580,2:6.930,1]  Discussion from data model and dexterous manipulation. 
+[2:7.270,2:17.560,1]  I will tie it all back to scaling at the end, so why don't we all do a quick introduction and I'm also wondering what motivates you, what motivates your work?。
+[2:17.940,2:22.050,2]  Good to be here, my name is Bailey, I'm the Ceo and co founder of Prisma X. 
+[2:22.050,2:30.810,2]  Prisma X is a comprehensive service provider for physical Ai all the way from high quality teleoperated data collection to real world deployment about myself. 
+[2:30.810,2:32.930,2]  I guess I used to be a researcher at Mit. 
+[2:33.270,2:56.460,2]  I was lucky enough to work on one of the foundational projects of this new new robotics, new physical Ai, the Mit Cheetah three and mini Cheetah projects, which sort of defined the modern Qdd actuator, and it's been really exciting to see the space grow from this weird academic niche of people trying to get robot dogs to do backflips to something which is a serious multi billion, multi multi trillion dollar venture backed industry. 
+[2:57.120,2:57.480,1]  Yeah. 
+[2:57.540,2:57.900,2]  很好吃。 
+[2:58.780,3:1.170,3]  Hello, I'm very excited to be here. 
+[3:1.510,3:9.370,3]  My name is Hao Zhiqi and I'm a researcher at Amazon far and I'm also a faculty members in University of Chicago. 
+[3:9.370,3:23.050,3]  So my research is really focuses on how can we make robot hands as dextrous and as efficient as our human hands, and there are something I think none of us notice. 
+[3:23.050,3:33.190,3]  That is how capable of our hands when we do different household task, we do whatever task we interact with the objects or in our environment. 
+[3:33.190,3:46.180,3]  There are lots of unconscious movements that is very hard to code or hard to reason about, and my research is really trying to combining the Ai techniques versus our hardwares and to achieve these capabilities. 
+[3:46.840,3:54.070,4]  So I'm Jia Chen. I am currently a researcher at Skilled Ai, so I'm mostly doing robot model per training. 
+[3:54.070,4:17.500,4]  So the goal, our ultimate goal, is just to train the best robot model that it doesn't require much of post training or much of adjustment for to adapt to a new task so that I did my Phd on computer vision, so I did a lot of research on Vlm, all the related topic, so I'm really excited to be here. 
+[4:17.900,4:23.090,1]  Yeah, thank you, Jiachen, for today, let's we'll definitely welcome to have some hot takes and some some fun ideas. 
+[4:23.090,4:30.370,1]  Let's get started with data, right? And and Billy, I'm really intrigued by the model of Prismax as a whole service provider. 
+[4:30.410,4:40.130,1]  From the data perspective, you seem to focus, focus a lot on the data quality, right, and you have people taking human centric videos and tell the operation data. 
+[4:40.130,4:54.490,1]  But on the other hand, if we look back in Llms when they really explode and scaled, they were taking an Internet scale of data where there could be good quality data and there could be some bad, messy stuff. 
+[4:54.770,5:2.360,1]  So I'm curious, does the pursuit of that really high quality data? Will that go against of scaling robotics in a sense?。
+[5:2.560,5:9.430,2]  So I think the history of Llms is interesting, right? We initially got the first breakthrough by scaling the pre training data and basically nothing else and discovered emergent behavior. 
+[5:9.430,5:15.250,2]  But the reason we had to scale that data and scale the models was because of the initial data distribution. 
+[5:15.250,5:30.790,2]  If you look at the earliest work from 2020 220 23 from folks like Detmers, you'll see that there is significant changes in how the model fits on the common crawl at about 6 billion parameters, and that just sort of set a lower bound for everything. 
+[5:30.790,5:40.090,2]  But as we were able to have more control on the data, we were able to scale those models down a lot. 
+[5:40.090,5:50.470,2]  For example, a modern 3 billion parameter model probably outperforms the original Chatgpt three for most useful tasks simply because we have much better control over the data. 
+[5:50.470,5:58.270,2]  And furthermore, for modern frontier models, it's no longer the case that the bulk of the training corpus is, in fact, the common crawl data. 
+[5:58.270,6:2.500,2]  I would argue that as the Internet becomes more and more Ai generated web crawls become. 
+[6:2.560,6:14.410,2]  Less and less useful for model pre training, and we're seeing a lot more very targeted, either data curation data generation, you're seeing anthropic buy books by the ton, scanning them and using them to do training. 
+[6:14.410,6:23.350,2]  You're seeing billions of dollars get spent from get spent from companies like Merk or on generating post training data annotations, Rl environments to be able to make these models better. 
+[6:23.350,6:32.980,2]  So I think if you look in the long term, useful scaling like things models being able to do, things in the real world are driven by expensive, high quality data. 
+[6:33.440,6:50.650,2]  And I think for robotics, that's very important because the accuracy requirements for something that interacts with the real world are definitely going to be much higher than for something which is able to operate in something like a digital sandbox, right? And I think as far as actually scaling the model goes, I think that's another interesting point. 
+[6:50.990,7:8.930,2]  I was on a panel with someone from Magility Robotics yesterday for tech week, and he pointed out that, look, we have a robot, it has a fixed thermal budget, it's got a fixed size fixed budget, fixed cost, and it doesn't really matter how amazing your foundation model is to run on our product, your model has to fit inside the robot, because that's how we sell these machines. 
+[7:8.930,7:33.380,2]  And if you look at all of these other hardware products from all of these, all of these humanoid vendors, all of these integrators, by and large, they all target the model running on the machine, they're being deployed in locations where you might not have perfect Internet cloud infrastructure for robotics inference is really expensive, and because of that, the size of the model is capped and because the size of the model is capped, the amount of data the model can fit to is also capped. 
+[7:33.440,7:42.410,2]  So arguably you're better off having less very high quality data in order to make a smaller model smart rather than try to train on this large internet scale corpus. 
+[7:42.410,7:45.200,2]  And I'll pass it on to the other folks. 
+[7:45.360,7:55.920,1]  No, yeah, but that's a good. That's a great point cause I work in tractors and like you know, tractors running in the field, we have to deal with very slow internet, right? So that is a yeah, I think that's a that's a very good point. 
+[7:55.040,8:2.150,2]  Yeah, to anyone who says that you can do inference in the cloud, tell me the last time you like had a day of zoom calls and you didn't get a single glitch. 
+[8:2.150,8:8.420,2]  That's what you need for your robot cloud connected robot to work because that that glitch means the robot loses its brain for a couple of seconds. 
+[8:8.560,8:12.670,1]  Yeah, yeah, that's that's yeah, really, really great insights and we're gonna touch on model in a bit as well. 
+[8:12.670,8:29.350,1]  But for now, continue on the on the data point, Jachen, I'm wondering, you know, in the skilled, blog skilled mission that different modalities of data were used like human human data, there are video, there are Yumi data, also tele operation simulation, and all kind. 
+[8:29.350,8:42.940,1]  So it doesn't really say which kind of data will skill the best if there's no clear winner today in your prediction in the future, which type of data will scale more and which type might be more difficult to scale?。
+[8:43.140,8:47.190,4]  At the scale, we definitely, we actually don't care much about the data type. 
+[8:47.190,8:55.850,4]  We we basically buy any kind of data like we want, and we like it's all deciding it's really just a cost and benefit. 
+[8:56.010,9:1.310,4]  We get a fixed amount budget, which kind of data we buy and we could improve the model the best. 
+[9:1.650,9:3.690,4]  I think there's a like one. 
+[9:3.690,9:15.960,4]  One thing I would say is, there's kind of like more like a paradigm shift when like one half years ago, when I started working on those Vla models or like those robot models, the quality are really important. 
+[9:16.280,9:23.410,4]  You will see, like most people when they release model, they use a lot of teleoperation data, they use really high quality Umi data. 
+[9:23.450,9:26.750,4]  I think the reason is at that time, the training are quite weak. 
+[9:26.750,9:32.450,4]  When you hope to do something useful, it's much better to overfit for particular task. 
+[9:32.450,9:46.850,4]  So at that time, data quality is a lot more important, and one and a half years later, we have a much bigger data set and all the model get even better. 
+[9:46.850,9:55.760,4]  So in this case, we start to find that it's not enough to overfit one couple particular scenarios you want at least to generalize more scenario so, and now you need more diverse data. 
+[9:56.140,10:11.490,4]  So when you talking about diversity scaling, now you start to have some Youtube video with human interaction, or you have a egocentric video, those video with more diversity, but probably more gap between data and robot. 
+[10:11.710,10:20.770,4]  Now, those data become more important now, so I feel like in the long run, clearly, diversity will be more and more important than quality. 
+[10:20.770,10:30.040,4]  So I feel we probably more on the side of to scaling up the Internet video or scaling up the egocentric Yeah. 
+[10:30.400,10:35.140,1]  That's cool. I I love. We already have like kind of a slight difference between the diversity and. 
+[10:33.620,10:39.110,2]  Yeah, I mean, I I actually sort of agree with what the guys at Skilled are doing. 
+[10:39.110,11:9.710,2]  I think this pre training is a lot more interesting of a concept this year than it was last year for physical A and this idea of separating the vision prior from the actual like fine grain actions you're using for deployment has become more and more interesting, right? Dina is also a pretty famous proponent of this concept where you train a large backbone on sloppy data, the actions are crap, but through it the model, the model is able to learn a lot of semantics about what the world looks like and then you hope to be able to not have to say cover every task or every lighting condition during mid and post training when you actually roll out. 
+[11:9.710,11:29.720,2]  I think it's a good idea, and honestly, I think it's the purpose of the backbone is to be able to grant robustness and reduce the amount of mid training data you have to do, otherwise you're just otherwise you just use Act for everything If you didn't care about things like changing backgrounds, changing lighting conditions, but Act is too small and really it makes sense to. 
+[11:30.200,11:33.170,1]  Yeah, and we'll get to training a model side in a bit, but I know how. 
+[11:33.170,11:39.380,1]  It also has some really great insights. Yeah, what are your thoughts on the data aspect as you're working on tactile hands?。
+[11:39.500,11:55.750,3]  So my research is really focuses on using how to enable dexterous hand to do different things, and I think when we consider research topics or some task we want to do, we usually also consider from the what kind of capability we want to build into these models. 
+[11:56.090,12:11.090,3]  I think in the field, people have reached an agreement that we need to utilize or leverage different kind of resources, different kind of source of data, they might have different qualities, but their price also be different. 
+[12:11.090,12:19.550,3]  So for example, if we want to doing the pre training, we want to build the capability of general understanding, maybe the physics and semantics into the model. 
+[12:19.550,12:27.140,3]  And in this case, we would leverage a large amount of diverse data either using Word models or some general, just action prediction, pre training to get that. 
+[12:27.400,12:34.530,3]  And gradually, after the model acquires these kind of knowledges, we then need them to have very precise interactions. 
+[12:34.570,12:39.250,3]  I think in this case, we inevitably need some real world interactions. 
+[12:39.250,12:51.010,3]  So these interactions not only means you need to collect the real robot data, but you also very likely to need additional sensing such as tactile sensing we see in the previous keynote. 
+[12:51.010,13:0.670,3]  So these sensing again, this may not exist in large scale, but after you acquire the general knowledge from the large scale data. 
+[13:0.670,13:11.710,3]  And on top of that, if you add a small amount of these multi sensory signals, then I think the model is capable enough to infer the relationship between your new modalities and the previous visual modalities. 
+[13:11.710,13:24.340,3]  So I think this is usually how we build this pyramid of from the data set and then we can see the robot skills will become more and more fine grained as we build into more fine grained data. 
+[13:25.240,13:34.030,1]  Yeah, that's cool. We've mentioned model a lot already, so I do want to talk about it because they are the things that consume our train on the data. 
+[13:34.030,13:39.190,1]  So in terms of modeling Jiachen, I want to start with you because I know Skilled has a lot of great work on that side. 
+[13:39.190,13:52.350,1]  We also just mentioned Dina and that it seems like one school of thought this summer is world action models like Dream Zero and that side, the other is companies that focus a bit more on in context, learning skilled and generalist. 
+[13:52.570,14:11.320,1]  It seems like World Model also used videos to help robotics scale better, and I know in your work you guys also use video in a different way, so can you break it down for us a little bit? What is in context learning world action model versus that which one do you think which approach will scale better in the end?。
+[14:11.620,14:14.620,4]  You asked me for a heartache, so here's my first heartache. 
+[14:13.640,14:15.320,1]  Yeah, let's do some hot takes. Yeah for sure. 
+[14:15.560,14:20.720,4]  I don't think Word Action model works. I'm pretty biased on this part. Okay, I'm a. 
+[14:19.820,14:22.040,1]  Yeah, And also, could you share why as well? Yeah. 
+[14:21.700,14:23.680,4]  Okay, yeah, yeah. Of course, I will share why. 
+[14:22.880,14:24.140,1]  Of course, yeah for sure. 
+[14:23.940,15:0.690,4]  So let me start with Vla Vla is kind of model, you give it a prompt, usually a simple instruction, you just say grab the water and then you give some observation, then you try to predict the action, so this is just Vla and for in context learning you basically give a prompt, also really a text prompt, also really simple instructions, but then you give some more complex video, prompt it could be a human demo or could be a robot demo or could be what the robot have done in the past minute or two like a retrying data or whatever. 
+[15:0.690,15:20.150,4]  So you give a demo and then you give the observation, you try to predict the action so the model try to instead of using the knowledge from the weight during the training through the training you actually try to predict the action mostly based on the context, what the information in the context, so this is why it's called in context learning. 
+[15:20.190,15:23.400,4]  So then you get the word action model, word action model really. 
+[15:23.760,15:40.470,4]  In the current frame like Dream Zero, all those models you get your prompt, you get your observation, then you try to generate some tokens, which is future videos or future images, and then condition On this generate visual tokens. 
+[15:40.470,15:47.630,4]  You try to predict the action, so really one is just adding more test time compute when you do the inference time. 
+[15:47.850,15:50.640,4]  Why I don't think one works, is this?。
+[15:51.000,16:12.750,4]  When like still start from Vla, what's wrong with Vla is like it doesn't generalize well, so if you ever train Vla, you find not only doesn't generalize to the new task, even for some old task already, you have some data in your data set, but you don't have enough quality quantity, they won't even do those tasks. 
+[16:12.750,16:16.070,4]  And why it doesn't generalize well. 
+[16:16.170,16:26.130,4]  There's multiple idea why it doesn't generalize well and one idea, I think at least we think it's a key issue is this particular question is underspecified. 
+[16:26.130,16:35.550,4]  So if you think you say grab the water, there's like for each human you probably have ten to 20 different way to grab the water. 
+[16:35.550,16:49.380,4]  It's really hard for a model to figure out which way in the data set they actually grab the water, so what the model, instead of doing, is just memorize the small details in the observation and try to overfit to it. 
+[16:49.740,16:58.550,4]  That's why exactly why Icl solve this problem by giving a really dense instruction then this. 
+[16:58.650,17:4.110,4]  This problem instead of becoming you give a much stronger prompt. 
+[17:4.110,17:11.880,4]  When you give a stronger prompt, you end up solving this underspecified issue because you fully specified how the robot should act. 
+[17:12.200,17:34.810,4]  However, for word action model, on the surface, it seems to solve the problem because you generate the video, what a future video is based on observation and the future video, you could generate the action perfectly, so that's that's fully specified, but again, you will have the issue from from a simple prompt to the future video. 
+[17:35.150,18:2.150,4]  This is still under specified if you're familiar with all the word model, not the word action model, but the word model or Video gen image gen work, they actually have the exactly the same issue, so what they are doing is they doing some prompt expansion, so you get a simple prompt and you explain it to such detailed description of what happened in the image or video then you generate video so I don't think Word action model solve this under specified issue. 
+[18:2.150,18:12.140,4]  I don't think it's gonna scale, so what is gonna scale is you give it much detailed information so the model could learn, that's why I think why. 
+[18:12.200,18:12.620,4]  Doesn't work. 
+[18:12.840,18:17.010,1]  Yeah, that's that's really cool. Well I I actually had a question for how earlier but I I, 
+[18:17.010,18:21.840,1]  I know Billy, you're nodding like a lot and then do you have like, yeah, I. I was wondering if you have a follow up on this?。
+[18:21.020,18:27.130,2]  I have a similar bitter hatred of a world of world action models, but for a different reason. 
+[18:27.290,18:49.490,2]  If you've ever tried to actually like commercially do inference on a video generator or an image generator, it is quite expensive, right? If you? If you look at the Api costs, it's something like one cent per frame for images, 2030 cents for every 10s of video, and having to generate all of that in real time alongside the inference alongside running a robot quickly becomes cost prohibitive, I would argue. 
+[18:49.490,19:20.960,2]  I think even in the Us, the cost of the compute for inferencing one of the like, whatever flux three action which generates four resolution videos alongside the actions just straight up the compute costs more than a human doing the same task right now, so there's a lot of practical issues besides the architectural issues, I would also argue that actions are a form of very, very compressed video that are being diffused out through the action expert, so making the action expert generate whole frames instead of action representations, it doesn't really solve any of your problems like maybe accuracy gets a little. 
+[19:21.020,19:32.210,2]  Better, but fundamentally, you're still dealing with the sort of chaos that is a diffusion model where, as was said earlier, the prompt is merely a suggestion, and what actually comes out is up to the model's hopes and dreams. 
+[19:32.210,19:36.110,2]  And clearly, we all would like better controllability in robotics models. 
+[19:36.110,19:38.510,2]  That's one of the big problems right now. 
+[19:38.510,19:44.630,2]  The prompt is something like pick up red object and move it to bin, and if there's two bins, it's unclear what happens next. 
+[19:44.630,19:52.640,2]  Certainly it won't understand, left, and right, right? So I think all of these things are real usability issues, and being able to build systems that solve those is really important. 
+[19:52.640,19:53.220,1]  Yeah. 
+[19:53.220,20:2.340,1]  Yeah, that's great and and Chris Max has a great block on robot safety is no, robots are safe and I recommend folks give that a read as well. Yeah, come to you, yeah. 
+[20:2.400,20:4.740,3]  I actually have a question for Jia Chen. Sorry. 
+[20:4.280,20:6.680,1]  For sure, for sure, I know you're eager. Yeah, let's do it. Yeah. 
+[20:5.960,20:12.920,3]  Yeah, yeah. Firstly, I definitely agree that you should have more detailed prompting the language, such as in context learning. 
+[20:12.980,20:13.280,4]  Yeah. 
+[20:13.400,20:20.390,3]  I also didn't do Word action model, so there's no conflict of interest, but I'm I'm really interested. 
+[20:20.390,20:42.620,3]  So do you think the problem of Word action model is that it does not have enough context or is the form of jointly predicting actions and the videos that makes it not scale? So if you say the key of scale is to have in context learning, but it seems the model itself can also be a word action model as long as we give it enough context. 
+[20:43.440,20:47.550,4]  I mean, yeah, it's not a mutual exclusive, so it's definitely you could do. 
+[20:47.550,21:12.530,4]  You could do in context learning, and then you add some test time compute to make it generate, make it plan what going to happened after, but I feel in general it probably doesn't help because you just use more compute on to compute the same thing, it's more costly and you you still need to go back heavily, rely on the prompt. 
+[21:12.870,21:19.050,4]  Yeah, I don't think, predict the action and image at the same time it's an issue. 
+[21:19.050,21:36.650,4]  The issue really is the prompting because like I want to add one thing like because even now for people who do world model video, they didn't solve how we could do a better prompting to generate really reliable action, really reliable physics simulation. 
+[21:36.870,21:40.350,4]  I don't think people who doing world action model could solve that either. 
+[21:40.350,21:42.540,4]  Yeah, because it's quite non trivial, Yeah. 
+[21:43.040,21:43.700,3]  Ok. 
+[21:43.440,21:51.510,1]  Thank you, do you have more questions? I was like for future moderators, just outsource your questions to the panelists that will make our jobs easier, too. 
+[21:51.510,21:59.040,1]  But I think it's a great question, though. Yeah, like the discussion of whether like role models, actually, what what are the benefits that it actually brings, right?。
+[21:59.160,22:2.070,4]  Just sorry. I say Word action model doesn't work. 
+[22:2.070,22:7.620,4]  Word model may work, but it's not a it's a completely different thing if you think about it. 
+[22:7.660,22:25.890,1]  Yeah, I guess one last follow up on this is it seems like the benefit of that is having some sort of physical information encoded in the videos themselves, though, right? Because that help us take advantage of all the vast you know data that we have on the Internet because they can teach us a little bit about physical properties. 
+[22:26.050,22:30.670,1]  So, yeah, what are your, what are your thoughts on that? I guess, for either how or J. 
+[22:30.670,22:37.480,1]  Chen World action model also include those data? So it's helpful in terms of scaling the robotics better in the future. 
+[22:38.560,22:54.510,3]  Well, I guess maybe we so I think we do need some form of prediction, So given a long sequence of other videos or other modalities, we need to have this ability to predict what will happen in the future given our actions. 
+[22:55.030,22:57.250,3]  But I guess what, maybe, Jiachen said. 
+[22:57.250,23:8.260,3]  The non practical thing here is the like you spend too much compute on generating the pixels, but maybe we want something other than that, maybe intermediate latent representations. 
+[23:8.620,23:9.040,0]  对啊。 
+[23:8.800,23:9.040,3]  对啊。 
+[23:9.740,23:13.850,1]  But which still encodes the physical properties that can help exactly. 
+[23:13.850,23:31.870,1]  So getting to that point, I think I've personally always wondered something that videos don't always contain is the underlying physics, right? Because when we think about it when we open a heavier door versus a lighter weight door, or we pick up a you know a cup of water with water in it or without. 
+[23:32.330,23:41.390,1]  From the video perspective, it might look very similar, but it's actually the actions behind it are different, so that's where the forces and tactile come in. 
+[23:41.390,23:51.740,1]  How do I know you have a lot of work in that area? Can you share a little bit more? What are the bottlenecks that you work that you have worked through in the past couple of years? And yeah, what's what's something that you're most proud of recently?。
+[23:52.260,23:57.210,3]  Yeah, I think talking about that, maybe in the context of human data collection. 
+[23:57.210,24:19.410,3]  So nowadays, you probably see that people wearing a egocentric cameras on their hat, and then they doing data collection with their bare hands and that data can you can sell millions of data to different companies? And I think one of the major problem with that data is you do not have force informations, so there is a subtle difference of whether you want to use force informations in pre training and post training. 
+[24:19.410,24:23.750,3]  But I do believe that at some stage of your training, you do need this kind of data. 
+[24:24.030,24:30.000,3]  And the reason is that if you think about you want to doing some fine grained manipulations. 
+[24:30.540,24:40.710,3]  And then usually what happens is that the objects you are interested in, for example, you want to assemble some furnitures or assemble some, some just a Cpu board. 
+[24:40.710,24:46.710,3]  That's a that's one extreme example that many of the tiny screws are just within your hand. 
+[24:46.710,24:54.870,3]  It cannot be observed from your egocentric cameras, so that's intrinsically not observable, and there are also like difference, as Jun Wu said. 
+[24:54.870,25:1.830,3]  So when you so for many of the tasks, the amount of force you applied really matters. 
+[25:1.830,25:14.330,3]  For example, if, if again, if you consider turning the screws, you need to apply the right amount of force when you're doing that instead of well, but that is not very clearly observed during your vision information. 
+[25:14.850,25:27.600,3]  So I think one of my past projects is is is is a very cute idea that you just develop a glove with tactile sensors and then you collect this data using this, this tactile glove. 
+[25:28.360,25:45.390,3]  And then the nice thing is that you can put the same glove onto a onto a robot hand because the robot and the human wear the same glove, the visual appearance is the same, they also use the same sensors and they can transfer better, but that's a kind of small scale research study in the post training stage. 
+[25:45.610,26:0.450,3]  But in the future, if we see that we have very great technical sensors, very affordable and robust sensors, it's also possible to imagine we can collect millions of hours data of that and to incorporate into our pre training data set. 
+[26:0.790,26:5.860,3]  Yeah, I think that's a very that's one of the very promising direction I currently focus on. 
+[26:6.560,26:11.170,1]  That's cool. Yeah, tactile data in pre training that is definitely a future direction. 
+[26:11.270,26:17.590,1]  Billy, maybe you're one of the companies that has sold millions dollars worth of data to other of your clients. 
+[26:17.930,26:23.360,1]  What are your thoughts on dexterous manipulation and the role that tactile data play in it?。
+[26:23.640,26:40.050,2]  On the sort of commercial side of things we see a lot of interest in tactile data from researchers and like smaller projects by and large, the larger projects are still they're still sort of lagging behind the frontier of research, I would say, and more focused on taking what is tried and tested and true and trying to roll it out. 
+[26:40.050,27:10.670,2]  You sort of see a bifurcation this year where the guys that have already spent a bunch of money on physical Ai are trying to take that, take those investments and put them in the real world And to do that, you really want to take something that you know how to control, you understand well and roll it out in a reliable product, certainly from university research labs, more frontier research efforts at these larger companies, we see more interest in tactile data, and I think one of the biggest issues we see with tactile like sort of standardizing tactile data and getting it out in the wild isn't necessarily the cost of the sensors or reliability. 
+[27:10.710,27:13.590,2]  It's really there's too many choices right now. 
+[27:13.590,27:23.580,2]  So you risk vendor lock in into a vendor which like quite frankly, none of the vendors of like dexterous hands or tactile sensors could be called large established companies right now. Maybe they're big. 
+[27:23.640,27:29.730,2]  Startups, maybe they're maybe they're like really big pre Ipo, but the fact remains the supply chain is fickle. 
+[27:29.730,27:43.970,2]  And if the like investment wins change, or the strategy changes, you could see the sensor you built your model on go out of business, and it's it's it's really difficult to to swap that like your cross tactile sensor transfer is not something that anyone's thought about. 
+[27:44.310,27:49.710,2]  So as a result, and plus, there's in the Us, there's a lot of like supply chain risks due to upcoming regulations. 
+[27:49.710,27:56.030,2]  I think a lot of people are aware that there will be significant regulations on where you can source your robotic parts from later this year. 
+[27:56.370,28:0.300,2]  I think because of all this, there is a bit of hesitation in, actually. 
+[28:0.580,28:11.230,2]  Adopting these things at scale, the nice thing about a1d sensorless gripper is that it's a highly fungible device and you can easily swap it with one from a third party vendor and it'll probably be fine. 
+[28:11.230,28:13.870,2]  You can't really do that with tactile hands. 
+[28:13.870,28:18.370,2]  They're all slightly different, but I do think it's a really interesting topic, and I think 2027, 
+[28:18.370,28:23.170,2]  we're going to see a lot more from the commercial frontier labs doing tactile. 
+[28:23.170,28:50.910,2]  I think the first milestone is to show that tactile sensors improve model performance measurably for a task which isn't like obviously requires tactile sensors like no, you cannot tell me that the success rate of picking roses off of Bush was 0% before you added the four sensors and rose to like 30% because obviously you need that, but taking like an ordinary ordinary task like manipulating fasteners or opening jars and showing that the tactile sensors make the performance better. 
+[28:51.130,28:54.040,2]  I think we'll go a long ways into driving adoption for these things. 
+[28:54.660,28:58.410,1]  Yeah, that's an interesting take jiachen for the S One demos. 
+[28:58.410,29:20.340,1]  It seems like it doesn't really specifically mention tactile modality, but the videos did show the robot holding pans and woks and do even tasks like flipping pancakes, so does some of the in context learning work? Does that help us like do we have less need to record these tactile data, or what are your thoughts with the work on in context learning?。
+[29:20.140,29:37.830,4]  No, I think almost everyone like who work at Robotics want to incorporate tactile, because it's obviously like that's one of the most information dense, and I don't think it's a contradictory in context learning. 
+[29:37.870,29:45.750,4]  Sometimes you may not have to use tactile, but use it, give it much better performance and much easier to learn. 
+[29:45.910,29:49.750,4]  I feel although everyone want to use it is still the the issues. 
+[29:49.750,29:55.360,4]  There are not enough data to to use it, and it seems like all the. 
+[29:55.660,30:12.370,4]  Technology about textiles is not converging, so yeah, there's a like people are really hesitating to really deciding what kind of textile sensors they want to use because they afraid later that might change and all the data you collect may not be useful. 
+[30:12.370,30:19.000,4]  So I feel people definitely want to use it, but it's still not sure what's the best way to start. Yeah. 
+[30:19.560,30:25.590,1]  Yeah, that's very interesting. Well, we've talked about data and model and dexterous manipulation and tactile. 
+[30:25.590,30:33.450,1]  So after these three big sections, I was wondering to if we can tie all these together into like scaling discussions. 
+[30:33.450,30:55.590,1]  So maybe the following three questions are more open ended, and and maybe in a more rapid fire fashion, but I think the first big topic, or the buzzword of the summer, I think it's agentic robotics people all talk about it's a big paradigm shift, right? Maybe we finally can get away from these end to end black box that we really don't have no control over. 
+[30:55.590,31:2.640,1]  We don't know how safe they are. Yeah, just I was wondering maybe one by one, What are your thoughts on agentic robotics? And yeah, what are your thoughts?。
+[31:2.800,31:25.750,2]  Have you ever seen Claude try to drive a robot, it's really bad in practice this is one of those situations where like academic success rate, the number of times you like drop the ball in the box or whatever is very high because after a lot of retries you eventually figure it out, but in practice if you watch it happen, it takes like several minutes and several cents for it to run run enough inference to complete the task. 
+[31:25.750,31:36.790,2]  Currently, the cost of using Gpt Six Astra to operate a robot is significantly more than like hiring a Phd to complete your manufacturing task because you know Gpt Six Astra probably has 15 trillion parameters and runs on a server that consumes a measurable fraction of a megawatt. 
+[31:36.790,31:41.430,2]  I will say though the idea of generating the actions in the same output space as the prompt input space is really interesting. 
+[31:41.470,32:2.740,2]  I would say one of the big advantages of language models is that because the conditioning and the outputs are in the same space they can, you can self reflect, control them, they can look at their past outputs and use that to condition the future outputs and you can train them to do this right through. 
+[32:2.800,32:6.610,2]  Reinforcement, learning, the diffusion based systems that generate latent actions are much worse in this aspect. 
+[32:6.610,32:9.610,2]  The actions live in a completely different space at best. 
+[32:9.610,32:18.370,2]  You can like put them back as text into the language backbone, but it's unclear that that produces good performance, and I think in 2026, 
+[32:18.370,32:22.510,2]  we're all used to being being able to see like my agent didn't complete the job better. 
+[32:22.510,32:25.530,2]  Well, let me go complain to it and have it do a better job. 
+[32:25.570,32:30.430,2]  You cannot do that for current robotics models, you just keep on re prompting until the answer is right. 
+[32:30.430,32:34.390,2]  If you've ever used an image generator, right, it's the same game. 
+[32:34.390,32:46.510,2]  When you go use like the Gpt Interactive Image generator, it's not that the diffusion head is thinking, it's that the language model thinks about what to send, what new prompt to send the diffusion to the diffusion head. 
+[32:46.510,32:54.340,2]  And maybe that's how robotics will pan out, that you're going to have some sort of large agent do the subprompting in order to generate the physical actions. 
+[32:54.620,32:57.890,2]  And the actual action generator is a lot more limited. 
+[32:57.890,33:0.430,2]  And maybe that'll give us the observability we want. 
+[33:0.770,33:7.790,2]  Quite frankly, like all of the interesting long horizon demos you see today, have some sort of Llm running in the background to sort of plan these things out. 
+[33:7.790,33:11.780,2]  It's not that the action generator and generates like 10min of actions. 
+[33:12.400,33:19.590,1]  Yeah, that's an interesting point. By the way, I think I know why we still have Jerry working on the piano robot rather than a Gpt six model. 
+[33:19.750,33:22.240,1]  Maybe it's a good point on the cost difference. 
+[33:21.780,33:23.160,2]  Ten ten cents per key. 
+[33:23.300,33:26.900,1]  Yeah, maybe yeah. I mean, I'm moving on to how to. Yeah, thoughts on that. 
+[33:27.040,33:41.670,3]  Yeah, I I agree that the agentic robotics current paradigm is very, very slow, so you pick up something, it may take 2min, and it's very expensive, expensive in terms of that, you need to make multiple Api calls. 
+[33:41.710,33:46.930,3]  But I do think it's very amazing in terms of some other capabilities. 
+[33:46.930,33:57.790,3]  If you think about so many of the many of the colleagues building robotics foundation models so they are they are focuses on, for example, the memory capabilities and also the reasoning capabilities. 
+[33:57.790,34:4.830,3]  And they seems to be very already built in when you use the agent to plan for your robot. 
+[34:5.110,34:11.560,3]  So I think that is one of the one of the major achievements that I think or the major advantage of using agentics. 
+[34:12.020,34:39.170,3]  And I think maybe currently the the major bottleneck of using agents plus robots is sometimes I mean most of the times your low level control is still not good enough for more complicated robots in the sense that even if your agent can tell you okay, if you, if you pick up this thing doing certain kind of motions, then you can finish the task, but the robot is not able to do that, it's not able to follow that instruction. 
+[34:39.170,34:54.140,3]  I think there are lots of tremendous works to be done in that area, but I do think on the higher level memorizations or reasoning part, this is really doing an amazing job that I didn't expect it. Maybe one year ago. 
+[34:55.000,34:56.260,1]  That's cool, Jason. 
+[34:57.120,35:1.650,4]  Yeah, I I think this agentic robotics thing is really I. 
+[35:1.650,35:16.250,4]  I feel it's a wake up call for a lot of people who doing robotics is, I say, probably 99% of the startups, the research lab, we realize they must incorporate Lm into their current models. 
+[35:16.410,35:55.860,4]  There's no other choice because like because those Lm have such good vision capability that we cannot imagine, like for all the original models, because in the like, like even for the if you think about those all the robot models, even you have the best, like infinite capital, you can purchase all the egocentric video of the world you probably only cover like 20% or 30% scenario in the world, so you must use internet data to help you to cover the rest 70 or 80% since those Lms already trained on Internet scale of data. 
+[35:56.260,36:7.170,4]  There's no reason for the robots to actually to like retrain the robot model on those Internet you can just use the capability already have have in the Lms. 
+[36:7.510,36:13.600,4]  Yeah, I think it's a wake up call again. It's like everyone realized we have to use Lm in our models, Yeah. 
+[36:12.680,36:24.860,1]  Yeah, makes sense, make things more more efficient. But does that mean like the pure robot learning companies will go go out of business Or like, do people still want to do end to end learning or do they want to shift more to the agentic side?。
+[36:25.000,36:31.090,4]  I would say people will incorporate Lms, but it's really hard to know what's the right way to do it. 
+[36:31.090,36:46.810,4]  So there's still a lot of research going on what, whether you have a bad level or you have a like you, you just make the upper model more efficient or you build the harness around it like there's not sure how to do it. 
+[36:46.810,36:57.100,4]  Also, for like for robotic, the value capture is like really complex, so I don't think those Lm model will have too much interest to really hire a thousand people who. 
+[36:57.540,36:59.990,4]  Do a forward deployment in the factory or whatever. 
+[37:0.270,37:18.630,4]  So like I feel like a lot of know how for model like the technology for models, I think for most of the startup now they have the equal starting point, more like because the Lms but other know how for deployment, for how to use your data better. 
+[37:18.630,37:24.960,4]  What's the kind of data works so they those are like still the core strengths of the robot startups or robot company. 
+[37:25.060,37:33.670,1]  For sure, one more quick question on on scaling side, I know a lot of folks are interested about cross embodiment and cross robot transfers in an upcoming interview. 
+[37:33.670,37:47.170,1]  Hopefully some of you will see soon there's another opinion that it's actually we can't scale to other, for if we only have one single brain because nature, because of evolution, we only control our body. 
+[37:47.170,37:50.410,1]  And for animals, their brains only control their bodies. 
+[37:50.410,37:58.110,1]  But it seems like companies like Scaled and some other companies are doing one brain on multiple bodies and to help things scale better. 
+[37:58.270,38:1.840,1]  What are your thoughts on that? We can start with Josh and come back this way. 
+[38:1.400,38:4.190,4]  Okay, yeah, I mean, I'm obvious biased. 
+[38:4.190,38:14.690,4]  I definitely believe this one. Brain story like I have this human brain, I can operate the humanoid, I can operate by menu, I can operate a robot dog, I can even operate a drone. 
+[38:14.690,38:26.900,4]  I can operate all kinds of robots without, like we're using the same brain, so if I can do it, I don't think like the artificial brain cannot do it. 
+[38:21.140,38:21.860,1]  不啊。 
+[38:27.080,38:28.040,1]  I see so. 
+[38:27.300,38:32.160,4]  So there's I like there's absolutely no reason why. 
+[38:32.280,38:38.280,1]  I see, I see you're saying we're using some other tools to control these other bodies, but we're still using our brain eventually. 
+[38:32.460,38:33.780,4]  Like yeah, so. 
+[38:36.500,38:36.800,4]  Yeah. 
+[38:38.660,38:42.110,4]  Yeah, I mean your brain is so good you just give it the interface. 
+[38:42.110,38:46.610,4]  Like let's say I build the best artificial brain then for whatever robot I want. 
+[38:46.610,38:53.600,4]  I just give them. Gave him the interface and it was just able to do it just like how the human brain could control all kind of robots. 
+[38:53.760,38:54.360,1]  Cool. Thank you. 
+[38:54.140,38:54.380,4]  Yeah. 
+[38:54.840,38:56.970,3]  In your last sentence, you talk about the interface. 
+[38:56.970,39:2.370,3]  I agree that we should have some good interface so that we can do cross embodiment learning. 
+[39:2.370,39:21.030,3]  So for example, we just control our body, but when we play video games, we can control different animation characters to do things, but one important thing is that when we control that we always control in an abstract level, so we go forward backward, and then doing attack stop. 
+[39:21.030,39:28.670,3]  So it's kind of not controlling each of the joints, each of the robot joints, but also on some abstracted concept. 
+[39:29.070,39:51.420,3]  So if in the future or maybe in the coming years, we have some shared interface between different robots, humanoid mobile robots or as you said, maybe drones, then in this case, I definitely believe if you have a model capable enough, we can have the same perception, reasoning, and then finally. 
+[39:51.760,39:57.370,3]  Coming up some control laws to control over these interfaces? Yeah, I think that's a that's very promising. 
+[39:57.370,40:3.850,3]  What remains uncertain is about whether how low level you want the control interface be. 
+[40:3.850,40:9.400,3]  Maybe you do not want to control each actuators just using one model. 
+[40:10.020,40:31.290,2]  So I think that the vision prior that the Vla or Vlm or whatever learns is a very powerful vision prior and is basically embodiment agnostic, right? If you think about understanding the world, no matter what tool you're using to interact with it, you know a bottle's a bottle, a bottle cap is a bottle cap, and you like vaguely know what actions you need to generate, then the actual embodiment. 
+[40:31.290,40:33.990,2]  Specific mid training, fine tuning or whatever is really an engineering choice. 
+[40:33.990,40:40.170,2]  Certainly, if you fit down to one or two embodiments, you can get better performance with a smaller model, and maybe that's what you want. 
+[40:40.170,40:54.530,2]  But maybe if you're a like a posted inference provider, you would like a universal backbone that operates multiple robots because that doesn't mean that means you don't need to balance the number of deployments you need per model checkpoint, but I think the real answer is we need fewer different types of embodiment. 
+[40:54.810,41:9.960,2]  We saw this problem last year where there was an unreasonable explosion of six off quasi direct drive arms, and it was very challenging to make a decision on what embodiment to focus on this year, thanks to like Yam and a couple of other embodiments, the answer is much clearer, and that's making scaling as a. 
+[41:10.020,41:16.530,2]  Sort of industry and as a community as a whole, much easier because it means we can share checkpoints, share data across different projects. 
+[41:16.530,41:34.350,2]  I think for the newer shapes, like dexterous hands or wheeled humanoids, we're going to see a similar collapse as some of the smaller vendors either merge into the larger ones or disappear, leaving a few well established, reasonably priced embodiments, and I think that will make things a lot easier for just for reference. 
+[41:34.350,41:43.710,2]  Last year, I think there were over 250 hardware vendors across the bimanual manipulator and Qdd arm space, and it is really hard to scale operations to cover all of these. 
+[41:43.710,41:46.680,2]  This year, it's much easier. 
+[41:47.280,41:50.130,1]  I see well, we are out of time. 
+[41:50.130,42:1.430,1]  For my last question, I was gonna ask, do we already have consensus on scaling the scaling moment arriving in robotics, but just from all these different takes today, I think we're well on our way. 
+[42:1.710,42:11.490,1]  We have still a lot of great insights and discussions, and yeah, today, we look at this from data perspective, model and dexterity, and we also tie back to scaling at the end. 
+[42:11.490,42:15.480,1]  I hope you guys enjoyed the insights and let's give it up for our panelists again. Thank you. 

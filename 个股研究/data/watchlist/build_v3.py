@@ -101,7 +101,7 @@ def main():
     snap = parse_snapshot()
     mapping = json.loads((HERE / "mapping.json").read_text(encoding="utf-8"))
     hist3 = json.loads((HERE / "history_3d.json").read_text(encoding="utf-8"))
-    margin = json.loads((HERE / "margin_1224.json").read_text(encoding="utf-8"))
+    margin = json.loads((HERE / "margin_1225.json").read_text(encoding="utf-8"))
     idxdata = json.loads((HERE / "indices.json").read_text(encoding="utf-8"))
     lhb = json.loads((HERE / "lhb_1225.json").read_text(encoding="utf-8"))["data"]
     feat_all = json.loads((HERE / "stock_features.json").read_text(encoding="utf-8"))
@@ -154,14 +154,14 @@ def main():
         s["tflag"] = bool((s["cum3"] is not None and abs(s["cum3"]) > 20) or (s["amp3"] is not None and s["amp3"] > 30))
         # 融资
         m = margin.get(code, {})
-        amt24 = next((r["amt"] for r in s["hist"] if r["date"] == "2026-12-24"), None)
+        amt24 = next((r["amt"] for r in s["hist"] if r["date"] == "2026-12-25"), None)
         net_yi = (m["buy"] - m["repay"]) if m.get("buy") is not None else None
         s["margin"] = dict(has=net_yi is not None,
                            net=round(net_yi * 10000, 0) if net_yi is not None else None,
                            ratio=round(net_yi / amt24 * 100, 2) if (net_yi is not None and amt24) else None,
                            balance=m.get("balance"),
                            balRatio=round(m["balance"] / m["fcap"] * 100, 2) if (m.get("balance") and m.get("fcap")) else None,
-                           amt24=amt24, date="2026-12-24")
+                           amt24=amt24, date="2026-12-25")
         stocks.append(s)
 
     def gstat(key):
@@ -207,7 +207,7 @@ def main():
     msum = dict(n=len(stocks), has=len(has_m), missing=len(stocks) - len(has_m),
                 net_total_yi=round(sum(s["margin"]["net"] for s in has_m) / 10000, 2),
                 buyers=sum(1 for s in has_m if s["margin"]["net"] > 0),
-                sellers=sum(1 for s in has_m if s["margin"]["net"] < 0), date="2026-12-24")
+                sellers=sum(1 for s in has_m if s["margin"]["net"] < 0), date="2026-12-25")
 
     codes = set(snap)
     matched = {it["ticker"]: it for it in lhb["stock_items"] if it["ticker"] in codes}

@@ -1,0 +1,236 @@
+{
+ "loaderData": {
+  "video_layout": null,
+  "video_(id)/page": {
+   "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+   "isSpider": false,
+   "webId": "7723923932843279907",
+   "query": {},
+   "renderInSSR": 1,
+   "lastPath": "7722046924278353179",
+   "appName": "safari",
+   "host": "www.iesdouyin.com",
+   "isNotSupportWebp": false,
+   "commonContext": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "isSpider": false,
+    "webId": "7723923932843279907",
+    "query": {},
+    "renderInSSR": 1,
+    "lastPath": "7722046924278353179",
+    "appName": "safari",
+    "host": "www.iesdouyin.com",
+    "isNotSupportWebp": false
+   },
+   "isAiDouyinOpt": "",
+   "videoInfoRes": {
+    "extra": {
+     "logid": "202612271809537BA6767894F0A11494D3",
+     "now": 1798366194160
+    },
+    "filter_list": [],
+    "is_oversea": 0,
+    "item_list": [
+     {
+      "aweme_id": "7722046924278353179",
+      "desc": "钱都去哪儿了？ 本期带来纯原对于市场供给端与需求端的拆解，希望能对您带来一些帮助~#股市 #A股 #真财实学计划 #燃起来了大国重器 #市场",
+      "create_time": 1797929160,
+      "author": {
+       "short_id": "84167413541",
+       "nickname": "纯原.FUND",
+       "signature": "☸️ 纯原基金创始人  基金经理\n☸️ 根据日常投研工作，摸索着做视频\n☸️ 每周二更新，实在没精力直播🙏",
+       "avatar_thumb": {
+        "uri": "100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi",
+        "url_list": [
+         "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062"
+        ],
+        "width": 720,
+        "height": 720
+       },
+       "avatar_medium": {
+        "uri": "100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi",
+        "url_list": [
+         "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062"
+        ],
+        "width": 720,
+        "height": 720
+       },
+       "follow_status": 0,
+       "aweme_count": 89,
+       "following_count": 0,
+       "favoriting_count": 0,
+       "unique_id": "84167413541",
+       "mplatform_followers_count": 0,
+       "followers_detail": null,
+       "platform_sync_info": null,
+       "geofencing": null,
+       "policy_version": null,
+       "sec_uid": "MS4wLjABAAAAZH15vdP-pl6l9tmrp_VRsXT8k9PIKrnbZWq-jyI8ZIw",
+       "type_label": null,
+       "card_entries": null,
+       "mix_info": null
+      },
+      "music": {
+       "mid": "7722046962849155859",
+       "title": "@纯原.FUND创作的原声一纯原.FUND",
+       "author": "纯原.FUND",
+       "cover_hd": {
+        "uri": "1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi",
+        "url_list": [
+         "https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p11.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p26.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062"
+        ],
+        "width": 720,
+        "height": 720
+       },
+       "cover_large": {
+        "uri": "1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi",
+        "url_list": [
+         "https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p11.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p26.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062"
+        ],
+        "width": 720,
+        "height": 720
+       },
+       "cover_medium": {
+        "uri": "720x720/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi",
+        "url_list": [
+         "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062",
+         "https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi.jpeg?from=327834062"
+        ],
+        "width": 720,
+        "height": 720
+       },
+       "cover_thumb": {
+        "uri": "168x168/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi",
+        "url_list": [
+         "https://p11.douyinpic.com/img/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi~c5_168x168.jpeg?from=327834062",
+         "https://p3.douyinpic.com/img/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi~c5_168x168.jpeg?from=327834062",
+         "https://p26.douyinpic.com/img/aweme-avatar/tos-cn-i-0813_o4aAAaUNHIAhwAk3IhP7UfAlbgi2XCBDzEEeAi~c5_168x168.jpeg?from=327834062"
+        ],
+        "width": 720,
+        "height": 720
+       },
+       "duration": 219,
+       "position": null,
+       "status": 1
+      },
+      "cha_list": null,
+      "video": {
+       "play_addr": {
+        "uri": "v0d00fg10000dcl3g7fog65gi7hvsog0",
+        "url_list": [
+         "https://aweme.snssdk.com/aweme/v1/playwm/?video_id=v0d00fg10000dcl3g7fog65gi7hvsog0&ratio=720p&line=0"
+        ]
+       },
+       "cover": {
+        "uri": "tos-cn-i-dy/d7833637b98a456982fcae98dc4b0ac8",
+        "url_list": [
+         "https://p26-sign.douyinpic.com/tos-cn-i-dy/d7833637b98a456982fcae98dc4b0ac8~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1799575200&x-signature=Z8FxTVdHAfkgSiqziiutT3s%2FvaE%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612271809537BA6767894F0A11494D3",
+         "https://p5-sign.douyinpic.com/tos-cn-i-dy/d7833637b98a456982fcae98dc4b0ac8~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1799575200&x-signature=YK%2BcT6vbVKaGVfre6Qj9lzaENEM%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612271809537BA6767894F0A11494D3",
+         "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-dy/d7833637b98a456982fcae98dc4b0ac8~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1799575200&x-signature=doSe6cA6U%2FXKe1yihnpyhiddCnI%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612271809537BA6767894F0A11494D3",
+         "https://p26-sign.douyinpic.com/tos-cn-i-dy/d7833637b98a456982fcae98dc4b0ac8~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&x-expires=1799575200&x-signature=I5uTXZ8k6a4yvWkZRB1GTxjoY04%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612271809537BA6767894F0A11494D3"
+        ],
+        "width": 540,
+        "height": 720
+       },
+       "height": 1080,
+       "width": 1920,
+       "bit_rate": null,
+       "duration": 219104,
+       "big_thumbs": null
+      },
+      "statistics": {
+       "aweme_id": "7722046924278353179",
+       "comment_count": 42,
+       "digg_count": 634,
+       "play_count": 0,
+       "share_count": 214,
+       "collect_count": 423
+      },
+      "text_extra": [
+       {
+        "start": 49,
+        "end": 56,
+        "type": 1,
+        "hashtag_name": "真财实学计划",
+        "hashtag_id": 7626684480376867000
+       },
+       {
+        "start": 57,
+        "end": 66,
+        "type": 1,
+        "hashtag_name": "燃起来了大国重器",
+        "hashtag_id": 7569462588111587000
+       },
+       {
+        "start": 67,
+        "end": 70,
+        "type": 1,
+        "hashtag_name": "市场",
+        "hashtag_id": 1596352790978564
+       }
+      ],
+      "video_labels": null,
+      "aweme_type": 4,
+      "image_infos": null,
+      "risk_infos": {
+       "warn": true,
+       "type": 336,
+       "content": "作者声明：个人观点，仅供参考",
+       "reflow_unplayable": 0
+      },
+      "comment_list": null,
+      "geofencing": null,
+      "video_text": null,
+      "label_top_text": null,
+      "promotions": null,
+      "long_video": null,
+      "images": null,
+      "group_id_str": "7722046924278353179",
+      "chapter_list": null,
+      "interaction_stickers": null,
+      "img_bitrate": null,
+      "chapter_bar_color": null,
+      "common_labels": null
+     }
+    ],
+    "status_code": 0
+   },
+   "itemId": "7722046924278353179",
+   "isVideoOptimize": true,
+   "openDirectGroup": "4",
+   "isVideoStyleOptimize": true,
+   "isButtonOptimize": true,
+   "isAutoOpenApp": true,
+   "darkModeAdaptation": true,
+   "serverToken": "",
+   "abParams": {
+    "reflow_video_page_optimize": "2",
+    "search_video_mark_abtest": "0",
+    "share_page_dark_mode_adaptation": "1",
+    "reflow_page_open_app_optimize": "4",
+    "reflow_page_auto_open_optimize": "1",
+    "reflow_to_featured_app": "1",
+    "select_pool_data": {
+     "use_new_select_scope": 0
+    },
+    "jx_label_display_position_list": [
+     "main",
+     "related_card"
+    ],
+    "reflow_page_615883_optimaze": false,
+    "show_rec_group_list": "0",
+    "is_use_ulink": false
+   }
+  }
+ },
+ "errors": null
+}

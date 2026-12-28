@@ -1,0 +1,1986 @@
+{
+  "count": 30,
+  "has_more": true,
+  "next_end_time": "2026-12-27T02:59:43.811+0800",
+  "success": true,
+  "topics_brief": [
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "300多页 ，难学……",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 332,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T01:56:54.590+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T01:56:54.176+0800",
+          "download_count": 92,
+          "duration": 0,
+          "file_id": "214221452151451",
+          "hash": "32570a6727143a74332fb421080c9bd90c147c90416104a3938726689d097602",
+          "name": "12月25-27日_电话会汇总（317页）.pdf",
+          "size": 7264954,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "300多页 ，难学……",
+      "topic_id": "82258124558111522",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 324,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T01:33:08.564+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T01:33:08.123+0800",
+          "download_count": 36,
+          "duration": 0,
+          "file_id": "584558425824254",
+          "hash": "edd6e8015d5fa971664efb34c4d2df4baafd37aa5e8d4100b237b02439823bf1",
+          "name": "基金数据周报-20261227.xlsx",
+          "size": 7042491,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "14425841225885412",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "【广发机械】专用设备调研更新\n\n#猎奇智能。在手订单饱满，明年光芯片的扩产将带动公司订单继续维持较快增长，TCB键合已经在头部客户验证。\n\n#强一股份。明年国产算力、存储等构成主要拉动因素，产能预计能有翻倍式增长，从Q2开始有一定贡献。\n\n#禾信。量曦相关的并购工作已经完成，公司在稀释制冷机方面竞争力强劲，稳居国内第一梯队，在手订单饱满。",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 335,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:59:19.129+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "【广发机械】专用设备调研更新\n...",
+      "topic_id": "55521854221488414",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 334,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:55:10.942+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T00:53:43.435+0800",
+          "download_count": 26,
+          "duration": 1979,
+          "file_id": "214221452451421",
+          "hash": "650794c28b45e7bf79e127a5059f10baab44a6975ddd6de0fe787bec4424044a",
+          "name": "奇安信20261227.mp3",
+          "size": 8546656,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:53:51.049+0800",
+          "download_count": 21,
+          "duration": 3758,
+          "file_id": "181448124128822",
+          "hash": "b7faa192f58145c2c5682fbbb91fe0e5f6a46a9ab949a4b350f19a03b463d761",
+          "name": "国科天成20261227.mp3",
+          "size": 16047208,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:53:32.391+0800",
+          "download_count": 22,
+          "duration": 1200,
+          "file_id": "584558425428414",
+          "hash": "9ceb0ed99e2b161b55ccc8905c66f4da1162a75b9866b11174bc86147f98b131",
+          "name": "策略-还下蹲蓄力-写在春季躁动前夕-周末刻钟系列（一百四十）20261227.mp3",
+          "size": 3058528,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:53:35.502+0800",
+          "download_count": 20,
+          "duration": 1720,
+          "file_id": "214221452451481",
+          "hash": "9c4ed65a913651f089b5fd8a527ba1263e560a73b5496d9f34ce2fad7a23bccb",
+          "name": "策略-聚焦一刻系列会议第163期：市场在担忧什么？春季行情何时开启？20261227.mp3",
+          "size": 4776880,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:53:35.611+0800",
+          "download_count": 21,
+          "duration": 1765,
+          "file_id": "181448124128142",
+          "hash": "00bf3ad127942b1f45c3a0fc354b9f8471c32c74791a821d042e49baf8c4f133",
+          "name": "策略-周日论策20261227.mp3",
+          "size": 4771840,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:53:39.881+0800",
+          "download_count": 19,
+          "duration": 2347,
+          "file_id": "412551245241258",
+          "hash": "c93dbba9e565848862cc1e3cfadac4262fe785c96dc5aabdc6d3f67716fe3673",
+          "name": "总量视角看消费——总量“创”辩第143期20261227.mp3",
+          "size": 6425752,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:53:58.943+0800",
+          "download_count": 19,
+          "duration": 10788,
+          "file_id": "214221452451151",
+          "hash": "5784292c759b5449339923aab711e58b371463117fd08e8b02632a7ee30c6712",
+          "name": "吴晓波：AI 闪耀中国20261227.mp3",
+          "size": 33547072,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "14425841225184112",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 344,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:34:42.962+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T00:34:38.845+0800",
+          "download_count": 25,
+          "duration": 2626,
+          "file_id": "814221452241252",
+          "hash": "f5d14e4afb79757b57c4931a467ac0d912a22acdbdb0ba8dae56d74cc0ca4b73",
+          "name": "锂电2027年年度策略20261227.mp3",
+          "size": 10705583,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:37.533+0800",
+          "download_count": 20,
+          "duration": 1163,
+          "file_id": "214221452241841",
+          "hash": "98f5a7294ddac515d76cd1e75f5aceb31252c98b5db5681743ce456243fcaa90",
+          "name": "箱板瓦楞纸观点更新20261224.mp3",
+          "size": 4930229,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:38.374+0800",
+          "download_count": 29,
+          "duration": 1917,
+          "file_id": "412551245521548",
+          "hash": "1e17e307b34c9a5e8ba2c0b65f6d23bbc0529b921bbca6a9d19d3232698fb556",
+          "name": "消费之声周周谈20261227.mp3",
+          "size": 8353504,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "55521854221541814",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 343,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:34:21.886+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T00:34:00.334+0800",
+          "download_count": 20,
+          "duration": 1484,
+          "file_id": "214221452244881",
+          "hash": "5923dcc0419ef6b511a8dc2432cbd916ff4a7ddacaf9b303956badfab048c684",
+          "name": "寻找超预期20261227.mp3",
+          "size": 6292239,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:04.878+0800",
+          "download_count": 20,
+          "duration": 2153,
+          "file_id": "412551245522828",
+          "hash": "4ed2309aaf0c7f4737cb1b749ef01e9c56aba74aa0f2f82b57fa08033b2d40bc",
+          "name": "对话新周期20261227.mp3",
+          "size": 9477064,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:03.260+0800",
+          "download_count": 20,
+          "duration": 1963,
+          "file_id": "214221452244821",
+          "hash": "0cba3265227ae987338453e82ceecc5068ebd3fda5789e1a76552dda18faca7a",
+          "name": "大制造周周谈20261227.mp3",
+          "size": 8136783,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:53.260+0800",
+          "download_count": 22,
+          "duration": 858,
+          "file_id": "814221452244512",
+          "hash": "40b4b393f58dc56185acab9ee49c7521b25cb0a611081a652b063ea883611125",
+          "name": "众生药业20261225.mp3",
+          "size": 3473267,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:19.709+0800",
+          "download_count": 22,
+          "duration": 8195,
+          "file_id": "181448124418512",
+          "hash": "430cebd2a136fc166b5ca89f3f7f181fdef8626241332a7f4d3d5100a7931739",
+          "name": "产业面面观20261225.mp3",
+          "size": 36264545,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:59.181+0800",
+          "download_count": 20,
+          "duration": 1355,
+          "file_id": "584558425544114",
+          "hash": "d12fc75ddd40d68aa3f623a0df552fb32cf0e38e597cb59d5e7cafc781cfcaeb",
+          "name": "2027Q1周期行业景气展望20261227.mp3",
+          "size": 5734721,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:01.657+0800",
+          "download_count": 19,
+          "duration": 1670,
+          "file_id": "412551245522858",
+          "hash": "c8afd09115987cc049580b339e9301cb1ba84ad0924518e1cc93e2ab15fc5049",
+          "name": "长期资金的进化与变局-社保、险资和年金的监管导向与行为分析20261224.mp3",
+          "size": 6894009,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:51.364+0800",
+          "download_count": 22,
+          "duration": 656,
+          "file_id": "214221452244541",
+          "hash": "482beac7e34765fca963e2937497a047784bfdd5cf8bf4d52591a364a2da794a",
+          "name": "物理AI：这周发生了哪些重要事件20261226.mp3",
+          "size": 2779093,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:34:10.420+0800",
+          "download_count": 21,
+          "duration": 3909,
+          "file_id": "814221452241852",
+          "hash": "b5dfc293905f891908967d585694c1153ffd93da241cc45f8cd457ed51c1b5fb",
+          "name": "政策定调升级，消费板块怎么看20261224.mp3",
+          "size": 15840635,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "82258124558248242",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 343,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:33:37.061+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T00:33:15.500+0800",
+          "download_count": 21,
+          "duration": 332,
+          "file_id": "181448124414142",
+          "hash": "3267cf906fcfb947e419e015d1655da9e9391d0c4b0608a53995c1bf8494521e",
+          "name": "哪些建筑高股息标的值得关注20261225.mp3",
+          "size": 1328007,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:20.653+0800",
+          "download_count": 22,
+          "duration": 829,
+          "file_id": "214221452242411",
+          "hash": "928bb94fe8a09ecc20998e8291a322ad5651d0e4efa16ef5bffdaa51c0d6e4a9",
+          "name": "全视角跟踪AI产业的宏观影响20261224.mp3",
+          "size": 3316383,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:26.284+0800",
+          "download_count": 20,
+          "duration": 1551,
+          "file_id": "181448124414842",
+          "hash": "34ad1c89dd226e5358adec4d5f9fa47b6fb437852d85066c84799f675c5477ec",
+          "name": "中国有色矿业20261225.mp3",
+          "size": 6192815,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:31.427+0800",
+          "download_count": 20,
+          "duration": 2718,
+          "file_id": "814221452242142",
+          "hash": "25d3dec5934a99152a6ec63981ba21849ab7772da89499e988bea5c6a312ab8f",
+          "name": "温氏股份20261225.mp3",
+          "size": 11389955,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:32.916+0800",
+          "download_count": 22,
+          "duration": 3801,
+          "file_id": "412551245522448",
+          "hash": "2b4463437d1400efbb73973bc7b8f800dd218a3041b38ab7f27949da61b88908",
+          "name": "银河机械｜机械设备2027年度策略汇报：传统装备筑底守正，物理AI迎新突破20261225.mp3",
+          "size": 15206365,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:28.620+0800",
+          "download_count": 20,
+          "duration": 3829,
+          "file_id": "584558425545854",
+          "hash": "8e927f9c02ab9cdfc6669319768264203349c69ea20945974fa15ce4235e5c59",
+          "name": "金属新材料行业2027年度策略-世乱稀金胜纸，风高白马渡江20261225.mp3",
+          "size": 8039488,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:33.713+0800",
+          "download_count": 20,
+          "duration": 4305,
+          "file_id": "814221452244552",
+          "hash": "bf0e816c8e969127f0606328c7aef583e50786d4847241e0a8ab94aef0126b68",
+          "name": "羊角扶摇——康曼德资本2027年度策略会20261225.mp3",
+          "size": 19646255,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:25.881+0800",
+          "download_count": 22,
+          "duration": 1457,
+          "file_id": "214221452242181",
+          "hash": "b5c7675a47dcf941de5ceba5a9c5f04a228821407c9a49e1898dcd100278ae32",
+          "name": "稀土行业投资机会展望与价值重估20261225.mp3",
+          "size": 5878085,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:15.227+0800",
+          "download_count": 29,
+          "duration": 456,
+          "file_id": "214221452242481",
+          "hash": "dd3ba48ff6e8f87a805065151fabde1c3910a4b02e3b3cc739b469cb1a0bfdc8",
+          "name": "离市场底还有多远？-来自衍生品市场的观察20261225.mp3",
+          "size": 1284520,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "14425841225415212",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 344,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:33:29.296+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T00:33:00.802+0800",
+          "download_count": 20,
+          "duration": 1542,
+          "file_id": "214221452242221",
+          "hash": "e19b2cf4af5e46c72fe23b457defb90ead7ee93dcd62dc0dbb8be3876261fe1a",
+          "name": "游戏产业跟踪：GPT与世界模型密集迭代，TapTap等厂商积极布局AI游戏平台20261224.mp3",
+          "size": 6143025,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:05.795+0800",
+          "download_count": 20,
+          "duration": 1884,
+          "file_id": "814221452242242",
+          "hash": "6bab55d6a2e41c1ad019c328774a4eb7a38904a7dce87d4c237dd74bb263802d",
+          "name": "各部门各地方政策部署会议密集召开四方面增量信息值得重点关注【政策周解读】20261227.mp3",
+          "size": 7601365,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:02.678+0800",
+          "download_count": 20,
+          "duration": 1540,
+          "file_id": "412551245525528",
+          "hash": "2d5abf9a2074817c1dd9fafffcbab87b8e611907bf79ba6e0ed6737c3902efda",
+          "name": "博弈论视角下高碳企业低碳转型机遇20261224.mp3",
+          "size": 6341847,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:02.666+0800",
+          "download_count": 20,
+          "duration": 1525,
+          "file_id": "181448124414412",
+          "hash": "6ea92650016d619ce2a6bdb671c6d3ab8079a60b987efd3e0319f9cf799a0ad2",
+          "name": "北交所新股网下询价： 2026年深度解析与2027年前瞻展望20261227.mp3",
+          "size": 6331473,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:09.811+0800",
+          "download_count": 20,
+          "duration": 2198,
+          "file_id": "214221452242451",
+          "hash": "5cd23f3f90f8e9f7d1bae901d0c61415974e3958d7d0a562bdf2a552973443a6",
+          "name": "AI应用精选之AIGC平台-心动公司、哔哩哔哩20261224.mp3",
+          "size": 8818061,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:09.413+0800",
+          "download_count": 20,
+          "duration": 2085,
+          "file_id": "814221452242452",
+          "hash": "544c5af0730c3ae93b1695663e901294533cf570346f7e9bdafd83521128bd4a",
+          "name": "迎接煤炭新周期-听说你不希望煤价涨太快20261227.mp3",
+          "size": 8564272,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:26.642+0800",
+          "download_count": 21,
+          "duration": 3563,
+          "file_id": "412551245525158",
+          "hash": "f9af0b708143bb9f583b886909ee766fdf09fc1b686017b94c774e1cc1c8695b",
+          "name": "机器人板块还有机会吗？20261224.mp3",
+          "size": 15878595,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:28.833+0800",
+          "download_count": 22,
+          "duration": 3932,
+          "file_id": "214221452242121",
+          "hash": "ea5272a8a08cddff742946226784e9f6cc05b1744292cab855356ca87d93a8c3",
+          "name": "大摩：2027中国股市展望20261225.mp3",
+          "size": 17734319,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:33:16.473+0800",
+          "download_count": 20,
+          "duration": 2625,
+          "file_id": "181448124414182",
+          "hash": "f35fd1f82b5efdf8933a94919cadfaf208682473567ba83f37f909d3861026ec",
+          "name": "多晶硅期货短期价格走势分析20261225.mp3",
+          "size": 10983393,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "45548152448528448",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 345,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-28T00:32:16.510+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-28T00:32:03.676+0800",
+          "download_count": 22,
+          "duration": 1761,
+          "file_id": "412551245524248",
+          "hash": "db02d228279f614ebd00c8fbffce9c7f4ebce0444b1501a1c4521fb096849638",
+          "name": "环保行业-2027年度策略：资本开支周期筑底、自由现金流转正与三大新增长极崛起20261225.mp3",
+          "size": 4945216,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:00.487+0800",
+          "download_count": 21,
+          "duration": 1433,
+          "file_id": "814221452245212",
+          "hash": "3a8668a887664ddcb10fbca4967194abb05e4b41e2e54791690989a8384a84ce",
+          "name": "潮落见金——A股2027年度投资策略【2027年度展望系列】20261225.mp3",
+          "size": 4015048,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:04.006+0800",
+          "download_count": 20,
+          "duration": 2117,
+          "file_id": "814221452245452",
+          "hash": "96d0b0adf909abe7afbb665b785a44dc49e87ee554fa5d843d3047d4f6392eea",
+          "name": "汽车行业-吉利汽车近况更新20261225.mp3",
+          "size": 5291464,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:08.503+0800",
+          "download_count": 21,
+          "duration": 2979,
+          "file_id": "214221452245441",
+          "hash": "0b4126f1d00e5fe1dfde1a293b4129608929e207ffde4ce162d995442cf88be3",
+          "name": "本周A股震荡趋弱，红利资产成焦点20261225.mp3",
+          "size": 8521888,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:07.065+0800",
+          "download_count": 20,
+          "duration": 1839,
+          "file_id": "814221452245422",
+          "hash": "2d85779313d9d0d3c38713536f6b6c38a84c272fcd24bc5b96a6ebda42034c44",
+          "name": "方正煤炭-2027年度策略：巩固中枢，静水流深20261225.mp3",
+          "size": 7523963,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:01.847+0800",
+          "download_count": 23,
+          "duration": 741,
+          "file_id": "584558425542584",
+          "hash": "e9323adfe672d0e40a17e0559af98d98b71e64592e4f7288a0684f5d98ee8ca1",
+          "name": "当前时点如何看待造纸行业的投资机会20261225.mp3",
+          "size": 3158849,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:05.674+0800",
+          "download_count": 20,
+          "duration": 1665,
+          "file_id": "181448124412152",
+          "hash": "ad92d328377c688170108fed7d935c7149909e516b457598de6b6a5c34b5039c",
+          "name": "太平洋新能源｜从储能与煤炭政策对比看未来：格局在提升，市场化加速20261225.mp3",
+          "size": 6646359,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:07.269+0800",
+          "download_count": 20,
+          "duration": 2827,
+          "file_id": "214221452245421",
+          "hash": "24c2caf4a30425b264b81e405b161533689dc2c03e050ac9469223d545d21c6a",
+          "name": "2027通信行业年度策略-道路曲折前路光明【2027年度展望】20261225.mp3",
+          "size": 7631320,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-28T00:32:02.190+0800",
+          "download_count": 20,
+          "duration": 836,
+          "file_id": "214221452245211",
+          "hash": "9a81dda1ceab6e3b204795bbd67b5df629b2f1161f2086041436195a4eafb7f1",
+          "name": "一周市场观察｜海外加息，国内托底，跨年资金往哪走？20261225.mp3",
+          "size": 3343969,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "45548152448551818",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "【箱板纸专家交流总结261227】\n\n山鹰产能及开工率：即将全面停机。 截至12月26日，山鹰1000万吨产能（24台机）仅浙江、广东各1台消耗余料和木浆，其余五大基地已全停，预计近期全线停机。开工率自10月50%持续回落。\n\n纸价：去库进行时、1月上旬看涨。 近期供给改善同时二级厂仍有春节备货库存，短期核心区域以稳为主（本周箱板纸3523（-8），分地区看华东稳，华南、华北等下跌）；随山鹰停机及春节备货兑现，预计1月上旬去库完毕、纸价有望上涨，华东改善最明显。\n\n废纸：安徽原料转松、区域成本下行。 安徽总规模约460-470万吨，马鞍山与宿州山鹰停机后，区域废纸供应明显充裕，林平发展可借此压低采购价、拉大毛利空间（我们本周跟踪已降60元，价格稳定）；浙江亦边际改善，华东外影响有限。\n\n资产处置节奏：分拆处置、复产周期长。 已成立债委会、大概率破产清算，地方贷款难覆盖每月20-30亿元运营资金需求，金凤凰谈崩后尚无明确接盘方。预计分基地出售：吉林、华南大概率出清；安徽、浙江乐观估计处置及复产也要到27年底；其余基地视定价而定",
+      "counts": {
+        "comments": 0,
+        "likes": 2,
+        "readers": 403,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T22:54:13.468+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "【箱板纸专家交流总结26122...",
+      "topic_id": "45548155111124288",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "长城机器人:机器人大脑DS专家总结。",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 405,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T22:53:08.457+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [
+        {
+          "image_id": "8858142128214252",
+          "large": {
+            "height": 4091,
+            "url": "https://images.zsxq.com/FpMxpBkcEitFc6VhU7nlEKqtB1kg?imageMogr2/auto-orient/thumbnail/800x/format/jpg/blur/1x0/quality/75&e=1801411199&s=yjttyvvvvtjtyyt&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:1IBGyjhSZJG3xBXctWa1fWcpqis=",
+            "width": 800
+          },
+          "original": {
+            "height": 4347,
+            "size": 1908044,
+            "url": "https://images.zsxq.com/FpMxpBkcEitFc6VhU7nlEKqtB1kg?imageMogr2/auto-orient/quality/100!/ignore-error/1&e=1801411199&s=yjttyvvvvtjtyyt&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:OZnWI6LcMOCbWjdZAcX_5Gt6uJQ=",
+            "width": 850
+          },
+          "source": "talk",
+          "thumbnail": {
+            "height": 3836,
+            "url": "https://images.zsxq.com/FpMxpBkcEitFc6VhU7nlEKqtB1kg?imageMogr2/auto-orient/thumbnail/750x/format/jpg/blur/1x0/quality/75&e=1801411199&s=yjttyvvvvtjtyyt&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:PIP8HX9ncKcJiHvuRtvMNq7nvMY=",
+            "width": 750
+          },
+          "type": "jpg"
+        }
+      ],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "长城机器人:机器人大脑DS专家...",
+      "topic_id": "14425844888841582",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "【天风汽车】基于Anthropic对Token通缩、杰文斯分叉的思考-1227。\n\n<e type=\"web\" href=\"https%3A%2F%2Fshare.note.youdao.com%2Fynoteshare%2Fmobile.html%3Fid%3Dce8fb42d9bb58355792888d2532c7135%26type%3Dnote%26_time%3D1798352322347%23%2F\" title=\"https%3A%2F%2Fshare.note.youdao.com%2Fynoteshare%2Fmobile.ht...\" />",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 438,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T21:56:53.022+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "【天风汽车】基于Anthrop...",
+      "topic_id": "22258122118241811",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 465,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T21:24:10.316+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T21:24:06.827+0800",
+          "download_count": 64,
+          "duration": 0,
+          "file_id": "181448122142142",
+          "hash": "3d716e6067354be9c5c0264bbfcf3ab843877c3737ff4fc572e08db7317fa4a8",
+          "name": "Macquarie——Anthropic(ANT.US) 推进前沿，聚焦安全.pdf",
+          "size": 5255113,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T21:24:06.365+0800",
+          "download_count": 67,
+          "duration": 0,
+          "file_id": "814221455481182",
+          "hash": "aca709961bd68ec40ecf7358d83cc9777f28195a35a74955d50755158723d488",
+          "name": "德银——Anthropic（ANT.US）- 纯粹想象——首次覆盖，给予买入评级及170美元目标价.pdf",
+          "size": 2545939,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T21:24:09.917+0800",
+          "download_count": 59,
+          "duration": 0,
+          "file_id": "584558422452454",
+          "hash": "5a6dc87f5c693a8b9524b08b3f94e81be06b98337ca5bacd604765ccb18c902a",
+          "name": "富国银行——Anthropic（ANT.US）：引领前沿：首次覆盖给予增持评级，目标价150美元.pdf",
+          "size": 22933031,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T21:24:06.066+0800",
+          "download_count": 63,
+          "duration": 0,
+          "file_id": "412551244281188",
+          "hash": "9380f34b01e9217dff0d5376be868956b41ee99396ea3f5f89a5e005be43d1cc",
+          "name": "TD Cowen——Anthropic PBC 首次覆盖给予买入评级——攀登才刚刚开始.pdf",
+          "size": 1406213,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "14425844811851542",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 465,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T21:21:20.093+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T21:21:19.621+0800",
+          "download_count": 92,
+          "duration": 0,
+          "file_id": "584558422415444",
+          "hash": "82984e0acb767db43f2d8ba209544af2d52c21820714bfe3eda17d39068d9f8f",
+          "name": "国产CPU及算力芯片产业调研_ 2027–2028年出货与价格 261225.pdf",
+          "size": 1140576,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T21:21:19.663+0800",
+          "download_count": 85,
+          "duration": 0,
+          "file_id": "214221455482441",
+          "hash": "e9ea0b2170f46c23539ca25bce8e615f6149a16290bb5dcaf933a8ff760bf2c3",
+          "name": "CPO_NPO及光器件调研：2027年放量展望、二代DFAU路线切换与竞争格局重构 261225.pdf",
+          "size": 1631044,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T21:21:19.669+0800",
+          "download_count": 68,
+          "duration": 0,
+          "file_id": "181448122154182",
+          "hash": "c4660e99c9ef15e920f9119d907c0ae009b4386b847f9f2dc2453369242fb0ad",
+          "name": "存储调研_ 1Q27服务器DRAM及企业级NAND涨幅收窄至0-5%,北美CSP需求承接国内砍单 261225.pdf",
+          "size": 1361324,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "14425844811825152",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "九号公司经销商大会纪要要点261227\n\n1. 渠道运营：2026预计店数11200+，代理商数量1490+；26年店效约440万/店；门店面积扩大至 127㎡，66VIP续费率76%，自有商城GMV 7.4亿，App注册5000万+，租车增长约11倍，二手车增长4.9倍。26年中国区二轮应收保3冲2（自认销额2，销量3）\n\n2. 战略：六大能力领先（洞察/技术设计/产品/营销/运营/渠道），未来两轮趋势：快消品→耐消品、电瓶车→先进电摩、四倍好→两倍价。\n\n3.五大壁垒：自研电池（自研电芯/3in1pack/自研自制扁线电机）；补能天网（150A鼹鼠充+400A天网）；平台化智能化（关键件自研平台化+AI自研Agent生态）；长续航3.0（气动力学）；共赢共强（1.3万店封顶，店效×2）。\n\n4. 全球化：未来10年投资20亿，再造1-2个九号电动，推动摩托车EV革命，中国电升级（不卷销量）、全球电切油（不卷价格）。价格带来看，中国电动3000元 vs 全球油摩10000–20000元；市场规模来看中国1400亿 vs 全球5800亿；九号能力来看，40%收入来自海外。\n\n5. 新品：推出SegPower电立方和CTB大单体锂电；M系列定位电动两轮SUV开创者；2027 发布自平衡套件（1999元）。\n\n我们的感受：\n1.\t公司的认知领先：尽管同行卷价格，但公司看到的是机会——刚需不会消失，消费者不缺购买力/只缺好货\n2.\t相应调整战略：用更好的产品（自研底层技术平台-电芯&电机），更便捷的使用感受（补能天网+150A鼹鼠充-15分钟补能80%），更智能的体系（平台+持续迭代），叠加可升级的硬件，提升单客，提升店销，用更好的产品真正去代替摩托车，驱动油摩电动化/智能化。\n3.\t我们认为公司在方方面面都在复刻电动四轮行业的成功经验与商业模式，用产品策略驱动行业变革，以目前的股价来看，中期维度已经见底。短期业绩受到3C认证发布节奏、业内持续强监管影响，或有些影响，但综合国内外业绩各项因素，我们认为公司27年，10-15%的业绩增长仍能达成，可积极关注。。",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 474,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T20:56:45.094+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "markdown",
+      "title": "九号公司经销商大会纪要要点26...",
+      "topic_id": "45548155122485588",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "【津富士达】调研小结261222～\n\n公司是中国大陆第一、世界前三的自行车制造商，主营自行车、eBike、共享单车及核心配件的生产与销售，海外收入占比约80%。\n\n行业景气 欧洲为全球最大eBike消费市场，23年市场规模约1356亿元，行业cagr约20%；美国23年市场规模约113亿元，基数虽低，但增速超50%、快于欧洲。欧盟对中国大陆出口eBike整车征收80%关税，贸易壁垒高。\n\neBike业务 25年公司eBike收入11.7亿元、占总收入约23%，规划未来3年将eBike收入占比提升至50%，测算对应收入CAGR约30%。针对欧洲高关税，公司对欧以车架、前叉等配件出口为主，配件毛利率18%+、与eBike整车毛利率相当，并依托越南、柬埔寨零关税产能拓展欧洲整车市场。\n\n其他业务 公司整车总产能约700万辆，自行车与eBike产线可共线复用，eBike产能不存在瓶颈。其他产品以电瓶车等高毛利率品类（毛利率20%+）为主，25-26年均有翻倍左右增长；自行车、共享单车业务规模预计维持平稳。\n\n盈利预测 从成长路径看，eBike等高毛利率业务稳增、低毛利率业务维稳，预计26-27年归母净利润4/5亿元（其中26年含汇兑损失约5kw），对应PE约19/15X。公司账上净现金30亿元+，承诺26-28年分红比例不低于70%，对应27E股息率4.5%+，且积极探索外延扩张机会，建议关注",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 497,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T19:57:07.195+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "【津富士达】调研小结26122...",
+      "topic_id": "22258122148424851",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "青岛调研反馈261227\n\n1⃣海尔智家： 26Q4国内需求仍然偏弱，但汇兑损失环比收窄。27年内销争取正增长，美国仍处于产能调整期，伴随供应链本土化推进及新工厂产能爬坡，28年利润率有望明显修复。27-28年分红率不低于60%，且回购注销也逐步常态化，险资等长线资金持股占比较年初有所提升。\n\n2⃣海信家电： 26Q4收入增速环比改善，10-11月内销家空安装卡中个位数增长（出货端略慢），冰洗仍有压力；外销预计家空微增，冰洗个位数增长。26Q4由于原材料价格高位导致利润仍有压力。27年收入希望实现个位数增长（内销降幅个位数，外销增长10%~15%），盈利能力伴随成本回落有望显著提升。26年分红率会在55%基础上进一步提升。\n\n3⃣海容冷链： 26Q4汇兑仍有一定扰动，但整体看国内需求预计相对平稳，海外需求持续向好。27年订单价格已考虑原材料及汇率变化有所调整，预计盈利能力有所改善。26年现金分红比例下限由50%提升至55%，未来仍有进一步提升空间",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 506,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T19:39:44.784+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "青岛调研反馈261227\n\n1...",
+      "topic_id": "45548155151224488",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "今日下午最深度【银企直联网安】专家会纪要总结：\n\n银企直连安全事件剖析：近期银企直连事件中，黑客通过ERP系统漏洞侵入内部，伪造转账指令但使用合法银企直联接口与有效数字签名，银行侧验签通过后完成付款。该事件导致50多家结算账户遭入侵，个别企业账户损失达数百万元。\n\n传统网安防护的盲区：传统网络安全依赖入口侧防火墙等设施，仅能识别外部非法入侵，无法识别“合法通道+合规指令+篡改业务逻辑”的应用层攻击。此类攻击走合法业务接口，传统网安无法识别，需从应用层可视化角度全面防护。\n\n可观测平台的先天优势：\n• 无需额外部署系统，可直接复用已采集的日志、指标、调用链、事件等运维数据，扩展安全防护能力。\n• 可清晰追踪攻击全流程，包括攻击者经过的系统、操作的抽屉（数据）、抽取的信息，比传统网安仅识别入口更透彻。\n• 可记录AI智能体的每一个提示词、工具调用、HTTP请求，精准还原操作行为。\n• 可实现从取货到下单的全链路追溯，而传统网安仅能看到人员进出。\n• 与传统网安的协同关系：传统网安擅长入口处拦截外部非法入侵，可观测平台擅长应用内部运行时的异常阻断，两者相互配合可消除防护盲区\n\n应用可观测安全市场增量：\n• 国内市场空间估算：\n• 中等规模企业IT投入达数十亿元，可观测领域投入占IT资产投入的1%左右，银行年投入可达亿级别以上；中大型客户年投入约几百万到上千万元。整体市场增量可达百亿以上\n\n• 行业趋势判断：网络安全进入下半场，从传统边界防护转向应用安全。AI驱动的细颗粒度、应用运行时逻辑级攻击成为主流，传统网安无法识别，可观测厂商成为核心受益方。\n• 重点关注标的：美股Datadog（国际可观测龙头，产品布局完善）、国内博睿数据（APM市场份额第一，4.0产品已覆盖AI全链路可观测、安全沙箱、恶意指令拦截等能力）。。",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 515,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T19:38:05.980+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "今日下午最深度【银企直联网安】...",
+      "topic_id": "14425844848144882",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "#挺有想法 \n\n【中泰战略与全球资产 徐驰】芯片法案与中方反制，市场将如何演绎？\n投资建议：我们上周提示逐步“小切大”，当前仍应以防御为主。长线资金可精选A股必选消费、中药及港股公用事业、电力等红利方向。但中方首轮反制明朗时，若美股受冲击并带动A股回调，反而可积极布局自主可控、稀土、军工，并关注反制可能扩围涉及的关键材料和设备。\n\n就明年上半年的中期趋势而言，我们维持此前判断：配置上围绕红利细分中“红利扩圈”与“稀缺性溢价”为底仓，在中美博弈升级和市场出现风险时，积极布局中证1000为代表的微盘题材股的思路不变\n\n1.芯片管制立法提速，实际影响会更差吗？\n上周超预期的是法案推进速度。两党将芯片管制条款从国防授权法案中单列，两院迅速通过，打破了此前年内难以落地的预期，A股科技股率先承压。但白宫对具体执行仍有裁量权，特朗普也担心管制损及美国芯片业。故法案落地后，实际管制力度反而可能弱于目前的悲观预期。\n\n2.白宫有执行余地，中方为何仍可能强反制？\n关键在于，这次是国会立法、白宫执行。以往针对农业、汽车等少数关键选区施压，就可能倒逼白宫妥协。但如今推动立法的议员很多，政策代价又未必由他们直接承担，仅影响少数选区，难以阻止国会继续推出限制。\n\n我们判断，中方既要促使白宫缓和执行，也要让更多议员感受到继续收紧管制的代价，故反制可能范围更广、力度更大，博弈也更持久。时间上，关注年底至明年1月初法案成为法律时的首轮回应，以及此后随美方执行调整的反制措施。\n\n3.博弈可能更久，为何反而关注自主可控的布局窗口？\nA股此前的调整已部分反映芯片供应收紧的担忧，美股却可能低估中方反制。若反制引发美股调整，并带动A股回调，恰是我们认为应更积极的时点。12月24日，央行与证监会就用好资本市场工具等举行会谈，我们认为，这也有助于为应对海外冲击预作准备。\n\n资金面也有两个信号。上周沪深300ETF承接增强，小盘ETF偏弱，杠杆资金降温，继续支持短期“小切大”。但科创50回到11月20日前低附近时，科创50ETF资金仍连续净流入、承接增强。叠加央行、稳市政策，我们判断，本轮调整的底部或已不远。\n\n4.反制扩围，怎样选出股价更可能受益的方向？\n涉及反制的行业，股价表现也会分化。供给收紧有助于提价和战略价值重估，但出口量减少、海外客户寻找替代，也会拖累企业盈利。\n\n故更关注我国在全球供应中地位关键，国内供给也受约束，产品是下游绕不开且成本占比较低的环节，且对美国市场依赖不高的细分环节，如：石墨材料、人造金刚石、特种陶瓷及先进光伏设备中的关键环节等。\n\n5.美股科技股反弹或也进入中后程：对明年AI自我改进预期是美股反弹的主导叙事，年末及1月初仍有望强化，但上周纳指反弹过程中，美债利率大幅走高，且甲骨文cds利率，open ai等融资困境并未改善，叠加1月后，中方反制与民主党国会监管政策等。\n\n风险提示：市场博弈复杂性超预期等。。",
+      "counts": {
+        "comments": 1,
+        "likes": 1,
+        "readers": 512,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T19:30:50.259+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "#挺有想法 \n\n【中泰战略与全...",
+      "topic_id": "82258122121455142",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "📈美股周报（主数据更新）\n\n⚠️风险敞口（截至 12 月 24 日收盘）：美国基本面多空策略总杠杆上行 2.5 个百分点至203.1%（处于过去 1 年的第 9 百分位）；美国基本面多空策略净杠杆下行 2.2 个百分点至45.4%（处于过去 1 年的第 6 百分位）。\n📊杠杆相关指标数值：总杠杆 203.1%、净杠杆 45.4%、多空比率 1.575；未调整贝塔总杠杆 203.9%；贝塔调整后净敞口 56.2%；贝塔调整后多空比率 1.761。\n💹交易资金流向（12 月 18 日‑12 月 24 日）：美股出现三个月以来最大规模净卖出（偏离过去 1 年均值‑0.9 倍标准差），宏观产品同时发生多头卖出与空头卖出，个股的多头买入部分对冲了该抛压。\n📉宏观产品（指数 + ETF 合计）在过去 8 周中有 7 周录得净买入之后，出现自 9 月初以来最大规模净卖出（偏离过去 1 年均值‑1.8 倍标准差），多头卖出、空头卖出两者贡献程度相当。\n📈个股连续第五周录得净买入（偏离过去 1 年均值 + 0.6 倍标准差），风险偏好资金流入，多头买入规模与空头卖出规模比值为 2.1 比 1。11 个行业板块中有 7 个板块实现净买入，按金额排序，领涨板块为工业、医疗保健、信息技术、必需消费品；通信服务、房地产、能源板块净卖出规模最高。",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 511,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T19:21:31.953+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "📈美股周报（主数据更新）\n\n⚠...",
+      "topic_id": "55521855858185154",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "#田中精机调研要点-12月25日\n\n1.无框力矩电机、微型无框力矩电机、空心杯电机等电机全自动产线设备都可以做，不止绕线机，其中空心杯设备具备全球优势\n\n2.空心杯电机优势：1）灵巧、快速（戴森吹风机、电动牙刷均使用空心）；2）惯性小，损耗低；3）没有铁芯，轻量化\n\n3.T选择我们的原因：1）微细线的张力器和主轴，稳定运行；2）软件系统从80年代开始；3）高效的多轴联动，最高32轴同时绕线；4）自动翻台技术、点胶焊接去皮技术；5）非标产线的设计know how；6）完备的专利知识产权体系；7）迭代速度、交付周期相比海外竞对更快\n\n4.今年1月启动，5-9月做了详细的技术、产品沟通，一条空心杯全自动化产线，T要求5S出一个电机，对应5万机器人，目前90%良率，公司提供整体产线解决方案直接出电机，而不只是绕线机（其中绕线机一般有30台，单价100-300万/台），目前意向订单对应50万台机器人\n\n#华曙高科调研要点-12月24日\n\n1.机器人采用3D打印优势：轻量化；散热好（空隙排布的更合理）；性价比；异形件（3D打印不存在异形问题，解放设计者的思维），目前汽车也开始逐步往3D打印，比如卡钳\n\n2.北美机器人客户选择我们的原因：全球具备完整工业3D设备的知识产权体系就3家，美国的原创3d systems，德国eos，中国的华曙。出海一定要具备这个，要尊重他们的游戏规则；\n华曙技术全球最领先；中国的工业基础为背景，华曙迭代速度比海外快非常多；而且华曙在奥斯汀，国内友商没有团队在那里\n\n3.同时考虑3D打印设备和零部件生产，类似和A客户的合作；明年3C和机器人可能同时放量带来收入。",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 504,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T17:40:45.953+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "#田中精机调研要点-12月25...",
+      "topic_id": "22258122122242121",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "广东宏大交流要点\n1、民爆矿服主业稳健，海外增长迅速，目前海外中标金额超百亿，预计明年海外收入增速50%+；今年到11月汇兑损失7kw，明年有望改善。\n2、军贸业务推进顺利，核心产品11月试射效果很好，预计明年上半年逐步兑现至收入端；JK-2消耗型产品，航展期间客户意向强烈，预计27年也有望落地订单。\n。",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 496,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T17:26:39.368+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "广东宏大交流要点\n1、民爆矿服...",
+      "topic_id": "22258122122824111",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "❗️“银企直连”最精练干货的解读，三大投资机会【天风计算机 缪欣君团队】\n\n🚀事件：\n根据深圳反炸中心公众号，12月26日凌晨2点发布文章提示“银企直连通道安全风险”。\n\n🚀解读：\n1、出问题的是服务器的开源组件Tomcat(长期未升级)，叠加企业侧未能做二次身份认证如最基础的企业网银U盾和数据传输加密如VPN。\n2、短期看，紧急安全加固迫在眉睫包括转账二次确认系统、U盾、VPN的配置。中期看，大型企业预计倾向高合规标准的本地密码机+专网通信方案。\n3、这一事件波及几乎中国3000万家企业，长期看提升企业安全意识和潜在投入，并有望催生相关政策，显著利好网安&密码厂商以及大模型公司。\n\n🚀投资机会：\n1、认证和传输加密：深信服（SSL-VPN）、南凌科技（IP-VPN专网）、信安世纪（金融密码）、三未信安（金融密码）、飞天诚信（U盾）\n2、网络安全：网宿科技（全订阅，估值弹性最大）、深信服（平台类全栈安全）、迪普科技（ADC被低估）、绿盟、山石网科、亚信。\n3、大模型：Minimax（安全模型有限开放中）、网宿科技（可基于开源+自有数据训练）、智谱、绿盟科技（可基于开源+自有数据训练）\n\n☎️祝好！\n天风计算机 缪欣君团队。",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 548,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T14:06:56.694+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "❗️“银企直连”最精练干货的解...",
+      "topic_id": "55521855814422554",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "华威科交流要点梳理-1225\n\n产品&业绩\n\n2024年底推出第一代龙鳞系列压阻式触觉产品并供货灵巧手；2025年12月推出第二代压阻加磁多模态三维力触觉产品；2026年推出第三代万象系列，提升产品重复精度与线性度。\n\n公司客户覆盖因时、灵心巧手、智元等头部灵巧手厂商。25年公司配套灵巧手出货约1w只（全市场带触觉灵巧手约1.5w只）。\n\n截至26年11月，累计配套灵巧手超3w只，全年预计出货约4w只（全市场带触觉灵巧手约6-7w只），对应电子皮肤收入约4kw元。\n\n适配方案\n\n公司单手触觉模块配置通常为“1拖6、1拖11”等。针对绳驱灵巧手配套触觉手套；直驱灵巧手重点强化末端感知、灵敏度与寿命，掌心采用压阻方案，指尖采用压阻+磁多模态方案，兼顾抗干扰与高精度空间感知。\n\n公司IDM全链条布局，覆盖材料、工艺、器件、装备、算法五大模块，算法包含材料耦合算法与触觉token特征提取算法，适配大模型强化学习需求。\n\n核心竞争力\n\n70%工作集中于胶粘工艺、成型工艺、标定、调试等工程化环节，30%为原理调配，工程化能力与技术原理相互耦合才是核心竞争力。\n\nT进展\n\n公司配合Tier1厂商为T适配耐温的身体曲面电子皮肤，零漂调教和标定调教表现出色，目前处于送样阶段，公司希望加速从A、B阶段快速进入C样状态。\n\n27年展望\n\n公司已对接海内外头部模型厂（OAI、谷歌、字节等），27年公司面向模型公司收入占比约30%-40%，核心产品为触觉手套，用于模型的预训练环节。夹爪触觉产品也保持快速增长，目前夹爪月出货量已与灵巧手基本持平。",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 546,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T11:49:43.693+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "置顶帖子，记得看",
+        "avatar_url": "https://images.zsxq.com/FiUug_iWPxbILcFZq0FdsNY1uSZm?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:eHflpR4EzYMVtTWQtftAFbQlnWc=",
+        "name": "基业长青",
+        "user_id": "215115281882811"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "华威科交流要点梳理-1225\n...",
+      "topic_id": "14425844852451252",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "野村——AI产业跟踪：Anthropic与OpenAI发布新模型——AI递归自我改进能力的进展及对半导体市场的启示\n\n\nAnthropic在AI开发自动化上取得进展，OpenAI发布合作伙伴计划\n\nAnthropic与OpenAI于12月21日各自发布了新模型。以下总结此次发布的主要内容及对AI硬件行业的启示。\n\nAnthropic推出了Claude Opus 5.6及Sonnet 5.6，并公布了内部未发布前沿模型\"Model 8\"（于12月3日完成训练）在为期14天的\"限速\"试点测试中的结果与经验教训。该测试针对AI的递归自我改进能力展开。\n\n首先，继GPT-6.3 Astra与Gemini 4 Neon发布后一度落后，Claude如今凭借Opus 5.6在多项基准测试中重新取得领先。\n\n研发自动化指数\n\n其次，Anthropic宣布，开发AI模型过程中每位研究员的AI智能体使用成本（基于公开API标价的28天移动平均值，而非其内部成本估算）自2026年1月至今增长了100倍。\n\n其\"研发自动化指数\"显示，截至11月底，AI主导了内部AI研究工作的51%，高于8月的26%，而2月时这一比例不足1%。\n\n自动化在决策与研究政策制定（14%）、研究与测试设计（32%）等任务上进展较慢。按领域划分，风险缓解与安全对策工作的研发自动化指数为37%，低于模型开发工作的58%。\n\n实现递归自我改进需要模型具备从设定研究目标、设计实验，到评估结果、决定下一步研究方针的高度自主性。\n\n而在自动化过程中，涉及安全与模型发布等需要人类介入的模糊决策也将交由AI处理。因此，野村认为，如何在加速AI开发与确保安全之间取得平衡将成为一大关键课题。\n\nOpenAI Voyager合作伙伴计划\n\nOpenAI推出了面向特定合作伙伴的Voyager计划，旨在加速科学探索及复杂工程难题的解决，并发布了该计划下的首个模型GPT-Ada。OpenAI表示，GPT-Ada已在半导体设计、内核优化、软件工程、动漫与游戏开发、物理工程、预测分析及量化研究、粒子物理等领域取得创新性成果。\n\n例如，OpenAI称其已能够重写面向Blackwell（GB300）架构的内核，并将token生成能力（每美元token数，其成本是token生成速度的函数）提升至高于Rubin平台所实现的水平。\n\n新一代模型的内核优化能力改善，对CUDA形成中期竞争压力\n\nModel 8与GPT-Ada均显著改善了内核优化能力。野村将其归因于内核优化与强化学习之间的天然契合，以及AI智能体能力的提升。\n\n由于这些进展相当于对算力资源的有效扩容（即\"算力乘数\"提升），野村认为，这可能推动前沿AI实验室加速开发定制ASIC，并通过开源生态的网络效应，对已构筑高进入壁垒的英伟达CUDA形成结构性竞争压力。",
+      "counts": {
+        "comments": 0,
+        "likes": 1,
+        "readers": 586,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T03:10:47.750+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T03:10:46.887+0800",
+          "download_count": 94,
+          "duration": 0,
+          "file_id": "214221244255521",
+          "hash": "fdee30c550ee46e1f79a697031a00b63caacd8046ba6ed25e5477def660a857b",
+          "name": "野村——AI产业跟踪：Anthropic与OpenAI发布新模型——AI递归自我改进能力的进展及对半导体市场的启示.pdf",
+          "size": 237016,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "野村——AI产业跟踪：Anth...",
+      "topic_id": "22258122158822421",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "美银——美国出口管制：对中国台湾半导体供应链影响或有限\n\n美国国会于12月21日通过《<e type=\"web\" href=\"https%3A%2F%2Fwx.zsxq.com%2Fmweb%2Fviews%2Fweread%2Fsearch.html%3Fkeyword%3D2026%E5%B9%B4%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E7%8E%B0%E4%BB%A3%E5%8C%96%E6%B3%95%E6%A1%88\" title=\"2026%E5%B9%B4%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E7%8E%B0%E4%BB%A3%E5%8C%96%E6%B3%95%E6%A1%88\" style=\"book\" />》，目前待总统签署。\n\n该法案在11月规则基础上进一步加码，对低阶受管制芯片施加额外的国会监督；《<e type=\"web\" href=\"https%3A%2F%2Fwx.zsxq.com%2Fmweb%2Fviews%2Fweread%2Fsearch.html%3Fkeyword%3D%E7%A1%AC%E4%BB%B6%E6%8A%80%E6%9C%AF%E7%AE%A1%E5%88%B6%E5%A4%9A%E8%BE%B9%E5%8D%8F%E8%B0%83%E6%B3%95%E6%A1%88\" title=\"%E7%A1%AC%E4%BB%B6%E6%8A%80%E6%9C%AF%E7%AE%A1%E5%88%B6%E5%A4%9A%E8%BE%B9%E5%8D%8F%E8%B0%83%E6%B3%95%E6%A1%88\" style=\"book\" />》（MATCH法案）亦将限制范围延伸至关键设备，以及面向现有装机基数的服务（如维护、维修与升级）。\n\n若获签署，潜在时间表为：2027年1月，先进芯片组需取得许可，涉及受管制芯片的许可须提前15天通知国会。\n\n2027年4月，美国供应商提供的设备及配套服务适用“默认拒绝”原则；2027年6至9月，含美国技术的盟国供应链所提供的工具及配套服务适用“默认拒绝”；2028年1月，出口海外的先进AI芯片组须具备安全特性。\n\n此前规则主要限制先进设备出货，新规则则可能限制对现有设备的服务与升级，或影响中国台湾以外地区相关公司在先进制造与封装领域的技术迭代与良率，从而强化台积电与一线OSAT的领先地位。\n\n报告判断，成熟制程与封装格局将保持稳定，因设备限制有限。\n\n鉴于中国台湾以外地区相关代工厂与OSAT已预建充足的主流产能与设备库存、设备本地化持续推进，以及过去数年脱钩后客户敞口分化，海外二线代工厂与OSAT从客户订单转移中获益有限。\n\n设备端直接影响有限，但范围尚存不确定性。设备条款聚焦前道及部分先进封装设备（TSV、混合键合、TCB），中国台湾设备供应链因较多敞口于主流封装与测试领域，而该领域受拟议管制的直接影响较小。\n\n最终设备管制覆盖范围取决于规则生效后90天内商务部公布的清单。报告提示密切跟踪中国大陆客户敞口相对较高的公司，包括鸿劲精密（约占销售20%）与弘塑科技GPTC（约占销售30%）。\n\n在估值层面，基于2028年市场一致预期，费城半导体指数（SOX）市盈率约12倍，中国台湾半导体股约10倍，均接近历史区间低端。\n\n从盈利防御性角度，报告偏好技术领先企业（台积电、日月光）以及ASIC业务扩张的IC设计公司（联发科、世芯、创意电子）与部分设备厂商（致茂、均华）。\n\n目标价与评级\n\n所提及个股的评级结构均为“C-1-7”（买入），具体目标价如下。\n\n台积电NT$3,260（ADR 620美元），基于2027年预测市盈率20倍，处于2017年以来10至26倍区间的中高位。\n\n日月光NT$900（ADR 58美元），基于2H27至1H28年预测市盈率20倍，高于5至26倍的历史区间。\n\n联发科NT$6,200，基于2H27至1H28年预测市盈率24倍，接近8至25倍历史区间的高端。\n\n世芯NT$6,100，基于2027年预测市盈率30倍；创意电子NT$7,000，基于2H27至1H28年预测市盈率50倍。\n\n致茂NT$3,270，基于2027年预测市盈率40倍；均华NT$1,750，基于2027年预测市盈率36倍。\n\n鸿劲精密NT$7,800，基于2H27至1H28年预测市盈率36倍；弘塑科技NT$4,230，基于2027年预测市盈率36倍。\n\n主要下行风险\n\n台积电：全球智能手机与消费电子需求放缓超预期、英特尔潜在晶圆代工内供战略、先进节点执行风险、关税高于预期。\n\n日月光：中国大陆厂商蚕食及自身执行恶化导致份额流失或均价下滑、宏观与地缘因素致终端需求走弱、监管问题阻碍协同效应实现。\n\n联发科：手机与电视终端市场疲弱、宏观压力、SoC领域竞争加剧、代工成本上升带来均价与毛利压力、Meta推理ASIC招标进度慢于预期。\n\n世芯：同业竞争加剧、客户节点迁移与产品推出失败或延迟、代工节点迁移放缓、供应链支持不足。\n\n创意电子：NRE项目延迟拖累turnkey阶段启动、地缘紧张致中国大陆相关业务中断、低毛利加密货币ASIC退场影响超预期、谷歌TPU出货弱于预期、ADAS项目开发延迟。\n\n设备端标的：先进封装扩产放缓、设备开发执行失当、客户集中度高（弘塑对台积电）、关税或对中国大陆潜在制裁。",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 581,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T03:10:10.129+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T03:10:09.146+0800",
+          "download_count": 84,
+          "duration": 0,
+          "file_id": "814221244811112",
+          "hash": "f7acf252b43b1afa7b76e17e88a192699183c649bfbdf3041dccf561f6d94489",
+          "name": "美银——美国出口管制：对中国台湾半导体供应链影响或有限.pdf",
+          "size": 273023,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "美银——美国出口管制：对中国台...",
+      "topic_id": "55521855821155424",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "大摩——A股情绪再度回落；短期存在反弹空间\n\nA股情绪几乎回吐了上周全部涨幅，加权MSASI已跌至6%的五周低位。大摩预期2027年一季度维持震荡，2027年二季度起才可能走出更可持续的上行趋势。\n\n一、情绪与流动性指标\n\n创业板日均成交额下降4%至人民币3,440亿元，A股整体下降11%至人民币1.362万亿元，股指期货下降18%至人民币3,520亿元。融资余额下降1%至人民币2.178万亿元。\n\n30日RSI下降3个百分点至39%。一致预期盈利预测修正广度虽小幅改善，但仍处于负值区间。\n\n南向资金在12月17日至23日期间净流出16亿美元，本月至今净流入36亿美元，年初至今净流入577亿美元，仅为去年同期水平的32%。\n\n二、短期催化：情绪驱动反弹空间\n\n大摩认为，岁末存在由情绪驱动的反弹空间。据报中美已将贸易休战延长六个月，自2027年1月10日延至7月10日。\n\n三、2027年立场：指数层面中性，A股优于离岸\n\n摩根士丹利对2027年中国股票维持指数层面中性立场，并偏好A股优于离岸股票。\n\n大摩强调，北京方面对资本市场稳定的重视程度上升，强化了其判断：A股周期底部基本已过，国家队仍保有充裕能力缓冲流动性冲击。\n\n但情绪再度恶化凸显近期市场反弹的脆弱性。在2026年三季度业绩普遍不及预期后，大摩预计随着2026年四季度及2027年一季度业绩公布，一致预期将进一步下调。\n\n盈利预期的重置，加上政策执行更趋明朗，才可能为2027年二季度起更可持续的反弹铺路。\n\n四、A股内部配置：哑铃结构\n\nA股内部偏好“哑铃”结构，即本土科技龙头，加上中证300指数中优质分红与回购受益标的。\n\n在北京方面优先推动科技自主、加快基建支出的背景下，报告认为电力输送、算力基础设施与工业自动化存在选择性机会，并偏好新订单正转化为更强利润率与盈利上修的公司。\n\n大摩对广义消费（包括汽车）维持低配，需等待居民收入与定价权出现更清晰复苏迹象。\n\n五、财政立场与宏观假设\n\n尽管年初基建投资可能回升，2027年中国财政立场仍可能进一步收紧。\n\n据摩根士丹利中国经济学团队对中央经济工作会议后政策前景的评估，2026年结转的人民币约2万亿元预算储备，应有助于财政支出前置。\n\n但地方政府持续去杠杆与土地出让收入疲弱，似乎仍将制约财政扩张空间。\n\n经济学家预计2027年广义财政赤字将收窄至GDP的10.5%（2026年为11%），政策利率维持在1.25%不变。",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 583,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T03:08:20.026+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T03:08:19.526+0800",
+          "download_count": 85,
+          "duration": 0,
+          "file_id": "214221244811421",
+          "hash": "f81a65607f343a27b38eff34a6f2678c992a9e7c42dc8c49dd523bc8b2679412",
+          "name": "大摩——A股情绪再度回落；短期存在反弹空间.pdf",
+          "size": 2194493,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "大摩——A股情绪再度回落；短期...",
+      "topic_id": "14425844825544482",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 580,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T03:07:32.027+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T03:00:38.622+0800",
+          "download_count": 35,
+          "duration": 1335,
+          "file_id": "584558544185514",
+          "hash": "714ff181377e20fc6b69d9e818305e31f235f340079f8661c9b38adb3d52ffc0",
+          "name": "赛力斯20261224.mp3",
+          "size": 5655525,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:45.840+0800",
+          "download_count": 31,
+          "duration": 2505,
+          "file_id": "584558544185544",
+          "hash": "37e5b5ce46a1b06197d3a0b37241eba815e4a1ae9ba12eeab7774ae4de115f2a",
+          "name": "大商股份20261222.mp3",
+          "size": 10034263,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:48.352+0800",
+          "download_count": 33,
+          "duration": 2788,
+          "file_id": "214221244812241",
+          "hash": "36da07ac6dea19221bab103a97f702938e43e3ba7ff392ae6b6432cd66eda3cf",
+          "name": "创想三维20261224.mp3",
+          "size": 11590779,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:51.338+0800",
+          "download_count": 30,
+          "duration": 3682,
+          "file_id": "214221244812211",
+          "hash": "9d2dd68a7d74747c76ba0af429e8c114f1bc25bc2ef578860453c52cea5395be",
+          "name": "申洲国际20261223.mp3",
+          "size": 14787505,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:43.941+0800",
+          "download_count": 32,
+          "duration": 2009,
+          "file_id": "814221244812242",
+          "hash": "64906e844222e8c83696fe9aa988cf694c2bb88971ba1fb9e90019b389e38920",
+          "name": "欧普照明20261223.mp3",
+          "size": 8468959,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:35.625+0800",
+          "download_count": 32,
+          "duration": 437,
+          "file_id": "814221244812282",
+          "hash": "68ef24a20d9b84b670bca3738ddbd299102a19a6371392340ca73208917175b1",
+          "name": "华阳股份20261222.mp3",
+          "size": 1771125,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:38.651+0800",
+          "download_count": 31,
+          "duration": 1309,
+          "file_id": "214221244812281",
+          "hash": "4626a2e19b34f290cc26a2a4890c98a549e7dbaf41d68edf5df456c300da619c",
+          "name": "润贝航科20261223.mp3",
+          "size": 5561743,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "82258122158822282",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 581,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T03:00:32.289+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T03:00:04.443+0800",
+          "download_count": 39,
+          "duration": 3418,
+          "file_id": "584558544185524",
+          "hash": "10ecd5d4e37fb1006d76e30e30f05d5022f42b1af425df3c548ba60dd7678be7",
+          "name": "AI浪潮下，如何探寻科技成长行业的投资密码？20261224.mp3",
+          "size": 10024600,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:05.748+0800",
+          "download_count": 42,
+          "duration": 3226,
+          "file_id": "181448411584452",
+          "hash": "b61fac73430255cf88386cf1a09a8b1eb25f3308dcd74513e93dcb71e0f03fb4",
+          "name": "AI大模型高速发展机器人爆发可期（电新）；AI应用年度策略汇报（零售）20261223.mp3",
+          "size": 11993388,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:52.140+0800",
+          "download_count": 32,
+          "duration": 499,
+          "file_id": "214221244812881",
+          "hash": "e618c13eaf7c61796cc61287a2132917e6c95ef376a317ad8f167ba2954f8d87",
+          "name": "2026年报前瞻：煤炭价格大幅上涨，业绩显著改善20261223.mp3",
+          "size": 1899954,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:59.526+0800",
+          "download_count": 33,
+          "duration": 1206,
+          "file_id": "814221244812842",
+          "hash": "3e29b8486feb348eda6d693136cace33eee384d50c17179c5b3f8f0df4c84b87",
+          "name": "科技早七点（485）（电力设备及新能源&电子&综合）20261225.mp3",
+          "size": 4840192,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:04.249+0800",
+          "download_count": 31,
+          "duration": 2386,
+          "file_id": "814221244812252",
+          "hash": "e777101cd0bdec0ce279f378c20183e7d257e6249e15066b6a0382efe22e540d",
+          "name": "集运产业链（造箱、运输）更新20261224.mp3",
+          "size": 9547744,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:05.560+0800",
+          "download_count": 34,
+          "duration": 2835,
+          "file_id": "214221244812251",
+          "hash": "3f2d1ba7f66f2c6d9482e97508672f677430b0733cf41416fd596f953da6981f",
+          "name": "国民技术20261223.mp3",
+          "size": 11836245,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:57.597+0800",
+          "download_count": 32,
+          "duration": 899,
+          "file_id": "584558544185154",
+          "hash": "80e7b65182b0ec44610e53dc57bde31ced5d3eb1b86d73302c94bb288259e1bc",
+          "name": "精锻科技20261223.mp3",
+          "size": 3748893,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T03:00:05.926+0800",
+          "download_count": 31,
+          "duration": 3258,
+          "file_id": "412551522815588",
+          "hash": "4e4c3d45fe6cf710e85ba01cad4a68590b7e8494d09af26b1e1349540a12ed9b",
+          "name": "海光芯正20261224.mp3",
+          "size": 13100209,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:58.976+0800",
+          "download_count": 41,
+          "duration": 1044,
+          "file_id": "412551522815828",
+          "hash": "b4bf7dbe0b4cce70a6da00a742436b351fad7a0a15f5e7c99a633e1a7c425e3b",
+          "name": "AI网络安全及金融IT行业观点汇报20261224.mp3",
+          "size": 4310311,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "55521855821155254",
+      "type": "talk",
+      "vote": null
+    },
+    {
+      "annotation": "",
+      "checkin": null,
+      "content": "「文件」",
+      "counts": {
+        "comments": 0,
+        "likes": 0,
+        "readers": 570,
+        "reading": 1,
+        "rewards": 0
+      },
+      "create_time": "2026-12-27T02:59:43.811+0800",
+      "creation_statement": "",
+      "digested": false,
+      "files": [
+        {
+          "create_time": "2026-12-27T02:59:33.277+0800",
+          "download_count": 50,
+          "duration": 2493,
+          "file_id": "181448411585512",
+          "hash": "6f32b5c484a912fa617750996621e3a3f7437a41e384382a4f665dc13468a5ff",
+          "name": "海通君安张忆东策略20261223.mp3",
+          "size": 10544320,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:26.104+0800",
+          "download_count": 32,
+          "duration": 1149,
+          "file_id": "584558544181114",
+          "hash": "68cbbfa8d158e9d933255ffaf490376317c3cba6d2d310edf5f400770d0caf2f",
+          "name": "京东注资追觅20261224.mp3",
+          "size": 4719616,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:32.249+0800",
+          "download_count": 33,
+          "duration": 3273,
+          "file_id": "214221244818821",
+          "hash": "08658cba43b5db56659c618a072439c14af20a16dc46c71719b6533911391cd9",
+          "name": "产业面面观20261224.mp3",
+          "size": 9941944,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:26.173+0800",
+          "download_count": 32,
+          "duration": 1570,
+          "file_id": "214221244818881",
+          "hash": "01d5044ab494d052df9e68b022b3dfb7843a575a4842a80a9635faf87388e51d",
+          "name": "2027年汽车策略20261224.mp3",
+          "size": 4860328,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:31.611+0800",
+          "download_count": 63,
+          "duration": 2338,
+          "file_id": "814221244818822",
+          "hash": "b96a4944d746c59547494ec1e4bc38ce8c07157ceb9f6e6a79763af408082010",
+          "name": "机器人具身智能重点公司汇报20261224.mp3",
+          "size": 9574115,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:26.842+0800",
+          "download_count": 35,
+          "duration": 1363,
+          "file_id": "181448411585542",
+          "hash": "ddb0e71a27f6d77d7a4310d05cd6b407dbe7b16e8e6c693170470bcecb20a8d1",
+          "name": "昇腾再进阶，算力拓新程20261223.mp3",
+          "size": 5456944,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:42.833+0800",
+          "download_count": 35,
+          "duration": 3577,
+          "file_id": "412551522818548",
+          "hash": "a27b646efa6dfaab251691e1e4831890a2015dec3671add241309d9f771cbcac",
+          "name": "光伏行业反内卷近况更新20261224.mp3",
+          "size": 14553375,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:22.138+0800",
+          "download_count": 32,
+          "duration": 748,
+          "file_id": "412551522818888",
+          "hash": "3fb60c84e52d5b6d5475e1f9c37f0a0eb81e80283724f5ee9623687113a416b0",
+          "name": "颐海国际20261224.mp3",
+          "size": 2116984,
+          "source": "talk"
+        },
+        {
+          "create_time": "2026-12-27T02:59:18.887+0800",
+          "download_count": 31,
+          "duration": 182,
+          "file_id": "584558544181284",
+          "hash": "67b0a8b164fb82d58f9eeb4039f9396a17efe3a1594ba8d95d29b6ce228de687",
+          "name": "策略-盘前5分钟20261224.mp3",
+          "size": 512464,
+          "source": "talk"
+        }
+      ],
+      "group": {
+        "group_id": "28512858211281",
+        "name": "⭕ 浑水调研Plus"
+      },
+      "images": [],
+      "modify_time": "",
+      "owner": {
+        "alias": "续费优惠 联系wei信",
+        "avatar_url": "https://images.zsxq.com/FoVIElDNuWcJ0WyaG75fKQWY5Au4?imageMogr2/auto-orient/thumbnail/150x/format/jpg/blur/1x0/quality/75/ignore-error/1&e=1801411199&token=q6iZ0sQtf9U7s1qz0r4yMawNq3-u2w6lbnai6y2J:SdF6FNh6FUJ0CFTohXDvYD-nXg0=",
+        "name": "基业长青",
+        "user_id": "182881422214582"
+      },
+      "question": null,
+      "referenced_topic": null,
+      "stick_time": "",
+      "sticky": false,
+      "text_type": "",
+      "title": "「文件」",
+      "topic_id": "55521855821155214",
+      "type": "talk",
+      "vote": null
+    }
+  ]
+}
