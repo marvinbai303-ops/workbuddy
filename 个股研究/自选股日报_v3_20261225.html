@@ -127,6 +127,12 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
 .chart-body svg{width:100%;height:auto;display:block;}
 .legend-inline{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#66707F;padding:2px 4px 4px;}
 .legend-inline i{display:inline-block;width:14px;height:2px;vertical-align:3px;margin-right:4px;}
+.bond-win{display:inline-flex;gap:5px;align-items:center;}
+.bond-win button{font:inherit;font-size:11px;line-height:1;padding:4px 10px;border:1px solid var(--line);background:#fff;border-radius:999px;color:#66707F;cursor:pointer;transition:.15s;}
+.bond-win button:hover{border-color:#B8892E;color:#B8892E;}
+.bond-win button.on{background:#1E3A5F;border-color:#1E3A5F;color:#fff;font-weight:600;}
+#bond-chart{position:relative;}
+.bond-tip{position:absolute;left:0;top:0;display:none;pointer-events:none;background:rgba(24,33,47,.94);color:#fff;font-size:11px;line-height:1.65;padding:7px 10px;border-radius:8px;white-space:nowrap;z-index:9;box-shadow:0 6px 18px rgba(15,25,40,.22);font-variant-numeric:tabular-nums;}
 .footer{font-size:11.5px;color:#8B94A3;line-height:1.9;padding:6px 4px 0;}
 .footer b{color:#5B6676;font-weight:600;}
 @media (max-width:1080px){
@@ -409,7 +415,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
         <tr><td><b>小作文/舆情</b></td><td>星球、标的、要点、可信度、证实状态</td><td><b>知识星球（zsxq-cli）</b></td><td>盘后汇总</td><td>已接入：2 个星球 240 条 / 命中 48 条；180K Research 无权限；排除公众号/股吧/雪球</td></tr>
         <tr><td><b>事件日历</b></td><td>解禁、减持、股东大会、分红、调样、审批</td><td>AlphaClue stock_events（T+1）+ 公告校验</td><td>盘后</td><td>已接入：窗口 12-28~01-11 命中 17 条；无解禁/业绩预告</td></tr>
         <tr><td><b>指数与估值</b></td><td>上证/创业板/科创50/沪深300/中证1000/中证2000/微盘股/恒指/恒生科技 的涨跌、PE、3/5/10年分位</td><td>Wind · get_index_price_indicators + get_index_fundamentals</td><td>收盘后</td><td>港股取 12-24（12-25 圣诞休市）；微盘股 PE 为负不展示分位</td></tr>
-        <tr><td><b>股债利差</b></td><td>同花顺全A加权 PE 与 10Y 国债收益率 → 利差五年周频序列、均值±1/2σ、历史分位</td><td>iFinD 历史 PE 全量 CSV + iFinD EDB 中债 10Y</td><td><b>周更（每周一）</b></td><td>每周一随 09:00 批次重算；图见 §08</td></tr>
+        <tr><td><b>股债利差</b></td><td>同花顺全A加权 PE 与 10Y 国债收益率 → 利差五年周频序列、滚动±1/2σ 通道（默认52周）、历史分位</td><td>iFinD 历史 PE 全量 CSV + iFinD EDB 中债 10Y</td><td><b>周更（每周一）</b></td><td>每周一随 09:00 批次重算；图见 §08</td></tr>
         <tr><td><b>D2/D4/D6/D8</b></td><td>代理变量、拥挤度分位、风险事件、调研</td><td>iFinD EDB / Wind / 互动易（待接入）</td><td>每日</td><td>跟踪点保留，未接入数据</td></tr>
       </tbody>
     </table>
@@ -421,7 +427,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
     <div class="tl-item"><div class="tm">17:00 后</div><div class="tt">公告 / 日历</div><div class="td">盘后公告陆续披露；事件日历 T−10 可当日取。</div></div>
     <div class="tl-item"><div class="tm">18:00 后</div><div class="tt">龙虎榜</div><div class="td">全市场龙虎榜盘后披露，与自选取交集。</div></div>
     <div class="tl-item"><div class="tm">19:00</div><div class="tt">单班一次生成</div><div class="td"><b>唯一不能当日拿到的只有融资融券（T+1 早间）。</b>日报直接展示 T−1 数据并标数据日，不必等次日。</div></div>
-    <div class="tl-item"><div class="tm">周五 19:00</div><div class="tt">周频更新</div><div class="td">股债利差五年序列（全A PE 与 10Y 国债），更新 ±σ 带与分位。</div></div>
+    <div class="tl-item"><div class="tm">周五 19:00</div><div class="tt">周频更新</div><div class="td">股债利差五年序列（全A PE 与 10Y 国债），更新滚动 ±σ 带与分位。</div></div>
     <div class="tl-item"><div class="tm">可选 · 次日 08:30</div><div class="tt">只补融资增量</div><div class="td">若必须看当日融资，可不重跑全文，仅追加融资表；或把主任务整体改到 08:30 盘前单班。</div></div>
   </div>
   <div class="callout info" style="margin-top:10px;margin-bottom:0;"><span class="tagline">结论</span>不必分两天排任务：<b>收盘后 19:00 一次即可覆盖除融资外的全部数据</b>；融资融券为 T+1 早间披露，接受“T−1 数据日”标注就不需要第二天再跑。若业务上必须使用当日融资，则把整个日报统一挪到次日 08:30 盘前一次生成（而不是拆两班）。股债利差属周频低敏数据，每周五顺带更新。</div>
@@ -475,19 +481,23 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
   </div>
   <div class="tbl-cap">来源：Wind get_index_price_indicators（涨跌、PE）与 get_index_fundamentals（PE 的 3/5/10 年分位）。已剔除深证成指、中证500、恒生中国企业；新增中证2000、万得微盘股指数。微盘股指数整体法 PE 为负（约 −23 倍），PE 与历史分位不适用，以“—”展示。</div>
 
-  <h3 class="sec" style="margin-top:16px">股债利差 · 近五年周频走势与 ±1σ / ±2σ 通道</h3>
+  <h3 class="sec" style="margin-top:16px">股债利差 · 近五年周频走势与滚动 ±1σ / ±2σ 通道</h3>
   <div class="bond-stats" id="bond-stats"></div>
   <div class="chart-wrap">
     <div class="chart-head">
       <span><b>股债利差</b> = 同花顺全A(加权) PE 倒数 − 10 年期国债到期收益率（单位：百分点）</span>
-      <span id="bond-meta">周频 · 截至 —</span>
+      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="bond-meta">周频 · 截至 —</span>
+        <span class="bond-win" id="bond-win" role="group" aria-label="滚动窗口"><button type="button" data-w="26">26周</button><button type="button" data-w="52" class="on">52周</button><button type="button" data-w="104">104周</button></span>
+      </span>
     </div>
     <div class="legend-inline">
       <span><i style="background:#1E3A5F"></i>股债利差（周）</span>
-      <span><i style="background:#B8892E"></i>五年均值</span>
-      <span><i style="background:#D9B36C"></i>±1σ</span>
-      <span><i style="background:#E6CFA6"></i>±2σ</span>
+      <span><i style="background:#B8892E"></i>滚动均值</span>
+      <span><i style="background:#D09E58;height:3px"></i>滚动 ±1σ 带 / 线</span>
+      <span><i style="background:#E6CFA6;height:3px"></i>滚动 ±2σ 带 / 线</span>
       <span><i style="background:#C8403C;width:8px;height:8px;border-radius:50%"></i>当前</span>
+      <span style="color:#98A2B3">悬停曲线可查看任意一周读数</span>
     </div>
     <div class="chart-body" id="bond-chart"></div>
   </div>
@@ -495,7 +505,7 @@ table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
 </section>
 
 <div class="footer">
-  <p><b>数据与口径说明：</b>自选清单为妙想自选接口 2026-12-28 刷新结果（61 只，与 12-26 持平）；行情快照为 2026-12-25 收盘；近两年日线与三日行情为同花顺 fuyao；融资融券为 iFinD 2026-12-25 数据（T+1 早间披露，最新可得）；龙虎榜为同花顺 2026-12-25 全市场榜单；指数、PE 与分位为 Wind；股债利差由 iFinD 同花顺全A加权 PE 全量历史与中债 10 年期国债收益率构造，周频，截至 2026-12-25。</p>
+  <p><b>数据与口径说明：</b>自选清单为妙想自选接口 2026-12-28 刷新结果（61 只，与 12-26 持平）；行情快照为 2026-12-25 收盘；近两年日线与三日行情为同花顺 fuyao；融资融券为 iFinD 2026-12-25 数据（T+1 早间披露，最新可得）；龙虎榜为同花顺 2026-12-25 全市场榜单；指数、PE 与分位为 Wind；股债利差由 iFinD 同花顺全A加权 PE 全量历史与中债 10 年期国债收益率构造，周频，截至 2026-12-25；±1σ / ±2σ 为滚动窗口口径（默认 52 周，可切 26 / 104 周），非全样本固定值。</p>
   <p><b>信源与局限：</b>公告为妙想（东财公告库）12-24~12-28 检索结果，附原文链接；卖方观点为 AlphaClue 研报库近一周（12-21~12-28）检索结果，超出一周的报告一律不展示，评级与目标价仅代表机构观点；知识星球仅取自有权限的 2 个星球（浑水调研Plus、短评&amp;信息），180K Research 因未开通 Skill 权限未读取，星球内容须经公告交叉验证；事件日历为 AlphaClue stock_events（T+1），窗口内未返回解禁/业绩预告类事件。</p>
   <p><b>免责声明：</b>本页为个人研究模板，不构成投资建议。股市有风险，决策需独立判断。</p>
 </div>
@@ -653,60 +663,135 @@ function gcard(g){
   </tr>`).join('');
 })();
 
-/* ---------- 08 bond spread chart ---------- */
+/* ---------- 08 bond spread chart（滚动 ±σ 通道） ---------- */
 (function(){
-  const H = DATA.bondHist, S = H.stats, P = H.points, B = DATA.bond;
-  const grade = S.pct>=90?'极高':S.pct>=75?'偏高':S.pct>=50?'中性偏高':S.pct>=25?'中性偏低':'偏低';
-  $('#bond-stats').innerHTML = `
-    <div class="bcard"><div class="l">当前股债利差（${H.date}）</div><div class="v up">${fmt(S.cur,2)}%</div><div class="s">近五年 ${fmt(S.pct,1)}% 分位 · ${grade}区间</div></div>
-    <div class="bcard"><div class="l">五年均值 / 标准差</div><div class="v">${fmt(S.mean,2)}% <span style="font-size:13px;color:#66707F;font-weight:500">± ${fmt(S.sd,2)}pct</span></div><div class="s">当前较均值 ${S.z>=0?'+':''}${fmt(S.z,2)}σ（z 值）</div></div>
-    <div class="bcard"><div class="l">±1σ 通道</div><div class="v" style="font-size:17px">${fmt(S.m1,2)}% ~ ${fmt(S.p1,2)}%</div><div class="s">均值减/加一倍标准差</div></div>
-    <div class="bcard"><div class="l">±2σ 通道</div><div class="v" style="font-size:17px">${fmt(S.m2,2)}% ~ ${fmt(S.p2,2)}%</div><div class="s">五年极值区间 ${fmt(S.vmin,2)}% ~ ${fmt(S.vmax,2)}%</div></div>`;
-  $('#bond-meta').textContent = `周频 · 截至 ${H.date} · 共 ${S.n} 周`;
-
+  const H = DATA.bondHist, S = H.stats, P = H.points;
   const W=1160,Ht=350,L=54,R=16,T=16,Bm=30, pw=W-L-R, ph=Ht-T-Bm;
-  const lo=Math.floor((Math.min(S.vmin, S.m2)-0.15)*2)/2, hi=Math.ceil((Math.max(S.vmax,S.p2)+0.15)*2)/2;
-  const X = i => L + i/(P.length-1)*pw;
-  const Y = v => T + (hi-v)/(hi-lo)*ph;
-  const band=(a,b,fill)=>`<rect x="${L}" y="${Y(b).toFixed(1)}" width="${pw}" height="${(Y(a)-Y(b)).toFixed(1)}" fill="${fill}"/>`;
-  let svg = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="近五年股债利差周频走势">`;
-  svg += band(S.m2,S.p2,'#FBF3E4') + band(S.m1,S.p1,'#F5E6C6');
-  // y grid & labels
-  for(let v=lo; v<=hi+1e-9; v+=0.5){
-    const y=Y(v).toFixed(1);
-    svg += `<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="#E8ECF2" stroke-width="1"/>`;
-    svg += `<text x="${L-8}" y="${(+y+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#8B94A3">${v.toFixed(1)}</text>`;
-  }
-  // horizontal reference lines
-  const hline=(v,color,dash,w,label)=>`<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${L+pw}" y2="${Y(v).toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash}"/>
-    <text x="${L+pw-4}" y="${(Y(v)-4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${color}">${label} ${fmt(v,2)}%</text>`;
-  svg += hline(S.p2,'#C9A45E','4 3',1,'+2σ');
-  svg += hline(S.p1,'#C09A4E','4 3',1,'+1σ');
-  svg += hline(S.mean,'#B8892E','',1.2,'均值');
-  svg += hline(S.m1,'#C09A4E','4 3',1,'−1σ');
-  svg += hline(S.m2,'#C9A45E','4 3',1,'−2σ');
-  // spread line
-  const pts = P.map((p,i)=>`${X(i).toFixed(1)},${Y(p.s).toFixed(1)}`).join(' ');
-  svg += `<polyline points="${pts}" fill="none" stroke="#1E3A5F" stroke-width="1.7" stroke-linejoin="round"/>`;
-  // x year labels
-  let seen={};
-  P.forEach((p,i)=>{
-    const yr=p.d.slice(0,4);
-    if(!seen[yr]){ seen[yr]=true;
-      svg += `<line x1="${X(i).toFixed(1)}" y1="${T+ph}" x2="${X(i).toFixed(1)}" y2="${T+ph+4}" stroke="#C4CCD8"/>`;
-      svg += `<text x="${X(i).toFixed(1)}" y="${T+ph+17}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#8B94A3">${yr}</text>`;
-    }
-  });
-  // current point
-  const ci=P.length-1, cx=X(ci).toFixed(1), cy=Y(P[ci].s).toFixed(1);
-  svg += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="#C8403C" stroke="#fff" stroke-width="1.5"/>`;
-  svg += `<text x="${(+cx-8).toFixed(1)}" y="${(+cy-9).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="650" fill="#C8403C">当前 ${fmt(P[ci].s,2)}%</text>`;
-  svg += `<text x="${L+6}" y="${T+12}" font-size="10.5" fill="#98A2B3">单位：百分点（pct）</text>`;
-  svg += `</svg>`;
-  $('#bond-chart').innerHTML = svg;
+  const $chart = $('#bond-chart');
 
-  const pos = S.cur>=S.p1 ? '已触及/高于 +1σ' : (S.cur>=S.mean ? '位于均值与 +1σ 之间' : '位于均值下方');
-  $('#bond-note').innerHTML = `<span class="tagline">当前处于什么分位</span>截至 <b>${H.date}</b>（周频，共 ${S.n} 周）：股债利差 <b>${fmt(S.cur,2)}%</b>，处于近五年 <b>${fmt(S.pct,1)}% 分位（${grade}）</b>；五年均值 ${fmt(S.mean,2)}%、标准差 ${fmt(S.sd,2)}pct，当前较均值 <b>${S.z>=0?'+':''}${fmt(S.z,2)} 倍标准差</b>，${pos}（+1σ=${fmt(S.p1,2)}%，+2σ=${fmt(S.p2,2)}%）。读法：利差越高，股票相对债券的补偿越厚、性价比越高；当前处于历史偏高水平但未进入 +2σ 极端区。该指标为周频低敏数据，可每周五更新一次。`;
+  function rollStats(w){
+    const out = new Array(P.length).fill(null);
+    for(let i=w-1;i<P.length;i++){
+      const arr = P.slice(i-w+1,i+1).map(x=>x.s);
+      const m = arr.reduce((a,b)=>a+b,0)/arr.length;
+      const sd = Math.sqrt(arr.reduce((a,b)=>a+(b-m)*(b-m),0)/(arr.length-1));
+      out[i] = {m:m, sd:sd, u1:m+sd, l1:m-sd, u2:m+2*sd, l2:m-2*sd, z: sd>0?(P[i].s-m)/sd:0};
+    }
+    return out;
+  }
+
+  function render(w){
+    const R = rollStats(w);
+    const last = R[R.length-1];
+    const cNow = P[P.length-1];
+    const grade = S.pct>=90?'极高':S.pct>=75?'偏高':S.pct>=50?'中性偏高':S.pct>=25?'中性偏低':'偏低';
+    const z = last.z;
+    const zone = z>=2?'已进入 +2σ 以上极端区':z>=1?'位于 +1σ 至 +2σ 之间':z>=0?'位于滚动均值与 +1σ 之间':z>=-1?'位于滚动均值与 −1σ 之间':z>-2?'位于 −1σ 至 −2σ 之间':'已跌破 −2σ 极端区';
+
+    $('#bond-stats').innerHTML = `
+      <div class="bcard"><div class="l">当前股债利差（${H.date}）</div><div class="v up">${fmt(S.cur,2)}%</div><div class="s">近五年 ${fmt(S.pct,1)}% 分位 · ${grade}区间</div></div>
+      <div class="bcard"><div class="l">滚动均值 / 标准差（${w}周）</div><div class="v">${fmt(last.m,2)}% <span style="font-size:13px;color:#66707F;font-weight:500">± ${fmt(last.sd,2)}pct</span></div><div class="s">全样本 5 年均值 ${fmt(S.mean,2)}% / σ ${fmt(S.sd,2)}（仅作参照）</div></div>
+      <div class="bcard"><div class="l">滚动 ±1σ 通道（${w}周）</div><div class="v" style="font-size:17px">${fmt(last.l1,2)}% ~ ${fmt(last.u1,2)}%</div><div class="s">滚动均值 ± 1×滚动标准差</div></div>
+      <div class="bcard"><div class="l">滚动 ±2σ 通道（${w}周）</div><div class="v" style="font-size:17px">${fmt(last.l2,2)}% ~ ${fmt(last.u2,2)}%</div><div class="s">五年极值区间 ${fmt(S.vmin,2)}% ~ ${fmt(S.vmax,2)}%</div></div>`;
+    $('#bond-meta').textContent = `周频 · 截至 ${H.date} · 共 ${S.n} 周 · 滚动 ${w} 周`;
+
+    const valid = R.filter(r=>r);
+    const lows = Math.min(S.vmin, ...valid.map(r=>r.l2));
+    const highs = Math.max(S.vmax, ...valid.map(r=>r.u2));
+    const lo = Math.floor((lows-0.15)*2)/2, hi = Math.ceil((highs+0.15)*2)/2;
+    const X = i => L + i/(P.length-1)*pw;
+    const Y = v => T + (hi-v)/(hi-lo)*ph;
+    const seg = []; R.forEach((r,i)=>{ if(r) seg.push(i); });
+
+    const bandPath = (topK,botK,fill)=>{
+      let d='';
+      seg.forEach((i,k)=>{ d += (k?'L':'M') + X(i).toFixed(1) + ' ' + Y(R[i][topK]).toFixed(1) + ' '; });
+      for(let k=seg.length-1;k>=0;k--){ const i=seg[k]; d += 'L' + X(i).toFixed(1) + ' ' + Y(R[i][botK]).toFixed(1) + ' '; }
+      return `<path d="${d}Z" fill="${fill}"/>`;
+    };
+    const linePath = (key,color,dash,width)=>{
+      let d='';
+      seg.forEach((i,k)=>{ d += (k?'L':'M') + X(i).toFixed(1) + ' ' + Y(R[i][key]).toFixed(1) + ' '; });
+      return d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linejoin="round"/>` : '';
+    };
+
+    let svg = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="近五年股债利差周频走势（滚动通道）">`;
+    for(let v=lo; v<=hi+1e-9; v+=0.5){
+      const y = Y(v).toFixed(1);
+      svg += `<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="#E8ECF2" stroke-width="1"/>`;
+      svg += `<text x="${L-8}" y="${(+y+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#8B94A3">${v.toFixed(1)}</text>`;
+    }
+    svg += bandPath('u2','l2','#FBF3E4') + bandPath('u1','l1','#F5E6C6');
+    svg += linePath('u2','#C9A45E','4 3',1) + linePath('l2','#C9A45E','4 3',1);
+    svg += linePath('u1','#C09A4E','4 3',1) + linePath('l1','#C09A4E','4 3',1);
+    svg += linePath('m','#B8892E','',1.3);
+
+    const tag = (v,label,color)=>{
+      const y = Y(v);
+      return `<text x="${L+pw-4}" y="${(y-4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${color}">${label} ${fmt(v,2)}%</text>`;
+    };
+    svg += tag(last.u2,'+2σ','#C9A45E') + tag(last.u1,'+1σ','#C09A4E') + tag(last.m,'滚动均值','#B8892E') + tag(last.l1,'−1σ','#C09A4E') + tag(last.l2,'−2σ','#C9A45E');
+
+    const pts = P.map((p,i)=>`${X(i).toFixed(1)},${Y(p.s).toFixed(1)}`).join(' ');
+    svg += `<polyline points="${pts}" fill="none" stroke="#1E3A5F" stroke-width="1.7" stroke-linejoin="round"/>`;
+
+    let seen = {};
+    P.forEach((p,i)=>{
+      const yr = p.d.slice(0,4);
+      if(!seen[yr]){ seen[yr]=true;
+        svg += `<line x1="${X(i).toFixed(1)}" y1="${T+ph}" x2="${X(i).toFixed(1)}" y2="${T+ph+4}" stroke="#C4CCD8"/>`;
+        svg += `<text x="${X(i).toFixed(1)}" y="${T+ph+17}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#8B94A3">${yr}</text>`;
+      }
+    });
+
+    const ci = P.length-1, cx = X(ci).toFixed(1), cy = Y(P[ci].s).toFixed(1);
+    svg += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="#C8403C" stroke="#fff" stroke-width="1.5"/>`;
+    svg += `<text x="${(+cx-8).toFixed(1)}" y="${(+cy-9).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="650" fill="#C8403C">当前 ${fmt(P[ci].s,2)}%</text>`;
+    svg += `<text x="${L+6}" y="${T+12}" font-size="10.5" fill="#98A2B3">单位：百分点（pct）· 阴影为滚动 ${w} 周 ±1σ / ±2σ 通道</text>`;
+
+    svg += `<line id="bond-guide" x1="0" y1="${T}" x2="0" y2="${T+ph}" stroke="#8B94A3" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+    svg += `<circle id="bond-hdot" cx="0" cy="0" r="3.4" fill="#1E3A5F" stroke="#fff" stroke-width="1.2" opacity="0"/>`;
+    svg += `<rect id="bond-hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair"/>`;
+    svg += `</svg><div class="bond-tip" id="bond-tip"></div>`;
+    $chart.innerHTML = svg;
+
+    const svgEl = $chart.querySelector('svg');
+    const guide = $chart.querySelector('#bond-guide'), hdot = $chart.querySelector('#bond-hdot');
+    const tip = $chart.querySelector('#bond-tip'), hit = $chart.querySelector('#bond-hit');
+    hit.addEventListener('mousemove', (ev)=>{
+      const rect = svgEl.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) / rect.width * W;
+      let idx = Math.round((sx - L)/pw*(P.length-1));
+      idx = Math.max(0, Math.min(P.length-1, idx));
+      const x = X(idx), pp = P[idx], r = R[idx];
+      guide.setAttribute('x1', x.toFixed(1)); guide.setAttribute('x2', x.toFixed(1)); guide.setAttribute('opacity','1');
+      hdot.setAttribute('cx', x.toFixed(1)); hdot.setAttribute('cy', Y(pp.s).toFixed(1)); hdot.setAttribute('opacity','1');
+      const rtxt = r
+        ? `滚动均值 ${fmt(r.m,2)}% · σ ${fmt(r.sd,2)}<br>±1σ ${fmt(r.l1,2)}~${fmt(r.u1,2)} · ±2σ ${fmt(r.l2,2)}~${fmt(r.u2,2)}<br>z = ${r.z>=0?'+':''}${fmt(r.z,2)}σ`
+        : `滚动窗口不足 ${w} 周，暂不计算通道`;
+      tip.innerHTML = `<b>${pp.d}</b><br>股债利差 <b>${fmt(pp.s,2)}%</b><br>${rtxt}`;
+      tip.style.display = 'block';
+      const wrap = $chart.getBoundingClientRect();
+      const px = ev.clientX - wrap.left, py = ev.clientY - wrap.top;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = px + 14; if(left + tw > wrap.width - 4) left = Math.max(4, px - tw - 14);
+      const top = Math.max(4, py - th - 10);
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    });
+    hit.addEventListener('mouseleave', ()=>{
+      guide.setAttribute('opacity','0'); hdot.setAttribute('opacity','0'); tip.style.display='none';
+    });
+
+    $('#bond-note').innerHTML = `<span class="tagline">当前处于什么分位</span>截至 <b>${H.date}</b>（周频，共 ${S.n} 周）：股债利差 <b>${fmt(S.cur,2)}%</b>，处于近五年 <b>${fmt(S.pct,1)}% 分位（${grade}）</b>；滚动 ${w} 周均值 ${fmt(last.m,2)}%、标准差 ${fmt(last.sd,2)}pct，当前较滚动均值 <b>${z>=0?'+':''}${fmt(z,2)} 倍标准差</b>，${zone}（滚动 +1σ=${fmt(last.u1,2)}%，+2σ=${fmt(last.u2,2)}%）。通道已改为滚动口径：每新增一周，均值与 σ 随窗口两端同步滑动重算，不再使用全样本固定值（全样本均值 ${fmt(S.mean,2)}%、σ ${fmt(S.sd,2)} 仅作参照）；默认 52 周，可切换 26 / 104 周，悬停曲线可查看任意一周的通道读数。读法：利差越高，股票相对债券的补偿越厚、性价比越高。`;
+  }
+
+  $('#bond-win').addEventListener('click', (e)=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    document.querySelectorAll('#bond-win button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    render(+btn.dataset.w);
+  });
+  render(52);
 })();
 </script>
 </body>

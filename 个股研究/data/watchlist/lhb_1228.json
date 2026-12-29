@@ -1,0 +1,1766 @@
+{
+ "ok": true,
+ "command": "special.dragon-tiger",
+ "data": {
+  "timestamp": 1798387200000,
+  "count": 75,
+  "board_type": "all",
+  "trade_date": "2026-12-28",
+  "stock_count": 71,
+  "stock_items": [
+   {
+    "thscode": "002086.SZ",
+    "ticker": "002086",
+    "name": "东方海洋",
+    "change": -0.100567,
+    "concept_list": [
+     {
+      "name": "幽门螺杆菌概念"
+     },
+     {
+      "name": "猴痘概念"
+     },
+     {
+      "name": "预制菜"
+     }
+    ],
+    "net_value": -115050287.28,
+    "net_rate": -0.03297552,
+    "hot_rank": 1,
+    "buy_value": 311709106.86,
+    "sell_value": 426759394.14,
+    "range_days": 1,
+    "org_net_value": -41507154,
+    "hot_money_net_value": -12980031.6
+   },
+   {
+    "thscode": "002242.SZ",
+    "ticker": "002242",
+    "name": "九阳股份",
+    "change": -0.1,
+    "concept_list": [
+     {
+      "name": "智能家居"
+     },
+     {
+      "name": "净水概念"
+     },
+     {
+      "name": "绿色电力"
+     }
+    ],
+    "net_value": -660944650.13,
+    "net_rate": -0.076202,
+    "hot_rank": 2,
+    "buy_value": 632495887.69,
+    "sell_value": 1293440537.82,
+    "range_days": 3,
+    "hot_money_net_value": 28769984.45
+   },
+   {
+    "thscode": "002242.SZ",
+    "ticker": "002242",
+    "name": "九阳股份",
+    "change": -0.1,
+    "concept_list": [
+     {
+      "name": "智能家居"
+     },
+     {
+      "name": "净水概念"
+     },
+     {
+      "name": "绿色电力"
+     }
+    ],
+    "net_value": 126520385.92,
+    "net_rate": 0.05680769,
+    "hot_rank": 2,
+    "buy_value": 276193272.84,
+    "sell_value": 149672886.92,
+    "range_days": 1,
+    "org_net_value": 29546281.44,
+    "hot_money_net_value": -32319174.23
+   },
+   {
+    "thscode": "002212.SZ",
+    "ticker": "002212",
+    "name": "天融信",
+    "change": 0.100354,
+    "concept_list": [
+     {
+      "name": "财税数字化"
+     },
+     {
+      "name": "EDR概念"
+     },
+     {
+      "name": "华为鲲鹏"
+     }
+    ],
+    "net_value": 204959662.96,
+    "net_rate": 0.08519347,
+    "hot_rank": 4,
+    "buy_value": 412121629.68,
+    "sell_value": 207161966.72,
+    "limit_reason": "后量子密码+网络安全+AI安全",
+    "range_days": 1,
+    "org_net_value": 23204141.46
+   },
+   {
+    "thscode": "002045.SZ",
+    "ticker": "002045",
+    "name": "国光电器",
+    "change": 0.100343,
+    "concept_list": [
+     {
+      "name": "智能音箱"
+     },
+     {
+      "name": "NFT概念"
+     },
+     {
+      "name": "ChatGPT概念"
+     }
+    ],
+    "net_value": 121970358.15,
+    "net_rate": 0.05838833,
+    "hot_rank": 6,
+    "buy_value": 327322300.31,
+    "sell_value": 205351942.16,
+    "limit_reason": "AI智能硬件+端侧AI+股权激励",
+    "range_days": 1,
+    "org_net_value": -42650391,
+    "hot_money_net_value": 99399379
+   },
+   {
+    "thscode": "000555.SZ",
+    "ticker": "000555",
+    "name": "神州信息",
+    "change": 0.100389,
+    "concept_list": [
+     {
+      "name": "数字货币"
+     },
+     {
+      "name": "财税数字化"
+     },
+     {
+      "name": "华为鲲鹏"
+     }
+    ],
+    "net_value": 249224433.8,
+    "net_rate": 0.08189172,
+    "hot_rank": 7,
+    "buy_value": 402602389.23,
+    "sell_value": 153377955.43,
+    "limit_reason": "量子科技+银行核心系统+AI应用+华为昇腾",
+    "range_days": 1,
+    "org_net_value": 42474768.2,
+    "hot_money_net_value": 47306176.5
+   },
+   {
+    "thscode": "002467.SZ",
+    "ticker": "002467",
+    "name": "二六三",
+    "change": -0.100291,
+    "concept_list": [
+     {
+      "name": "云办公"
+     },
+     {
+      "name": "Web3.0"
+     },
+     {
+      "name": "智慧政务"
+     }
+    ],
+    "net_value": -34440837.7,
+    "net_rate": -0.01599892,
+    "hot_rank": 8,
+    "buy_value": 187907477.19,
+    "sell_value": 222348314.89,
+    "range_days": 1,
+    "org_net_value": -14351141,
+    "hot_money_net_value": 39735967.45
+   },
+   {
+    "thscode": "002104.SZ",
+    "ticker": "002104",
+    "name": "恒宝股份",
+    "change": -0.072971,
+    "concept_list": [
+     {
+      "name": "移动支付"
+     },
+     {
+      "name": "数字货币"
+     },
+     {
+      "name": "电子身份证"
+     }
+    ],
+    "net_value": -87814417.55,
+    "net_rate": -0.03347944,
+    "hot_rank": 9,
+    "buy_value": 258290647.15,
+    "sell_value": 346105064.7,
+    "range_days": 1,
+    "org_net_value": 30918641.99,
+    "hot_money_net_value": -109309066.98
+   },
+   {
+    "thscode": "603232.SH",
+    "ticker": "603232",
+    "name": "格尔软件",
+    "change": 0.035743,
+    "concept_list": [
+     {
+      "name": "华为鲲鹏"
+     },
+     {
+      "name": "电子身份证"
+     },
+     {
+      "name": "数据安全"
+     }
+    ],
+    "net_value": -99210209.51,
+    "net_rate": -0.04777641,
+    "hot_rank": 10,
+    "buy_value": 149938116,
+    "sell_value": 249148325.51,
+    "range_days": 1,
+    "hot_money_net_value": 26902718.29
+   },
+   {
+    "thscode": "000837.SZ",
+    "ticker": "000837",
+    "name": "秦川机床",
+    "change": 0.100075,
+    "concept_list": [
+     {
+      "name": "工业母机"
+     },
+     {
+      "name": "减速器"
+     },
+     {
+      "name": "人形机器人"
+     }
+    ],
+    "net_value": 194392841.98,
+    "net_rate": 0.03607186,
+    "hot_rank": 12,
+    "buy_value": 713497209.66,
+    "sell_value": 519104367.68,
+    "limit_reason": "机器人概念+RV减速器+机床",
+    "range_days": 3,
+    "org_net_value": 97724413.61
+   },
+   {
+    "thscode": "000837.SZ",
+    "ticker": "000837",
+    "name": "秦川机床",
+    "change": 0.100075,
+    "concept_list": [
+     {
+      "name": "工业母机"
+     },
+     {
+      "name": "减速器"
+     },
+     {
+      "name": "人形机器人"
+     }
+    ],
+    "net_value": 93317583.94,
+    "net_rate": 0.03360405,
+    "hot_rank": 12,
+    "buy_value": 455152863.91,
+    "sell_value": 361835279.97,
+    "limit_reason": "机器人概念+RV减速器+机床",
+    "range_days": 1,
+    "org_net_value": -27627536.05,
+    "hot_money_net_value": 33602745.94
+   },
+   {
+    "thscode": "002439.SZ",
+    "ticker": "002439",
+    "name": "启明星辰",
+    "change": 0.010913,
+    "concept_list": [
+     {
+      "name": "数据安全"
+     },
+     {
+      "name": "华为欧拉"
+     },
+     {
+      "name": "华为鲲鹏"
+     }
+    ],
+    "net_value": -85586431.64,
+    "net_rate": -0.02066207,
+    "hot_rank": 13,
+    "buy_value": 375968658.8,
+    "sell_value": 461555090.44,
+    "range_days": 1,
+    "org_net_value": -20547130.58,
+    "hot_money_net_value": -135412824.92
+   },
+   {
+    "thscode": "000721.SZ",
+    "ticker": "000721",
+    "name": "西安饮食",
+    "change": -0.090069,
+    "concept_list": [
+     {
+      "name": "职业教育"
+     },
+     {
+      "name": "预制菜"
+     },
+     {
+      "name": "国企改革"
+     }
+    ],
+    "net_value": 5652746.61,
+    "net_rate": 0.00143845,
+    "hot_rank": 14,
+    "buy_value": 271930650.27,
+    "sell_value": 266277903.66,
+    "range_days": 3,
+    "hot_money_net_value": 8648996.98
+   },
+   {
+    "thscode": "000721.SZ",
+    "ticker": "000721",
+    "name": "西安饮食",
+    "change": -0.090069,
+    "concept_list": [
+     {
+      "name": "职业教育"
+     },
+     {
+      "name": "预制菜"
+     },
+     {
+      "name": "国企改革"
+     }
+    ],
+    "net_value": 11685376.16,
+    "net_rate": 0.01028234,
+    "hot_rank": 14,
+    "buy_value": 97881168.02,
+    "sell_value": 86195791.86,
+    "range_days": 1,
+    "hot_money_net_value": 5829081.22
+   },
+   {
+    "thscode": "600120.SH",
+    "ticker": "600120",
+    "name": "浙江东方",
+    "change": 0.100629,
+    "concept_list": [
+     {
+      "name": "参股券商"
+     },
+     {
+      "name": "参股保险"
+     },
+     {
+      "name": "信托概念"
+     }
+    ],
+    "net_value": 163191507.74,
+    "net_rate": 0.10763177,
+    "hot_rank": 17,
+    "buy_value": 252412252.32,
+    "sell_value": 89220744.58,
+    "limit_reason": "量子科技+金融控股+浙江国资",
+    "range_days": 3,
+    "hot_money_net_value": -49651723.42
+   },
+   {
+    "thscode": "600120.SH",
+    "ticker": "600120",
+    "name": "浙江东方",
+    "change": 0.100629,
+    "concept_list": [
+     {
+      "name": "参股券商"
+     },
+     {
+      "name": "参股保险"
+     },
+     {
+      "name": "信托概念"
+     }
+    ],
+    "net_value": 154784202.4,
+    "net_rate": 0.31120215,
+    "hot_rank": 17,
+    "buy_value": 201172493.4,
+    "sell_value": 46388291,
+    "limit_reason": "量子科技+金融控股+浙江国资",
+    "range_days": 1,
+    "hot_money_net_value": 4399432
+   },
+   {
+    "thscode": "603906.SH",
+    "ticker": "603906",
+    "name": "龙蟠科技",
+    "change": 0.069081,
+    "concept_list": [
+     {
+      "name": "动力电池回收"
+     },
+     {
+      "name": "固态电池"
+     },
+     {
+      "name": "钠离子电池"
+     }
+    ],
+    "net_value": 57847687.25,
+    "net_rate": 0.02439801,
+    "hot_rank": 20,
+    "buy_value": 298153028.92,
+    "sell_value": 240305341.67,
+    "range_days": 1,
+    "org_net_value": -55570353.14,
+    "hot_money_net_value": 52964863.59
+   },
+   {
+    "thscode": "002583.SZ",
+    "ticker": "002583",
+    "name": "海能达",
+    "change": -0.099602,
+    "concept_list": [
+     {
+      "name": "卫星导航"
+     },
+     {
+      "name": "中俄贸易概念"
+     },
+     {
+      "name": "华为汽车"
+     }
+    ],
+    "net_value": 176949892.6,
+    "net_rate": 0.08855386,
+    "hot_rank": 26,
+    "buy_value": 350223882.82,
+    "sell_value": 173273990.22,
+    "range_days": 1,
+    "org_net_value": 137358120.9,
+    "hot_money_net_value": -42456032.72
+   },
+   {
+    "thscode": "002101.SZ",
+    "ticker": "002101",
+    "name": "广东鸿图",
+    "change": -0.029081,
+    "concept_list": [
+     {
+      "name": "国企改革"
+     },
+     {
+      "name": "两轮车"
+     },
+     {
+      "name": "一体化压铸"
+     }
+    ],
+    "net_value": -28547929.88,
+    "net_rate": -0.02350346,
+    "hot_rank": 28,
+    "buy_value": 99694954.2,
+    "sell_value": 128242884.08,
+    "range_days": 1,
+    "hot_money_net_value": -20253117
+   },
+   {
+    "thscode": "002235.SZ",
+    "ticker": "002235",
+    "name": "安妮股份",
+    "change": 0.100551,
+    "concept_list": [
+     {
+      "name": "NFT概念"
+     },
+     {
+      "name": "Web3.0"
+     },
+     {
+      "name": "数据确权"
+     }
+    ],
+    "net_value": 98316460.32,
+    "net_rate": 0.06452218,
+    "hot_rank": 32,
+    "buy_value": 256680181.45,
+    "sell_value": 158363721.13,
+    "limit_reason": "版权服务+彩票印制+防伪溯源",
+    "range_days": 3,
+    "org_net_value": 8230684.56,
+    "hot_money_net_value": 53042551.72
+   },
+   {
+    "thscode": "600868.SH",
+    "ticker": "600868",
+    "name": "梅雁吉祥",
+    "change": 0.098859,
+    "concept_list": [
+     {
+      "name": "水泥概念"
+     },
+     {
+      "name": "绿色电力"
+     },
+     {
+      "name": "新型城镇化"
+     }
+    ],
+    "net_value": 119741343.93,
+    "net_rate": 0.13077836,
+    "hot_rank": 36,
+    "buy_value": 210953167.58,
+    "sell_value": 91211823.65,
+    "limit_reason": "锑银矿开采过审+水电+BPO",
+    "range_days": 3,
+    "hot_money_net_value": 21745367.47
+   },
+   {
+    "thscode": "002645.SZ",
+    "ticker": "002645",
+    "name": "华宏科技",
+    "change": 0.099705,
+    "concept_list": [
+     {
+      "name": "稀土永磁"
+     },
+     {
+      "name": "消费电子概念"
+     },
+     {
+      "name": "2026中报预增"
+     }
+    ],
+    "net_value": 170407246.6,
+    "net_rate": 0.12240914,
+    "hot_rank": 37,
+    "buy_value": 319377790.9,
+    "sell_value": 148970544.3,
+    "limit_reason": "稀土永磁+稀土氧化物+机器人",
+    "range_days": 3,
+    "org_net_value": 12497919.95,
+    "hot_money_net_value": 152810065.25
+   },
+   {
+    "thscode": "003040.SZ",
+    "ticker": "003040",
+    "name": "楚天龙",
+    "change": 0.024718,
+    "concept_list": [
+     {
+      "name": "移动支付"
+     },
+     {
+      "name": "数字货币"
+     },
+     {
+      "name": "电子身份证"
+     }
+    ],
+    "net_value": 42389766.44,
+    "net_rate": 0.02838806,
+    "hot_rank": 41,
+    "buy_value": 189653884.01,
+    "sell_value": 147264117.57,
+    "range_days": 1,
+    "org_net_value": 4198328.56,
+    "hot_money_net_value": 13918307.53
+   },
+   {
+    "thscode": "600293.SH",
+    "ticker": "600293",
+    "name": "三峡新材",
+    "change": 0.015015,
+    "concept_list": [
+     {
+      "name": "股权转让(并购重组)"
+     },
+     {
+      "name": "硅能源"
+     },
+     {
+      "name": "参股银行"
+     },
+     {
+      "name": "玻璃基板"
+     }
+    ],
+    "net_value": -20819080.23,
+    "net_rate": -0.02169938,
+    "hot_rank": 44,
+    "buy_value": 80905327.8,
+    "sell_value": 101724408.03,
+    "range_days": 1,
+    "hot_money_net_value": -17206512.23
+   },
+   {
+    "thscode": "002474.SZ",
+    "ticker": "002474",
+    "name": "榕基软件",
+    "change": 0.099842,
+    "concept_list": [
+     {
+      "name": "云办公"
+     },
+     {
+      "name": "Web3.0"
+     },
+     {
+      "name": "华为鲲鹏"
+     }
+    ],
+    "net_value": 68039381.21,
+    "net_rate": 0.0430539,
+    "hot_rank": 45,
+    "buy_value": 284495076.19,
+    "sell_value": 216455694.98,
+    "limit_reason": "数据要素+信息安全+智能政务一体机+信创",
+    "range_days": 3,
+    "org_net_value": 32455857.96,
+    "hot_money_net_value": 8109805.9
+   },
+   {
+    "thscode": "600152.SH",
+    "ticker": "600152",
+    "name": "维科技术",
+    "change": -0.002829,
+    "concept_list": [
+     {
+      "name": "锂电池概念"
+     },
+     {
+      "name": "钠离子电池"
+     },
+     {
+      "name": "固态电池"
+     }
+    ],
+    "net_value": -30191963.13,
+    "net_rate": -0.03619346,
+    "hot_rank": 80,
+    "buy_value": 63708384.1,
+    "sell_value": 93900347.23,
+    "range_days": 1,
+    "hot_money_net_value": -40865729.23
+   },
+   {
+    "thscode": "600467.SH",
+    "ticker": "600467",
+    "name": "好当家",
+    "change": -0.100334,
+    "concept_list": [
+     {
+      "name": "预制菜"
+     },
+     {
+      "name": "中韩自贸区"
+     },
+     {
+      "name": "白酒概念"
+     }
+    ],
+    "net_value": -1975192.29,
+    "net_rate": -0.00441325,
+    "hot_rank": 83,
+    "buy_value": 33014276.71,
+    "sell_value": 34989469,
+    "range_days": 1,
+    "hot_money_net_value": -4175987.29
+   },
+   {
+    "thscode": "002487.SZ",
+    "ticker": "002487",
+    "name": "大金重工",
+    "change": 0.100169,
+    "concept_list": [
+     {
+      "name": "振兴东北"
+     },
+     {
+      "name": "风电"
+     },
+     {
+      "name": "绿色电力"
+     },
+     {
+      "name": "海工装备"
+     }
+    ],
+    "net_value": 97765465.36,
+    "net_rate": 0.08885772,
+    "hot_rank": 88,
+    "buy_value": 264906146.33,
+    "sell_value": 167140680.97,
+    "limit_reason": "海上风电+海外海工交付+一体化交付",
+    "range_days": 1,
+    "org_net_value": 6092692.32,
+    "hot_money_net_value": 65921755.91
+   },
+   {
+    "thscode": "600241.SH",
+    "ticker": "600241",
+    "name": "时代万恒",
+    "change": 0.100601,
+    "concept_list": [
+     {
+      "name": "锂电池概念"
+     },
+     {
+      "name": "国企改革"
+     }
+    ],
+    "net_value": 9087316.2,
+    "net_rate": 0.08437752,
+    "hot_rank": 105,
+    "buy_value": 29796700.2,
+    "sell_value": 20709384,
+    "limit_reason": "锂电池+镍氢电池+辽宁国资",
+    "range_days": 1,
+    "hot_money_net_value": -182444
+   },
+   {
+    "thscode": "605006.SH",
+    "ticker": "605006",
+    "name": "山东玻纤",
+    "change": 0.100513,
+    "concept_list": [
+     {
+      "name": "周期"
+     },
+     {
+      "name": "国企改革"
+     },
+     {
+      "name": "风电"
+     },
+     {
+      "name": "2026中报预增"
+     }
+    ],
+    "net_value": 41174561.97,
+    "net_rate": 0.20253606,
+    "hot_rank": 108,
+    "buy_value": 64714275.57,
+    "sell_value": 23539713.6,
+    "limit_reason": "玻纤纱+风电纱+国企改革",
+    "range_days": 1,
+    "hot_money_net_value": 23222760.4
+   },
+   {
+    "thscode": "600135.SH",
+    "ticker": "600135",
+    "name": "乐凯胶片",
+    "change": 0.100154,
+    "concept_list": [
+     {
+      "name": "雄安新区"
+     },
+     {
+      "name": "光伏概念"
+     },
+     {
+      "name": "锂电池概念"
+     }
+    ],
+    "net_value": 39504113.46,
+    "net_rate": 0.66672247,
+    "hot_rank": 114,
+    "buy_value": 39504113.46,
+    "limit_reason": "影像材料+TAC膜+锂电隔膜+国企改革",
+    "range_days": 1
+   },
+   {
+    "thscode": "002821.SZ",
+    "ticker": "002821",
+    "name": "凯莱英",
+    "change": -0.099986,
+    "concept_list": [
+     {
+      "name": "创新药"
+     },
+     {
+      "name": "CRO概念"
+     },
+     {
+      "name": "减肥药"
+     }
+    ],
+    "net_value": 51100131.2,
+    "net_rate": 0.03847175,
+    "hot_rank": 123,
+    "buy_value": 297260832.96,
+    "sell_value": 246160701.76,
+    "range_days": 1,
+    "org_net_value": -77426454.49
+   },
+   {
+    "thscode": "605255.SH",
+    "ticker": "605255",
+    "name": "天普股份",
+    "change": -0.100073,
+    "concept_list": [],
+    "net_value": 0,
+    "net_rate": 0,
+    "hot_rank": 131,
+    "buy_value": 395046800,
+    "sell_value": 395046800,
+    "range_days": 10
+   },
+   {
+    "thscode": "301190.SZ",
+    "ticker": "301190",
+    "name": "善水科技",
+    "change": 0.199844,
+    "concept_list": [
+     {
+      "name": "幽门螺杆菌概念"
+     },
+     {
+      "name": "染料"
+     },
+     {
+      "name": "参股银行"
+     }
+    ],
+    "net_value": 111974836.19,
+    "net_rate": 0.13504439,
+    "hot_rank": 135,
+    "buy_value": 178334649.45,
+    "sell_value": 66359813.26,
+    "limit_reason": "染料中间体+回购注销+农药医药中间体",
+    "range_days": 1,
+    "org_net_value": 33912394.54,
+    "hot_money_net_value": -4644914.44
+   },
+   {
+    "thscode": "600721.SH",
+    "ticker": "600721",
+    "name": "百花医药",
+    "change": -0.037079,
+    "concept_list": [
+     {
+      "name": "减肥药"
+     },
+     {
+      "name": "CRO概念"
+     },
+     {
+      "name": "细胞免疫治疗"
+     }
+    ],
+    "net_value": 10532086.62,
+    "net_rate": 0.01529151,
+    "hot_rank": 144,
+    "buy_value": 78872250.62,
+    "sell_value": 68340164,
+    "range_days": 1,
+    "hot_money_net_value": 36919693.62
+   },
+   {
+    "thscode": "300340.SZ",
+    "ticker": "300340",
+    "name": "科恒股份",
+    "change": 0.076736,
+    "concept_list": [
+     {
+      "name": "小金属概念"
+     },
+     {
+      "name": "固态电池"
+     },
+     {
+      "name": "钠离子电池"
+     }
+    ],
+    "net_value": -10242872.85,
+    "net_rate": -0.01209777,
+    "hot_rank": 151,
+    "buy_value": 95853013.72,
+    "sell_value": 106095886.57,
+    "range_days": 3,
+    "org_net_value": 6571827.6,
+    "hot_money_net_value": -550995
+   },
+   {
+    "thscode": "605378.SH",
+    "ticker": "605378",
+    "name": "野马电池",
+    "change": -0.100115,
+    "concept_list": [
+     {
+      "name": "长三角一体化"
+     },
+     {
+      "name": "共同富裕示范区"
+     },
+     {
+      "name": "锂电池概念"
+     }
+    ],
+    "net_value": -3695345.03,
+    "net_rate": -0.01314292,
+    "hot_rank": 163,
+    "buy_value": 14497616,
+    "sell_value": 18192961.03,
+    "range_days": 1,
+    "hot_money_net_value": -1267875.03
+   },
+   {
+    "thscode": "300488.SZ",
+    "ticker": "300488",
+    "name": "恒锋工具",
+    "change": 0.083419,
+    "concept_list": [
+     {
+      "name": "人形机器人"
+     },
+     {
+      "name": "工业母机"
+     },
+     {
+      "name": "减速器"
+     }
+    ],
+    "net_value": 32691013.57,
+    "net_rate": 0.00964266,
+    "hot_rank": 173,
+    "buy_value": 506802455.26,
+    "sell_value": 474111441.69,
+    "range_days": 3,
+    "org_net_value": 40966357.5
+   },
+   {
+    "thscode": "300044.SZ",
+    "ticker": "300044",
+    "name": "*ST赛为",
+    "change": 0.210526,
+    "concept_list": [
+     {
+      "name": "网络游戏"
+     },
+     {
+      "name": "手机游戏"
+     },
+     {
+      "name": "ST板块"
+     }
+    ],
+    "net_value": -414063.8,
+    "net_rate": -0.00515702,
+    "hot_rank": 188,
+    "buy_value": 7515158.6,
+    "sell_value": 7929222.4,
+    "limit_reason": "超跌反弹+退市风险+智慧城市",
+    "range_days": 1,
+    "hot_money_net_value": -414063.8
+   },
+   {
+    "thscode": "002269.SZ",
+    "ticker": "002269",
+    "name": "美邦服饰",
+    "change": -0.090909,
+    "concept_list": [],
+    "net_value": 0,
+    "net_rate": 0,
+    "hot_rank": 194,
+    "buy_value": 332397493.15,
+    "sell_value": 332397493.15,
+    "range_days": 10
+   },
+   {
+    "thscode": "688635.SH",
+    "ticker": "688635",
+    "name": "长进光子",
+    "change": 0.199985,
+    "concept_list": [
+     {
+      "name": "光纤概念"
+     },
+     {
+      "name": "科创次新股"
+     },
+     {
+      "name": "注册制次新股"
+     }
+    ],
+    "net_value": 50688140.55,
+    "net_rate": 0.11571463,
+    "hot_rank": 195,
+    "buy_value": 108318058.47,
+    "sell_value": 57629917.92,
+    "limit_reason": "特种光纤+光纤概念+商业航天",
+    "range_days": 1,
+    "hot_money_net_value": 77534449.26
+   },
+   {
+    "thscode": "301053.SZ",
+    "ticker": "301053",
+    "name": "远信工业",
+    "change": 0.200108,
+    "concept_list": [
+     {
+      "name": "专精特新"
+     },
+     {
+      "name": "新型工业化"
+     },
+     {
+      "name": "一带一路"
+     }
+    ],
+    "net_value": 24149584,
+    "net_rate": 0.11971062,
+    "hot_rank": 218,
+    "buy_value": 75736388,
+    "sell_value": 51586804,
+    "limit_reason": "机器人+拉幅定形机+三季报增长",
+    "range_days": 1,
+    "org_net_value": -3894879,
+    "hot_money_net_value": -6959743
+   },
+   {
+    "thscode": "603969.SH",
+    "ticker": "603969",
+    "name": "银龙股份",
+    "change": 0.10058,
+    "concept_list": [
+     {
+      "name": "京津冀一体化"
+     },
+     {
+      "name": "雄安新区"
+     },
+     {
+      "name": "创投"
+     }
+    ],
+    "net_value": 24970744.39,
+    "net_rate": 0.11786157,
+    "hot_rank": 220,
+    "buy_value": 70306689,
+    "sell_value": 45335944.61,
+    "limit_reason": "水利管网+高铁轨交+预应力材料",
+    "range_days": 1,
+    "org_net_value": -3790613.78,
+    "hot_money_net_value": 25889317.17
+   },
+   {
+    "thscode": "301513.SZ",
+    "ticker": "301513",
+    "name": "尚水智能",
+    "change": 0.068411,
+    "concept_list": [
+     {
+      "name": "注册制次新股"
+     },
+     {
+      "name": "钠离子电池"
+     },
+     {
+      "name": "固态电池"
+     }
+    ],
+    "net_value": 54159204.68,
+    "net_rate": 0.09809502,
+    "hot_rank": 225,
+    "buy_value": 93699538.57,
+    "sell_value": 39540333.89,
+    "range_days": 1,
+    "org_net_value": 65725827.11,
+    "hot_money_net_value": -1975547.38
+   },
+   {
+    "thscode": "603976.SH",
+    "ticker": "603976",
+    "name": "正川股份",
+    "change": 0.1,
+    "concept_list": [
+     {
+      "name": "医疗器械概念"
+     },
+     {
+      "name": "西部大开发"
+     }
+    ],
+    "net_value": 13990908.4,
+    "net_rate": 0.06509005,
+    "hot_rank": 232,
+    "buy_value": 43310062.4,
+    "sell_value": 29319154,
+    "limit_reason": "药用玻璃+预灌封注射器+股份回购",
+    "range_days": 1,
+    "hot_money_net_value": 3787834.4
+   },
+   {
+    "thscode": "688257.SH",
+    "ticker": "688257",
+    "name": "新锐股份",
+    "change": 0.15583,
+    "concept_list": [
+     {
+      "name": "工业母机"
+     },
+     {
+      "name": "2026三季报预增"
+     },
+     {
+      "name": "PCB概念"
+     }
+    ],
+    "net_value": 140171804.16,
+    "net_rate": 0.08538514,
+    "hot_rank": 246,
+    "buy_value": 312576899.07,
+    "sell_value": 172405094.91,
+    "range_days": 1,
+    "org_net_value": 46217493.76,
+    "hot_money_net_value": 26652397.96
+   },
+   {
+    "thscode": "000078.SZ",
+    "ticker": "000078",
+    "name": "ST海王",
+    "change": 0,
+    "concept_list": [
+     {
+      "name": "创新药"
+     },
+     {
+      "name": "流感"
+     },
+     {
+      "name": "医疗器械概念"
+     }
+    ],
+    "net_value": -3217763.79,
+    "net_rate": -0.02239942,
+    "hot_rank": 281,
+    "buy_value": 10979193,
+    "sell_value": 14196956.79,
+    "range_days": 1,
+    "hot_money_net_value": -3198517.79
+   },
+   {
+    "thscode": "603261.SH",
+    "ticker": "603261",
+    "name": "立航科技",
+    "change": 0.1,
+    "concept_list": [
+     {
+      "name": "无人机"
+     },
+     {
+      "name": "成飞概念"
+     },
+     {
+      "name": "可控核聚变"
+     }
+    ],
+    "net_value": -4472420,
+    "net_rate": -0.02556579,
+    "hot_rank": 283,
+    "buy_value": 50159962,
+    "sell_value": 54632382,
+    "limit_reason": "航空装备+军工+可控核聚变+股权转让",
+    "range_days": 1,
+    "hot_money_net_value": 12626272
+   },
+   {
+    "thscode": "301560.SZ",
+    "ticker": "301560",
+    "name": "众捷股份",
+    "change": 0.199844,
+    "concept_list": [
+     {
+      "name": "汽车热管理"
+     },
+     {
+      "name": "特斯拉概念"
+     },
+     {
+      "name": "比亚迪概念"
+     }
+    ],
+    "net_value": 40570963.98,
+    "net_rate": 0.11905493,
+    "hot_rank": 312,
+    "buy_value": 109763114.02,
+    "sell_value": 69192150.04,
+    "range_days": 1,
+    "org_net_value": 995042.98,
+    "hot_money_net_value": 18993897
+   },
+   {
+    "thscode": "603370.SH",
+    "ticker": "603370",
+    "name": "华新精科",
+    "change": -0.099904,
+    "concept_list": [
+     {
+      "name": "新能源汽车"
+     },
+     {
+      "name": "工业母机"
+     }
+    ],
+    "net_value": 93660075.66,
+    "net_rate": 0.05882547,
+    "hot_rank": 320,
+    "buy_value": 210069299.8,
+    "sell_value": 116409224.14,
+    "range_days": 3,
+    "hot_money_net_value": 94336926.13
+   },
+   {
+    "thscode": "605188.SH",
+    "ticker": "605188",
+    "name": "国光连锁",
+    "change": -0.044316,
+    "concept_list": [
+     {
+      "name": "智能物流"
+     },
+     {
+      "name": "预制菜"
+     },
+     {
+      "name": "冷链物流"
+     }
+    ],
+    "net_value": -17818371.66,
+    "net_rate": -0.02184036,
+    "hot_rank": 324,
+    "buy_value": 56507586.96,
+    "sell_value": 74325958.62,
+    "range_days": 3,
+    "hot_money_net_value": 11363824
+   },
+   {
+    "thscode": "688066.SH",
+    "ticker": "688066",
+    "name": "*ST航图",
+    "change": 0.196429,
+    "concept_list": [
+     {
+      "name": "ST板块"
+     },
+     {
+      "name": "碳中和"
+     },
+     {
+      "name": "钙钛矿电池"
+     }
+    ],
+    "net_value": -68185.83,
+    "net_rate": -0.00428312,
+    "hot_rank": 422,
+    "buy_value": 1918085.16,
+    "sell_value": 1986270.99,
+    "limit_reason": "退市博弈+卫星遥感+宏图转债下修+华为昇腾",
+    "range_days": 1,
+    "hot_money_net_value": -141766.27
+   },
+   {
+    "thscode": "603109.SH",
+    "ticker": "603109",
+    "name": "神驰机电",
+    "change": -0.10022,
+    "concept_list": [
+     {
+      "name": "新能源汽车"
+     },
+     {
+      "name": "机器人概念"
+     },
+     {
+      "name": "农机"
+     }
+    ],
+    "net_value": -3644033.4,
+    "net_rate": -0.02417065,
+    "hot_rank": 459,
+    "buy_value": 8467264.6,
+    "sell_value": 12111298,
+    "range_days": 1,
+    "hot_money_net_value": -1421927
+   },
+   {
+    "thscode": "605108.SH",
+    "ticker": "605108",
+    "name": "同庆楼",
+    "change": -0.100243,
+    "concept_list": [
+     {
+      "name": "预制菜"
+     },
+     {
+      "name": "网红经济"
+     }
+    ],
+    "net_value": 9376769.8,
+    "net_rate": 0.07213907,
+    "hot_rank": 466,
+    "buy_value": 22945959,
+    "sell_value": 13569189.2,
+    "range_days": 1,
+    "hot_money_net_value": 18291863
+   },
+   {
+    "thscode": "000892.SZ",
+    "ticker": "000892",
+    "name": "ST欢瑞",
+    "change": -0.102273,
+    "concept_list": [
+     {
+      "name": "文化传媒概念"
+     },
+     {
+      "name": "短剧游戏"
+     },
+     {
+      "name": "AI视频"
+     }
+    ],
+    "net_value": -23900220,
+    "net_rate": -0.2952532,
+    "hot_rank": 477,
+    "buy_value": 7619225,
+    "sell_value": 31519445,
+    "range_days": 3,
+    "org_net_value": 465666,
+    "hot_money_net_value": -12510446
+   },
+   {
+    "thscode": "603956.SH",
+    "ticker": "603956",
+    "name": "威派格",
+    "change": 0.067064,
+    "concept_list": [
+     {
+      "name": "空间计算"
+     },
+     {
+      "name": "智谱AI"
+     },
+     {
+      "name": "华为昇腾"
+     }
+    ],
+    "net_value": 26935061.74,
+    "net_rate": 0.08744383,
+    "hot_rank": 527,
+    "buy_value": 79303835.9,
+    "sell_value": 52368774.16,
+    "range_days": 1,
+    "org_net_value": 19997047,
+    "hot_money_net_value": 20598143.9
+   },
+   {
+    "thscode": "603069.SH",
+    "ticker": "603069",
+    "name": "海汽集团",
+    "change": -0.06295,
+    "concept_list": [
+     {
+      "name": "海南自贸区"
+     },
+     {
+      "name": "网约车"
+     },
+     {
+      "name": "旅游概念"
+     }
+    ],
+    "net_value": 326184.92,
+    "net_rate": 0.0004792,
+    "hot_rank": 605,
+    "buy_value": 59572229.34,
+    "sell_value": 59246044.42,
+    "range_days": 3,
+    "hot_money_net_value": -11664858.85
+   },
+   {
+    "thscode": "600491.SH",
+    "ticker": "600491",
+    "name": "ST龙元",
+    "change": 0.104651,
+    "concept_list": [
+     {
+      "name": "新型城镇化"
+     },
+     {
+      "name": "ST板块"
+     },
+     {
+      "name": "光伏建筑一体化"
+     }
+    ],
+    "net_value": 942449.4,
+    "net_rate": 0.50977683,
+    "hot_rank": 630,
+    "buy_value": 1656279.4,
+    "sell_value": 713830,
+    "limit_reason": "要约收购+董高增持+复牌",
+    "range_days": 1,
+    "hot_money_net_value": -190000
+   },
+   {
+    "thscode": "002501.SZ",
+    "ticker": "002501",
+    "name": "*ST利源",
+    "change": -0.103896,
+    "concept_list": [
+     {
+      "name": "军工"
+     },
+     {
+      "name": "光伏概念"
+     },
+     {
+      "name": "ST板块"
+     }
+    ],
+    "net_value": 8080744.22,
+    "net_rate": 0.03007331,
+    "hot_rank": 632,
+    "buy_value": 37079611,
+    "sell_value": 28998866.78,
+    "range_days": 3,
+    "hot_money_net_value": 2067516
+   },
+   {
+    "thscode": "605208.SH",
+    "ticker": "605208",
+    "name": "永茂泰",
+    "change": -0.100309,
+    "concept_list": [
+     {
+      "name": "比亚迪概念"
+     },
+     {
+      "name": "人形机器人"
+     },
+     {
+      "name": "新能源汽车"
+     }
+    ],
+    "net_value": -18695625.01,
+    "net_rate": -0.05948655,
+    "hot_rank": 702,
+    "buy_value": 74240825.19,
+    "sell_value": 92936450.2,
+    "range_days": 1,
+    "hot_money_net_value": 27567514.99
+   },
+   {
+    "thscode": "600734.SH",
+    "ticker": "600734",
+    "name": "*ST实达",
+    "change": -0.100671,
+    "concept_list": [
+     {
+      "name": "ST板块"
+     },
+     {
+      "name": "国企改革"
+     },
+     {
+      "name": "国资云"
+     }
+    ],
+    "net_value": -4302204,
+    "net_rate": -0.16414362,
+    "hot_rank": 737,
+    "buy_value": 4404580,
+    "sell_value": 8706784,
+    "range_days": 1,
+    "hot_money_net_value": 1684514
+   },
+   {
+    "thscode": "300368.SZ",
+    "ticker": "300368",
+    "name": "汇金股份",
+    "change": -0.163408,
+    "concept_list": [
+     {
+      "name": "无人零售"
+     },
+     {
+      "name": "互联网金融"
+     },
+     {
+      "name": "信创"
+     }
+    ],
+    "net_value": 4379635.03,
+    "net_rate": 0.017875,
+    "hot_rank": 745,
+    "buy_value": 32038273.21,
+    "sell_value": 27658638.18,
+    "range_days": 1,
+    "org_net_value": 12311883,
+    "hot_money_net_value": -3043480
+   },
+   {
+    "thscode": "002221.SZ",
+    "ticker": "002221",
+    "name": "东华能源",
+    "change": -0.099668,
+    "concept_list": [
+     {
+      "name": "页岩气"
+     },
+     {
+      "name": "天然气"
+     },
+     {
+      "name": "俄乌冲突概念"
+     }
+    ],
+    "net_value": -20009421,
+    "net_rate": -0.3660165,
+    "hot_rank": 930,
+    "buy_value": 11908584,
+    "sell_value": 31918005,
+    "range_days": 3,
+    "hot_money_net_value": -3216639
+   },
+   {
+    "thscode": "920974.BJ",
+    "ticker": "920974",
+    "name": "凯大催化",
+    "change": -0.3,
+    "concept_list": [],
+    "net_value": -1307719.07,
+    "net_rate": -0.20147317,
+    "hot_rank": 995,
+    "buy_value": 2081316.51,
+    "sell_value": 3389035.58,
+    "range_days": 1,
+    "org_net_value": -336573.58
+   },
+   {
+    "thscode": "600370.SH",
+    "ticker": "600370",
+    "name": "*ST三房",
+    "change": -0.061856,
+    "concept_list": [
+     {
+      "name": "周期"
+     },
+     {
+      "name": "ST板块"
+     }
+    ],
+    "net_value": -8088849.58,
+    "net_rate": -0.04451799,
+    "hot_rank": 1005,
+    "buy_value": 27914021,
+    "sell_value": 36002870.58,
+    "range_days": 1,
+    "hot_money_net_value": -7117326.58
+   },
+   {
+    "thscode": "688130.SH",
+    "ticker": "688130",
+    "name": "*ST晶华",
+    "change": -0.003559,
+    "concept_list": [
+     {
+      "name": "物联网"
+     },
+     {
+      "name": "芯片概念"
+     },
+     {
+      "name": "机器人概念"
+     }
+    ],
+    "net_value": 526506.08,
+    "net_rate": 0.01640778,
+    "hot_rank": 1026,
+    "buy_value": 4369313.58,
+    "sell_value": 3842807.5,
+    "range_days": 1,
+    "hot_money_net_value": 932252.37
+   },
+   {
+    "thscode": "603293.SH",
+    "ticker": "603293",
+    "name": "埃泰克",
+    "change": -0.034091,
+    "concept_list": [
+     {
+      "name": "注册制次新股"
+     },
+     {
+      "name": "小米汽车"
+     },
+     {
+      "name": "汽车热管理"
+     }
+    ],
+    "net_value": -4589046.64,
+    "net_rate": -0.01010974,
+    "hot_rank": 1170,
+    "buy_value": 19414914.99,
+    "sell_value": 24003961.63,
+    "range_days": 3,
+    "hot_money_net_value": 6751618.84
+   },
+   {
+    "thscode": "002306.SZ",
+    "ticker": "002306",
+    "name": "ST云网",
+    "change": -0.097561,
+    "concept_list": [
+     {
+      "name": "ST板块"
+     },
+     {
+      "name": "TOPCON电池"
+     },
+     {
+      "name": "NFT概念"
+     }
+    ],
+    "net_value": -4248912.49,
+    "net_rate": -0.07604579,
+    "hot_rank": 1278,
+    "buy_value": 6885436,
+    "sell_value": 11134348.49,
+    "range_days": 3,
+    "hot_money_net_value": -354825
+   },
+   {
+    "thscode": "603843.SH",
+    "ticker": "603843",
+    "name": "*ST正平",
+    "change": -0.097778,
+    "concept_list": [
+     {
+      "name": "特色小镇"
+     },
+     {
+      "name": "赛马概念"
+     },
+     {
+      "name": "ST板块"
+     }
+    ],
+    "net_value": -4636080.45,
+    "net_rate": -0.03557784,
+    "hot_rank": 1504,
+    "buy_value": 14405945.55,
+    "sell_value": 19042026,
+    "range_days": 3,
+    "hot_money_net_value": -1244975
+   },
+   {
+    "thscode": "002650.SZ",
+    "ticker": "002650",
+    "name": "ST加加",
+    "change": -0.043643,
+    "concept_list": [
+     {
+      "name": "ST板块"
+     }
+    ],
+    "net_value": -2386837.97,
+    "net_rate": -0.01197844,
+    "hot_rank": 2768,
+    "buy_value": 33876902.2,
+    "sell_value": 36263740.17,
+    "range_days": 3,
+    "org_net_value": 3128049.9
+   },
+   {
+    "thscode": null,
+    "ticker": "118027",
+    "name": "宏图转债",
+    "change": 0.199994,
+    "concept_list": [],
+    "net_value": 47220,
+    "net_rate": 2.688e-05,
+    "buy_value": 340886040,
+    "sell_value": 340838820,
+    "range_days": 1,
+    "hot_money_net_value": 173550
+   },
+   {
+    "thscode": null,
+    "ticker": "200029",
+    "name": "深深房B",
+    "change": -0.10061,
+    "concept_list": [],
+    "net_value": -16952.98,
+    "net_rate": -0.02373464,
+    "buy_value": 361334.08,
+    "sell_value": 378287.06,
+    "range_days": 1,
+    "hot_money_net_value": -65586.83
+   },
+   {
+    "thscode": null,
+    "ticker": "200488",
+    "name": "ST晨鸣B",
+    "change": 0.09375,
+    "concept_list": [],
+    "net_value": 98762.77,
+    "net_rate": 0.41307142,
+    "buy_value": 230077.5,
+    "sell_value": 131314.73,
+    "range_days": 1,
+    "hot_money_net_value": 35543.83
+   },
+   {
+    "thscode": "508001.SH",
+    "ticker": "508001",
+    "name": "浙商沪杭甬REIT",
+    "change": -0.082737,
+    "concept_list": [],
+    "net_value": -10496832.13,
+    "net_rate": -0.4003333,
+    "buy_value": 7961088.9,
+    "sell_value": 18457921.03,
+    "range_days": 1,
+    "hot_money_net_value": -1049956.4
+   },
+   {
+    "thscode": "512580.SH",
+    "ticker": "512580",
+    "name": "广发中证环保ETF",
+    "change": 0.005405,
+    "concept_list": [],
+    "net_value": 2569353.5,
+    "net_rate": 0.55940626,
+    "buy_value": 2569353.5,
+    "range_days": 1
+   }
+  ],
+  "hot_money_items": []
+ },
+ "meta": {
+  "source": "remote",
+  "request_id": "b881d7d640ca40f28cfcbbdaabb53509",
+  "truncated": false,
+  "schema_version": "1"
+ }
+}

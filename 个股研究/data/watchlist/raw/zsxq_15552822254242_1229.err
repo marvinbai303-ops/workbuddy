@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "type": "network",
+    "message": "call get_group_topics: MCP tool error: {\"code\":14001,\"error\":\"无效的count\",\"info\":\"\"}",
+    "hint": "check your network connection and try again"
+  }
+}

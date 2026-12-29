@@ -25,6 +25,110 @@ THEMES = {
     "consumer": "消费·出口", "robot": "锂电·机器人·软件", "finance": "金融·地产", "defense": "军工·船舶",
     "ungrouped": "未分组",
 }
+SIX_GROUPS = ["tech", "mfg", "cyc", "cons", "pharma", "fin"]
+REPORT_DATE = "2026-12-28"  # 交易日 D（09:00 批次取上一交易日收盘）
+
+# ---------- R1b：未归类标的按“申万行业分类 + 主营业务”自动归组 ----------
+# 申万一级行业 → 六组（默认规则；个股已有 mapping.json 记录时不覆盖）
+SW_L1_GROUP = {
+    "电子": "tech", "计算机": "tech", "通信": "tech", "传媒": "tech",
+    "电力设备": "mfg", "机械设备": "mfg", "国防军工": "mfg", "汽车": "mfg", "环保": "mfg",
+    "有色金属": "cyc", "钢铁": "cyc", "煤炭": "cyc", "石油石化": "cyc", "基础化工": "cyc",
+    "建筑材料": "cyc", "公用事业": "cyc", "交通运输": "cyc",
+    "食品饮料": "cons", "家用电器": "cons", "纺织服饰": "cons", "美容护理": "cons", "商贸零售": "cons",
+    "社会服务": "cons", "轻工制造": "cons", "农林牧渔": "cons",
+    "医药生物": "pharma",
+    "银行": "fin", "非银金融": "fin", "房地产": "fin", "建筑装饰": "fin", "综合": "fin",
+}
+# 主题判定关键词（在申万二级/三级 + 主营业务 + 证券简称上匹配）
+SEMI_KW = ("半导体设备", "半导体材料", "集成电路封测", "封测", "刻蚀", "薄膜沉积", "光刻", "量测",
+           "检测设备", "清洗设备", "离子注入", "探针台", "分选机", "测试机", "电子特气", "电子化学品",
+           "光刻胶", "硅片", "靶材", "封装基板", "半导体零部件")
+COMPUTE_KW = ("光模块", "光通信", "光器件", "光芯片", "光纤", "算力", "服务器", "存储", "芯片设计",
+              "数字芯片", "交换机", "PCB", "覆铜板", "液冷", "铜连接", "光学元件", "视觉")
+
+
+def classify_sw(rec):
+    """按申万一级 → 组，按申万二/三级行业 + 主营业务 → 主题。返回 (group, theme)。"""
+    l1, l2, l3 = rec.get("sw_l1", ""), rec.get("sw_l2", ""), rec.get("sw_l3", "")
+    mb = rec.get("main_business") or ""
+    text = " ".join([l2, l3, mb, rec.get("name", "")])
+    group = SW_L1_GROUP.get(l1)
+    if not group:
+        return None, None
+    if l1 == "医药生物":
+        theme = "pharma"
+    elif group == "fin":
+        theme = "finance"
+    elif l1 == "国防军工":
+        theme = "defense"
+    elif group == "cons":
+        theme = "consumer"
+    elif l1 in ("有色金属", "钢铁", "煤炭", "石油石化", "建筑材料"):
+        theme = "gold"
+    elif l1 == "基础化工":
+        theme = "semi" if ("电子化学品" in text or "电子气体" in mb or "半导体" in mb) else "gold"
+    elif l1 in ("电子", "通信"):
+        if any(k in text for k in SEMI_KW):
+            theme = "semi"
+        elif l1 == "电子" and l2 == "半导体" and not any(k in text for k in COMPUTE_KW):
+            theme = "semi"
+        else:
+            theme = "compute"
+    elif l1 in ("计算机", "传媒"):
+        theme = "robot"          # 软件 / IT 服务归入“锂电·机器人·软件”
+    elif l1 == "电力设备":
+        theme = "semi" if ("半导体" in mb or "电源" in l3) else "robot"
+    elif l1 == "机械设备":
+        if any(k in text for k in ("半导体", "激光", "面板", "锂电设备", "检测", "量测", "仪器")):
+            theme = "semi"
+        elif any(k in text for k in ("工具", "手工具")):
+            theme = "consumer"
+        else:
+            theme = "robot"
+    elif l1 == "汽车":
+        theme = "robot"
+    else:
+        theme = "gold"
+    return group, theme
+
+
+def auto_classify(snap, mapping, report_date):
+    """R1b：读取自选清单后，对未在 mapping.json 归类的标的按申万行业分类 + 主业自动归组，并写回 mapping.json。"""
+    p = HERE / "sw_industry.json"
+    sw = json.loads(p.read_text(encoding="utf-8")).get("stocks", {}) if p.exists() else {}
+    logp = HERE / "auto_classified.json"
+    log = json.loads(logp.read_text(encoding="utf-8")) if logp.exists() else {}
+    out, changed = [], False
+    for code, s in snap.items():
+        mp = mapping.get(code)
+        if mp and mp.get("group") in SIX_GROUPS:
+            continue
+        rec = sw.get(code)
+        grp, thm = classify_sw(rec) if rec else (None, None)
+        if not grp:
+            mapping[code] = dict(group="ungrouped", theme="ungrouped")
+            print(f"[R1b] WARN {code} {s['name']} 无申万行业缓存，暂列未分组；请在 sw_industry.json 补录后重跑")
+            continue
+        mapping[code] = dict(group=grp, theme=thm, auto=True, sw_l1=rec.get("sw_l1"), sw_l2=rec.get("sw_l2"),
+                             sw_l3=rec.get("sw_l3"), main_business=rec.get("main_business"),
+                             classify_source=rec.get("source", "iFinD"), classified_at=rec.get("date"))
+        changed = True
+        item = dict(code=code, name=s["name"], group=grp, groupName=GROUPS[grp], theme=thm, themeName=THEMES[thm],
+                    sw=f"{rec.get('sw_l1')}/{rec.get('sw_l2')}/{rec.get('sw_l3')}",
+                    main_business=rec.get("main_business"), source=rec.get("source", "iFinD"))
+        out.append(item)
+        log.setdefault(report_date, {})[code] = item
+        print(f"[R1b] 自动归类 {code} {s['name']}：申万 {item['sw']} → {GROUPS[grp]} / {THEMES[thm]}")
+    if changed:
+        (HERE / "mapping.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding="utf-8")
+        logp.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 同日重跑（mapping 已写回）：把当日已自动归类的条目一并返回，保证页内提示幂等
+    seen = {x["code"] for x in out}
+    for code, item in log.get(report_date, {}).items():
+        if code not in seen and code in snap:
+            out.append(item)
+    return out
 
 
 def get_apikey():
@@ -94,6 +198,27 @@ def mean(a):
     return round(sum(a) / len(a), 2) if a else None
 
 
+def sync_meta(stocks, payload):
+    """构建结束后把最新样本写回 watchlist_meta.json（供下一交易日计算“较上次新增/剔除”）。"""
+    p = HERE / "watchlist_meta.json"
+    try:
+        meta = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        meta = {"source": "mx_zixuan", "themes": THEMES, "stocks": []}
+    old = {x["code"]: x for x in meta.get("stocks", [])}
+    rows = []
+    for s in stocks:
+        if s["code"] in old:
+            rec = old[s["code"]]
+            rec.update(name=s["name"], theme=s["theme"], themeName=s["themeName"], group=s["group"], groupName=s["groupName"])
+        else:
+            rec = {k: s.get(k) for k in ["code", "name", "mkt", "price", "chg", "high", "low", "turn", "lb", "pe", "pb", "mcap", "fcap", "amp"]}
+            rec.update(vol=None, theme=s["theme"], themeName=s["themeName"], group=s["group"], groupName=s["groupName"], short=None)
+        rows.append(rec)
+    meta.update(date=payload["date"], weekday=payload["weekday"], stocks=rows)
+    p.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     if "--no-refresh" not in sys.argv:
         refresh_watchlist()
@@ -101,9 +226,9 @@ def main():
     snap = parse_snapshot()
     mapping = json.loads((HERE / "mapping.json").read_text(encoding="utf-8"))
     hist3 = json.loads((HERE / "history_3d.json").read_text(encoding="utf-8"))
-    margin = json.loads((HERE / "margin_1225.json").read_text(encoding="utf-8"))
+    margin = json.loads((HERE / "margin_1228.json").read_text(encoding="utf-8"))
     idxdata = json.loads((HERE / "indices.json").read_text(encoding="utf-8"))
-    lhb = json.loads((HERE / "lhb_1225.json").read_text(encoding="utf-8"))["data"]
+    lhb = json.loads((HERE / "lhb_1228.json").read_text(encoding="utf-8"))["data"]
     feat_all = json.loads((HERE / "stock_features.json").read_text(encoding="utf-8"))
     feats, three_all = feat_all["features"], feat_all["three"]
     bond = json.loads((HERE / "bond_history.json").read_text(encoding="utf-8"))
@@ -114,17 +239,24 @@ def main():
     except Exception:
         pass
     added = [c for c in snap if c not in old_codes]
-    unmatched = [c for c in snap if c not in mapping]
-    if unmatched:
-        print("WARN 新自选未分组：", [(c, snap[c]["name"]) for c in unmatched])
-        for c in unmatched:
-            mapping[c] = dict(group="ungrouped", theme="ungrouped")
+    # 同日重跑幂等：首次构建记录“较上次新增”，后续同日重跑沿用（sync_meta 已把 meta 更新为当日样本）
+    dp = HERE / "report_deltas.json"
+    dlog = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else {}
+    if REPORT_DATE in dlog:
+        added = [c for c in dlog[REPORT_DATE] if c in snap]
+    else:
+        dlog[REPORT_DATE] = added
+        dp.write_text(json.dumps(dlog, ensure_ascii=False, indent=1), encoding="utf-8")
+    # R1b：未归类标的按申万行业分类 + 主业自动归组（不再写死个股，不再默认落“未分组”）
+    auto_cls = auto_classify(snap, mapping, REPORT_DATE)
 
     stocks = []
     for code, s in snap.items():
         mp = mapping[code]
         s["group"], s["groupName"] = mp.get("group", "ungrouped"), GROUPS.get(mp.get("group", "ungrouped"), "未分组")
         s["theme"], s["themeName"] = mp.get("theme", "ungrouped"), THEMES.get(mp.get("theme", "ungrouped"), "未分组")
+        s["auto"] = bool(mp.get("auto"))
+        s["sw"] = "/".join(x for x in [mp.get("sw_l1"), mp.get("sw_l2"), mp.get("sw_l3")] if x) or None
         ft = feats.get(code, {})
         s["turnPct"] = ft.get("turnPct") or {"10": None, "20": None, "60": None}
         s["newHigh"] = ft.get("newHigh")
@@ -154,14 +286,14 @@ def main():
         s["tflag"] = bool((s["cum3"] is not None and abs(s["cum3"]) > 20) or (s["amp3"] is not None and s["amp3"] > 30))
         # 融资
         m = margin.get(code, {})
-        amt24 = next((r["amt"] for r in s["hist"] if r["date"] == "2026-12-25"), None)
+        amt24 = next((r["amt"] for r in s["hist"] if r["date"] == "2026-12-28"), None)
         net_yi = (m["buy"] - m["repay"]) if m.get("buy") is not None else None
         s["margin"] = dict(has=net_yi is not None,
                            net=round(net_yi * 10000, 0) if net_yi is not None else None,
                            ratio=round(net_yi / amt24 * 100, 2) if (net_yi is not None and amt24) else None,
                            balance=m.get("balance"),
                            balRatio=round(m["balance"] / m["fcap"] * 100, 2) if (m.get("balance") and m.get("fcap")) else None,
-                           amt24=amt24, date="2026-12-25")
+                           amt24=amt24, date="2026-12-28")
         stocks.append(s)
 
     def gstat(key):
@@ -183,6 +315,7 @@ def main():
                     nh=sum(1 for s in cov if s["newHigh"]), nhBase=len(cov), nhLess=len(sub) - len(cov))
 
     main_groups = [gstat(k) for k in ["tech", "mfg", "cyc", "cons", "pharma", "fin"]]
+    extra_groups = [gstat("ungrouped")] if any(s["group"] == "ungrouped" for s in stocks) else []
 
     theme_stats = []
     for k, name in THEMES.items():
@@ -207,15 +340,15 @@ def main():
     msum = dict(n=len(stocks), has=len(has_m), missing=len(stocks) - len(has_m),
                 net_total_yi=round(sum(s["margin"]["net"] for s in has_m) / 10000, 2),
                 buyers=sum(1 for s in has_m if s["margin"]["net"] > 0),
-                sellers=sum(1 for s in has_m if s["margin"]["net"] < 0), date="2026-12-25")
+                sellers=sum(1 for s in has_m if s["margin"]["net"] < 0), date="2026-12-28")
 
     codes = set(snap)
     matched = {it["ticker"]: it for it in lhb["stock_items"] if it["ticker"] in codes}
     lhb_sum = dict(date=lhb["trade_date"], total_stocks=lhb.get("stock_count"),
                    total_items=lhb.get("count"), matched=list(matched.values()))
 
-    payload = dict(date="2026-12-25", weekday="周五", n=len(stocks),
-                   groups=main_groups, extraGroups=[],
+    payload = dict(date=REPORT_DATE, weekday="周一", n=len(stocks),
+                   groups=main_groups, extraGroups=extra_groups, autoClassified=auto_cls,
                    themes=sorted(theme_stats, key=lambda x: x["median"]), strongest=strongest, weakest=weakest,
                    stocks=stocks, yAnom=[s["code"] for s in y_anom], tAnom=[s["code"] for s in t_anom], tNear=near,
                    marginRows=[s["code"] for s in mrows], marginSummary=msum,
@@ -223,6 +356,7 @@ def main():
                    bondHist=dict(date=bond["date"], freq=bond["freq"], points=bond["points"], stats=bond["stats"]),
                    deltas=dict(added=[dict(code=c, name=snap[c]["name"]) for c in added]))
     (HERE / "report_data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    sync_meta(stocks, payload)
 
     tpl = TPL.read_text(encoding="utf-8")
     html = tpl.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))

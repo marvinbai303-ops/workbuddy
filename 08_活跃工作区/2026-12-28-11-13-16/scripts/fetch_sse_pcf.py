@@ -9,18 +9,24 @@ Sources (official fund-company PCF disclosures, per-date):
   581050 易方达: GET  https://api.efunds.com.cn/xcowch/front/etffund/baseinfo + stocklist
   581070 平安  : POST https://fund.pingan.com/servlet/EtfsgshAction
   581090 华泰柏瑞: GET https://www.huatai-pb.com/etf-web/etf/index?fundcode=581090&beginDate=<yyyy-mm-dd>
-  581060 永赢 / 581080 招商 (latest snapshot only): SSE official download
+  581060 永赢  : GET https://owa.maxwealthfund.com/gateway/aresoft-product/etfFile/etfInfo?prdCode=581060&date=<yyyymmdd>
+                （官网 ETF 文件信息接口，含历史各交易日；请求头 channel=pc_service、token=1）
+  581080 招商  : GET https://www.cmfchina.com/ws-business-server/fund/getEtfSgshqd + getEtfStockList
+                （官网前端同款 SM3/SM4 签名，见 scripts/cmf_api.py）
+  另保留 SSE official download 作为最新一日交叉校验。
 """
 import os, re, json, time, sys
 import xml.etree.ElementTree as ET
 import requests
 from html import unescape
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cmf_api
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(BASE, "data", "pcf_raw", "sse")
 os.makedirs(RAW, exist_ok=True)
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch_szse_pcf import DATES  # dynamic weekday list from 2026-11-23 through today
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
@@ -327,9 +333,95 @@ def fetch_sse_official(code, d):
     return info
 
 
+def fetch_yongying(code, d):
+    """永赢基金官网 ETF 文件信息接口：返回指定交易日的完整申赎清单（历史可查）。"""
+    fn = os.path.join(RAW, f"yongying_{code}_{d}.json")
+    if not (os.path.exists(fn) and os.path.getsize(fn) > 1000):
+        r = S.get("https://owa.maxwealthfund.com/gateway/aresoft-product/etfFile/etfInfo",
+                  params={"prdCode": code, "date": d}, timeout=40,
+                  headers={"Referer": "https://www.maxwealthfund.com/", "Origin": "https://www.maxwealthfund.com",
+                           "channel": "pc_service", "token": "1"})
+        r.raise_for_status()
+        j = r.json()
+        if j.get("code") != "0000" or not (j.get("data") or {}).get("list"):
+            raise ValueError(f"yongying empty: code={j.get('code')} msg={j.get('msg')}")
+        open(fn, "wb").write(r.content)
+        time.sleep(0.2)
+    j = json.loads(open(fn, "rb").read().decode("utf-8"))
+    dd = j["data"]
+    info = {
+        "date": norm_date(dd.get("tradyingDay")),
+        "pretrade_date": norm_date(dd.get("preTradingDay") or dd.get("fundDate")),
+        "creation_unit": num(dd.get("creationRedemptionUnit")),
+        "nav": num(dd.get("foundNav")),
+        "nav_per_cu": num(dd.get("navPerCu")),
+        "cash_component": num(dd.get("preCashComponent")),
+        "est_cash": num(dd.get("estimatedCashComponent")),
+        "max_cash_ratio": num(dd.get("maxCashRatio")),
+        "record_num": num(dd.get("recordNumber")),
+        "components": [],
+    }
+    for x in dd["list"]:
+        info["components"].append({
+            "code": str(x.get("instrumentId", "")).strip(),
+            "name": (x.get("instrumentName") or "").strip(),
+            "qty": int(num(x.get("quantity")) or 0),
+            "flag": norm_flag(x.get("substitutionFlag")),
+            "premium": num(x.get("creationPremiumRate")),
+            "discount": num(x.get("redemptionPremiumRate")),
+            "subst_cash": num(x.get("substitutionCashAmount")),
+        })
+    return info
+
+
+_CMF_FLAG = {"0": "禁止", "1": "允许", "2": "必须", "6": "必须"}
+
+
+def fetch_cmf(code, d):
+    """招商基金官网申赎清单接口（基本信息 + 成分股清单，前端同款 SM3/SM4 签名）。"""
+    fb = os.path.join(RAW, f"cmf_{code}_{d}_base.json")
+    fs = os.path.join(RAW, f"cmf_{code}_{d}_stocks.json")
+    if not (os.path.exists(fb) and os.path.exists(fs)
+            and os.path.getsize(fb) > 100 and os.path.getsize(fs) > 1000):
+        base = cmf_api.get_sgshqd(code, d)
+        stocks = cmf_api.get_stock_list(code, d)
+        json.dump(base, open(fb, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(stocks, open(fs, "w", encoding="utf-8"), ensure_ascii=False)
+    base = json.load(open(fb, encoding="utf-8"))
+    stocks = json.load(open(fs, encoding="utf-8"))
+    max_cash = num(base.get("maxCashtd"))
+    info = {
+        "date": norm_date(base.get("tradeDate")),
+        "pretrade_date": norm_date(base.get("ptradeDate")),
+        "creation_unit": num(base.get("minShdy")),
+        "nav": num(base.get("shareValue")),
+        "nav_per_cu": num(base.get("minUnitAssetval")),
+        "cash_component": num(base.get("cashBalance")),
+        "est_cash": num(base.get("ygcashBalance")),
+        "max_cash_ratio": max_cash / 100 if max_cash is not None else None,
+        "record_num": num(base.get("totalCombsecNum")),
+        "components": [],
+    }
+    for x in stocks:
+        flag = _CMF_FLAG.get(str(x.get("cashFlag", "")).strip(), str(x.get("cashFlag", "")).strip())
+        sg = num(x.get("sgXjtd"))
+        sh = num(x.get("shXjtd"))
+        info["components"].append({
+            "code": str(x.get("stockCode", "")).strip(),
+            "name": (x.get("stockName") or "").strip(),
+            "qty": int(num(x.get("stockNum")) or 0),
+            "flag": flag,
+            "premium": sg / 100 if sg is not None else None,
+            "discount": sh / 100 if sh is not None else None,
+            "subst_cash": num(x.get("tdAmount")),
+        })
+    return info
+
+
 FETCHERS = {
     "581000": fetch_jpm, "581010": fetch_jtff, "581020": fetch_huaan, "581030": fetch_chinaamc,
-    "581050": fetch_efunds, "581070": fetch_pingan, "581090": fetch_huatai,
+    "581050": fetch_efunds, "581060": fetch_yongying, "581070": fetch_pingan, "581080": fetch_cmf,
+    "581090": fetch_huatai,
 }
 
 

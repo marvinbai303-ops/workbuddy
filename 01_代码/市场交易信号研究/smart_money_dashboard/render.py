@@ -21,6 +21,12 @@ _tr_ma = f'{TRJ["ma20"]:.2f}%' if TRJ and TRJ['ma20'] is not None else '—'
 _tr_rk = f'{TRJ["pct_rank"]:.0f}' if TRJ and TRJ['pct_rank'] is not None else '—'
 _tr_cmp = ('单日在均值之上，短线情绪偏热' if TRJ and TRJ['ma20'] is not None and TRJ['pct'] > TRJ['ma20']
            else '单日在均值之下，短线情绪较前两周降温')
+# 换手活跃度的定性随分位走：分位最低一档不能说「博弈强度不低」
+_TR_RKP = TRJ.get('pct_rank') if TRJ else None
+_tr_str = ('博弈强度处于近 200 日最低区间' if _TR_RKP is not None and _TR_RKP <= 2
+           else '博弈强度处于近 200 日偏低区间' if _TR_RKP is not None and _TR_RKP <= 25
+           else '博弈强度处于近 200 日偏高区间' if _TR_RKP is not None and _TR_RKP >= 75
+           else '博弈强度居中')
 
 CUR_L = CUR['label']                # 例：2026-11-18 11:30
 _rcA, _rcD = CUR.get('A'), CUR.get('D')
@@ -82,19 +88,26 @@ P20TXT = '—' if T['pct_p20'] is None else f"{T['pct_p20']:.0f}"   # 均线广�
 _VWH = S['vw_hist_last']
 _VW_STREAK = S['vw_hist_streak']
 _VW_WEEK_NEG = SER['vww_hist'][-1][1] < 0
+_VWH_PREV = SER['vw_hist'][-2][1] if len(SER['vw_hist']) > 1 else None
+# 负柱描述按「是否首日转负 / 负柱加深 / 负柱收窄」三分支，不能一律写「前一日正柱未能延续」
+_VW_NEGTXT = ('前一日的正柱未能延续，动能重新走弱' if _VW_STREAK <= 1
+              else '负柱较前一日继续放大，动能仍在走弱'
+              if (_VWH_PREV is None or _VWH < _VWH_PREV)
+              else '负柱较前一日收窄，但仍落在零轴下方')
+_VW_TURN = '转负' if _VW_STREAK <= 1 else '为负'
 _VW_NOTE = (f'日线柱连 {_VW_STREAK} 日为正、跌势动能衰减' if _VWH > 0
-            else f'日线柱连 {_VW_STREAK} 日转负、动能重新走弱')
+            else f'日线柱连 {_VW_STREAK} 日{_VW_TURN}、动能重新走弱')
 _ZEROTXT = ('DIF/DEA 仍在零轴下' if S['vw_dif_last'] < 0 and S['vw_dea_last'] < 0
             else 'DIF/DEA 已回到零轴上方' if S['vw_dif_last'] > 0 and S['vw_dea_last'] > 0
             else 'DIF/DEA 分居零轴两侧')
 _VW_NOTE += f'；{_ZEROTXT}，{"周线柱仍为负" if _VW_WEEK_NEG else "周线柱已转正"}。'
 _VW_BULLET = (f'日线柱已连续 {_VW_STREAK} 日为正、读到 {num(_VWH,1,True)}（分位 {S["vw_hist_pct"]:.0f}），下跌动能在衰减。'
               if _VWH > 0 else
-              f'日线柱已连续 {_VW_STREAK} 日落在零轴下方、读到 {num(_VWH,1,True)}（分位 {S["vw_hist_pct"]:.0f}），前一日的正柱未能延续，动能重新走弱。')
+              f'日线柱已连续 {_VW_STREAK} 日落在零轴下方、读到 {num(_VWH,1,True)}（分位 {S["vw_hist_pct"]:.0f}），{_VW_NEGTXT}。')
 _VW_STATE = ('价格动能修复、广度仍弱＝反弹质量存疑' if _VWH > 0 and CUR['p'] < 50
-             else '价格动能转负、广度仍弱＝两个模块同向走弱' if _VWH <= 0 and CUR['p'] < 50
+             else f'价格动能{_VW_TURN}、广度仍弱＝两个模块同向走弱' if _VWH <= 0 and CUR['p'] < 50
              else '价格动能修复、广度也不弱＝两个模块同向改善' if _VWH > 0
-             else '价格动能转负、广度尚可＝指数与个股背离，动能层先走弱')
+             else f'价格动能{_VW_TURN}、广度尚可＝指数与个股背离，动能层先走弱')
 
 # ---------------------------------------------------------------- 温度计
 def arc(cx, cy, r, a0, a1):
@@ -628,7 +641,7 @@ S_ETF = f'''<section class="sec ind" id="s8">{s_head('07','三只宽基 ETF 合�
   <div><h4>怎么读</h4><ul>
     <li>高于 MA20：宽基层面活跃度提升；低于 MA20：缩量。</li>
     <li>当前 {S["etf_ratio_last"]:.2f}（分位 {S["etf_ratio_pct"]:.0f}），{'低于' if S['etf_ratio_last'] < 1 else '高于'} 20 日均额，{'与“无增量资金”的判断一致' if S['etf_ratio_last'] < 1 else '宽基层面有增量'}。</li>
-    <li>历史上 {S["etf_above_share"]:.1f}% 的交易日高于 MA20，所以 {S["etf_ratio_last"]:.2f} {'属于偏低但不算极端' if S['etf_ratio_last'] < 1 else '属于偏高'}。</li>
+    <li>历史上 {S["etf_above_share"]:.1f}% 的交易日高于 MA20，所以 {S["etf_ratio_last"]:.2f} {('处于近一年最低一成区间' if S['etf_ratio_pct'] <= 10 else '属于偏低但不算极端') if S['etf_ratio_last'] < 1 else '属于偏高'}。</li>
   </ul></div>
   <div><h4>怎么用 · 边界</h4><ul>
     <li>用途是<b>观察活跃度</b>，以及反驳“宽基 ETF 放量＝国家队进场”——这条指标本身就是用来做证伪的。</li>
@@ -649,7 +662,7 @@ S_TURN = f'''<section class="sec ind" id="s9">{s_head('08','换手率 &gt; 5% �
   <p>原始表述：“所有换手率在 5% 以上的票子占整个市场的比例”。股本口径为<b>普通换手率（流通A股）</b>；分母只计当日有成交的股票，停牌与零成交不进分母，因此与该日“涨家占比”的 A+D 分母不同。序列由选股计数逐日取，每个交易日 2 次调用；在 {EOD_S} 与逐股复算完全一致（{EOD["h5_count"]:,}/{EOD["n"]:,}＝{EOD["h5_pct"]:.2f}%）。</p></div>
   <div><h4>怎么读</h4><ul>
     <li>高值是<b>交易活跃</b>，不必然看多；极端高换手常出现在题材发酵或派发阶段。</li>
-    <li>当前 {TRJ["pct"]:.2f}% 的含义是：每 {100/TRJ["pct"]:.1f} 只股票就有 1 只当日换手超过 5%，博弈强度不低。</li>
+    <li>当前 {TRJ["pct"]:.2f}% 的含义是：每 {100/TRJ["pct"]:.1f} 只股票就有 1 只当日换手超过 5%，{_tr_str}。</li>
     <li>20 日均值 {_tr_ma}、单日 {TRJ["pct"]:.2f}%，{_tr_cmp}。</li>
     <li>与广度收缩并存时，说明资金在做<b>结构性换手</b>，而非全面加仓。</li>
   </ul></div>

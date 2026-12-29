@@ -16,3 +16,26 @@
 ## 2026-12-28 09:33 用户反馈修订：卖方仅近一周
 - 新增硬规则：§02.1 卖方观点仅保留检索日回溯 7 天内报告（本次 12-21~12-28）；超窗旧报告即便带目标价也不展示。
 - 已用 AlphaClue 近一周 13 条替换模板 §2.1 并重生成 HTML（134.8KB）；后续每日需重查该窗口，不可沿用静态行。
+
+## 2026-12-28 18:20 用户反馈修订：股债利差改滚动通道
+- §08 由全样本固定 ±σ 改为滚动窗口（默认 52 周，可切 26/104 周），JS 实时计算并绘制滚动带/线，支持悬停读数；页首/§06/页脚说明同步。
+- 注意：默认 52 周下当前 z=+2.07（进入 +2σ 以上），与此前全样本 z=+0.95 结论不同，汇报时需说明口径。
+
+## 2026-12-29（周二）09:00 批次
+- D=2026-12-28（周一）收盘，样本 63 只（R1 妙想刷新，+2：铂科新材 300811、恒生电子 600570，未在 mapping.json 归类 → 归“未分组”，页内 00 单独卡+提示，未并入六组；mapping.json 未改动待用户确认）。
+- 更新：fuyao history-batch 7 批（前复权，2024-12-01~12-28）→ stock_features.json / history_3d.json；iFinD 融资 12-28（6 次调用，60/63 有数据，3 只无数据：地素时尚/雷赛智能/福莱新材）→ margin_1228.json；fuyao dragon-tiger 12-28（71 只/75 条，交集 1 只凯莱英 002821）→ lhb_1228.json；Wind 指数 12-28（kline 计算涨跌/5日/20日，fundamentals 取 PE 及 3/5/10 年分位）→ indices.json；股债利差周二沿用缓存（12-25，3.62%）。
+- 来源降级：AlphaClue MCP 今日未连通 → 卖方改用妙想 mx_finance_search_news（12-22~12-29，9 条研报/7 家）；事件日历沿用 12-28 AlphaClue 缓存 + 公告补入中微公司 01-04 解禁（515.7 万股/0.54%）；公告用妙想 notice（12-25~12-29，9 条含恒瑞临床 A 类）；知识星球 2 星球 420 条/命中 57 条 24 只。
+- 代码改造：build_v3.py 改读 margin_1228/lhb_1228、日期 12-28/周一，并输出 extraGroups（ungrouped）；template_v3.html 新增 #extra-group-cards + gcard(eg) 提示；watchlist_meta.json 更新为 63 只。
+- 结果：科技 +0.15 / 制造 +0.49 / 周期 -2.66 / 消费 -0.86 / 医药 -1.94 / 金融地产 +1.21；最强 军工·船舶 +1.98，最弱 黄金·有色 -3.14；昨日异动 4 只（猎奇智能/宁波东力/绿盟科技/凯莱英），三日异动 0；融资净买入合计 -3.74 亿（25 买/35 卖）；龙虎榜交集 1。
+- 产出：`自选股日报_v3_20261228.html`（144.9KB，JS 校验通过）。
+- 调用量：fuyao 10（history-batch 8 + calendar 1 + dragon-tiger 1）；iFinD 6；Wind 成功 18（price 2 + kline 11 + fundamentals 5，另有 2 次 QPS 限流失败）；妙想 3；知识星球 14；AlphaClue 0。
+- 注意：Wind fundamentals 分位返回的样本窗口/日期偶发漂移（12-29 vs 12-28），须用“XX在2026-12-28收盘”措辞并核对日期列。
+
+## 2026-12-29 10:30 用户反馈修订：R1b 未归类自动归组（不写死）
+- 需求：未分组个股不写死，读取自选后按主业申万行业分类自动分组。
+- 实现：build_v3.py 新增 SW_L1_GROUP 规则表 + classify_sw() + auto_classify()（R1 刷新后执行，未在 mapping.json 的标的按申万一级→组、二/三级+主营→主题归组并写回 mapping.json，auto=true；无 sw 缓存才落 ungrouped 并 WARN）；新增 sync_meta() 构建后回写 watchlist_meta.json；payload 增加 autoClassified，模板 00 新增 #auto-classify-note 渲染 R1b 说明；R1 文案/06 表/页脚同步。
+- 数据：data/watchlist/sw_industry.json（63 只申万一级/二级/三级，300811/600570 含主营业务；iFinD get_security_indicators 7 批）。
+- 归类：铂科新材→周期组/黄金·有色；恒生电子→科技组/锂电·机器人·软件。六组 19/10/9/8/14/3=63；科技 +0.08/-0.62，周期 -2.31/-2.76，最弱主题 黄金·有色 -2.95，最强 军工·船舶 +1.98；昨日异动 4、三日 0、融资 -3.74 亿、龙虎榜 1。
+- 自动化 prompt 已更新为 R1b 规则；模板备份 raw/template_v3_before_r1b.html。
+- 注意：规则与现有 61 只人工归类 52 只一致、9 只为人工按主线/概念覆盖（如猎奇智能 tech/compute、巨星科技 cons、广钢气体 cyc/semi），人工 mapping 不被覆盖。
+- 幂等：auto_classified.json（按交易日记录 R1b 自动归类条目）、report_deltas.json（按交易日记录“较上次新增”），同日重跑不丢页内 R1b 提示与 +2 口径；build 结束后 sync_meta 回写 watchlist_meta.json。

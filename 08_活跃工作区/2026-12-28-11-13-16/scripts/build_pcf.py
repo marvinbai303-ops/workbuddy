@@ -11,12 +11,11 @@ os.makedirs(OUT, exist_ok=True)
 
 DATES = sz.DATES
 SZ_CODES = sz.CODES
-SH_FULL = ["581000", "581010", "581020", "581030", "581050", "581070", "581090"]
-SH_LATEST_ONLY = ["581060", "581080"]
+SH_FULL = ["581000", "581010", "581020", "581030", "581050", "581060", "581070", "581080", "581090"]
 SOURCES = {
     "581000": "摩根基金官网 PCF XML", "581010": "汇添富基金官网 PCF XML", "581020": "华安基金官网 PCF XML",
-    "581030": "华夏基金官网 PCF 查询接口", "581050": "易方达基金官网 PCF 查询接口", "581070": "平安基金官网 PCF 查询接口",
-    "581090": "华泰柏瑞基金官网 PCF 页面", "581060": "上交所 ETF 申购赎回清单（最新）", "581080": "上交所 ETF 申购赎回清单（最新）",
+    "581030": "华夏基金官网 PCF 查询接口", "581050": "易方达基金官网 PCF 查询接口", "581060": "永赢基金官网 PCF 查询接口",
+    "581070": "平安基金官网 PCF 查询接口", "581080": "招商基金官网 PCF 查询接口", "581090": "华泰柏瑞基金官网 PCF 页面",
 }
 
 
@@ -61,11 +60,6 @@ def main():
             except Exception as e:
                 print("ERR", code, date, repr(e)[:120])
         cov[code] = n
-    for code in SH_LATEST_ONLY:
-        info = sh.fetch_sse_official(code, DATES[-1])
-        d_latest = str(info.get("date") or DATES[-1])
-        save(code, d_latest, info)
-        cov[code] = 1
     print(json.dumps(cov, ensure_ascii=False, indent=1))
     # Summary stats
     total = 0

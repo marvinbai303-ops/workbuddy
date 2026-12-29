@@ -1,0 +1,5 @@
+appId: wbapp_d6zz1HHBsiDRIdpHbfIFU4
+name: 主动ETF规模与调仓日报
+localDir: /Users/yangguang/WorkBuddy/2026-12-28-11-13-16/site
+appType: web
+entryHtml: index.html
