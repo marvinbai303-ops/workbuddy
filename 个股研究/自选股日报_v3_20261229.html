@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自选股日报 v3｜2026-12-29</title>
+<style>
+:root{--bg:#F4F5F7;--card:#FFFFFF;--ink:#18212F;--muted:#66707F;--line:#E6E9EF;--in:#C8403C;--out:#22855C;--navy:#1E3A5F;--gold:#B8892E;--soft:#F8FAFC;}
+*{box-sizing:border-box;} html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:13.5px;line-height:1.65;}
+.page{max-width:1280px;margin:0 auto;padding:22px 22px 40px;} a{color:inherit;}
+.hero{background:linear-gradient(120deg,#182539 0%,#22344E 62%,#2B3F5C 100%);color:#fff;border-radius:16px;padding:24px 30px 20px;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(216,179,106,.22) 0%,rgba(216,179,106,0) 68%);}
+.eyebrow{font-size:11px;letter-spacing:2.4px;color:#D8B36A;font-weight:650;}
+.hero h1{font-size:25px;margin:8px 0 6px;font-weight:650;letter-spacing:.4px;}
+.hero .sub{color:#C8D3E3;font-size:12.5px;line-height:1.8;margin:0;max-width:1080px;}
+.hero .sub b{color:#fff;font-weight:600;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1;}
+.pill{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);color:#DAE4F2;padding:3px 11px;border-radius:999px;font-size:11.5px;}
+.pill b{color:#F0D9A8;font-weight:600;}
+.nav{position:sticky;top:0;z-index:30;background:rgba(244,245,247,.92);backdrop-filter:blur(8px);display:flex;gap:6px;flex-wrap:wrap;padding:10px 2px 8px;margin-bottom:4px;border-bottom:1px solid var(--line);}
+.nav a{font-size:12px;color:#44506A;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+.nav a:hover{background:#E9EDF3;border-color:#D9DFE8;color:#18212F;}
+.nav a i{font-style:normal;color:var(--gold);font-weight:650;margin-right:4px;font-size:11px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:13px;box-shadow:0 1px 2px rgba(16,24,40,.04);scroll-margin-top:56px;}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.card-title{font-size:15.5px;font-weight:650;letter-spacing:.2px;}
+.card-title span.no{color:var(--gold);margin-right:6px;font-weight:700;font-variant-numeric:tabular-nums;}
+.card-sub{font-size:12px;color:var(--muted);}
+h3.sec{font-size:13.5px;font-weight:650;margin:14px 0 8px;display:flex;align-items:center;gap:7px;}
+h3.sec::before{content:"";width:3px;height:13px;background:var(--gold);border-radius:2px;display:inline-block;}
+h3.sec:first-of-type{margin-top:4px;}
+.up{color:var(--in);} .dn{color:var(--out);}
+.callout{border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin:8px 0 12px;}
+.callout.demo{background:#FBF7EC;border:1px dashed #DEC287;color:#6B5420;}
+.callout.info{background:#F3F6FB;border:1px solid #DCE5F2;color:#33445E;}
+.callout.warn{background:#FCF5F4;border:1px solid #F0D6D3;color:#7A3B36;}
+.callout.ok{background:#F1F8F4;border:1px solid #CFE6D8;color:#1F5A42;}
+.callout .tagline{display:inline-block;font-size:11px;font-weight:650;letter-spacing:.5px;padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:1px;background:#E9D5A6;color:#5A4310;}
+.callout.info .tagline{background:#DCE5F2;color:#2F4260;} .callout.ok .tagline{background:#CFE6D8;color:#1F5A42;} .callout.warn .tagline{background:#F0D6D3;color:#7A3B36;}
+.sample-tag{display:inline-block;font-size:10px;font-weight:650;color:#8A6A22;background:#F3E4BE;border:1px solid #E4CF9E;border-radius:4px;padding:0 5px;margin-left:5px;letter-spacing:.3px;vertical-align:1px;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;}
+.tbl-wrap.sample tbody tr{background:#FFFEFA;}
+.tbl-wrap.scroll{max-height:560px;overflow-y:auto;}
+.tbl-wrap.scroll thead th{position:sticky;top:0;z-index:2;}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+table.tbl th{background:#F7F9FB;color:#4B5665;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px;}
+table.tbl td{padding:7px 10px;border-bottom:1px solid #EFF2F6;vertical-align:middle;line-height:1.55;}
+table.tbl tr:last-child td{border-bottom:none;}
+table.tbl tbody tr:hover{background:#FAFBFD;}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.tbl td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.tbl-cap{font-size:11.5px;color:#8B94A3;margin-top:7px;line-height:1.7;}
+.name-cell{white-space:nowrap;} .name-cell .nm{font-weight:600;color:#18212F;} .name-cell .cd{color:#8B94A3;font-size:11px;margin-left:5px;font-variant-numeric:tabular-nums;}
+.th-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0;}
+.gtag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#F1F4F8;color:#41506A;white-space:nowrap;}
+.grade{display:inline-block;font-size:11px;font-weight:650;border-radius:4px;padding:1px 6px;white-space:nowrap;}
+.grade.A{background:#FBE4E2;color:#A6322D;} .grade.B{background:#E8F0FB;color:#2C5187;} .grade.C{background:#EEF1F5;color:#5B6676;}
+.dir-pos{color:var(--in);font-weight:600;} .dir-neg{color:var(--out);font-weight:600;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px;}
+.chip{background:#F4F6F9;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:12px;color:#3E4A5C;}
+.chip b{font-size:13.5px;font-weight:650;color:#18212F;margin-left:4px;font-variant-numeric:tabular-nums;}
+/* ---------- group cards (6 groups) ---------- */
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:2px 0 8px;}
+.gcard{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 14px 11px 17px;background:#fff;overflow:hidden;}
+.gcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gc,#1E3A5F);}
+.g-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.g-name{font-size:13.5px;font-weight:650;letter-spacing:.1px;} .g-n{font-size:11px;color:var(--muted);white-space:nowrap;}
+.g-main{display:flex;align-items:baseline;gap:8px;margin:5px 0 6px;}
+.g-big{font-size:25px;font-weight:680;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.15;}
+.g-lab{font-size:11px;color:var(--muted);} .g-lab b{font-weight:650;font-size:12px;}
+.g-ext{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:5px 0;margin-bottom:6px;font-size:11.5px;display:flex;flex-direction:column;gap:2px;}
+.g-ext .row{display:flex;align-items:baseline;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.g-ext .lb{font-size:10px;padding:0 4px;border-radius:3px;white-space:nowrap;}
+.g-ext .lb.u{background:#FDEDEC;color:#C8403C;} .g-ext .lb.d{background:#EAF6F0;color:#22855C;}
+.g-ext .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;} .g-ext .vl{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums;}
+.g-turn{font-size:11px;color:var(--muted);display:flex;align-items:baseline;gap:5px;margin-bottom:6px;flex-wrap:wrap;}
+.g-turn b{color:var(--ink);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;}
+.g-turn .pcts{font-variant-numeric:tabular-nums;}
+.g-turn .pcts b{font-size:11.5px;font-weight:600;}
+.g-foot{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;font-size:11px;color:var(--muted);}
+.g-foot label{display:block;font-size:10.5px;color:#8B94A3;line-height:1.4;}
+.g-foot b{color:var(--ink);font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums;}
+.g-foot small{font-size:10px;color:#98A2B3;display:block;line-height:1.45;}
+.themepair{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:8px;}
+.tcard{border:1px solid var(--line);border-radius:11px;padding:9px 14px;display:flex;align-items:center;gap:12px;background:var(--soft);}
+.tcard .lab{font-size:11px;color:var(--muted);letter-spacing:.4px;white-space:nowrap;}
+.tcard .nm{font-size:14px;font-weight:650;} .tcard .val{font-size:19px;font-weight:670;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap;}
+.tcard .sm{font-size:11px;color:var(--muted);}
+.sum-lead{background:#FBFAF7;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 16px;font-size:13px;line-height:1.9;margin:9px 0 4px;}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.rule{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--soft);font-size:12.5px;line-height:1.8;}
+.rule b{color:#1B2A3F;}
+.rule .rn{display:inline-block;min-width:25px;height:20px;line-height:20px;text-align:center;background:#1E3A5F;color:#fff;border-radius:5px;font-size:11px;font-weight:650;margin-right:6px;padding:0 4px;}
+.flag{display:inline-block;font-size:10.5px;line-height:1.5;padding:1px 6px;border-radius:4px;margin:0 3px 2px 0;white-space:nowrap;}
+.flag.up{background:#FDEDEC;color:#C8403C;} .flag.dn{background:#FBE6E4;color:#A6322D;}
+.flag.t{background:#EAF1FB;color:#2C5187;} .flag.a{background:#EAF6F0;color:#1F7A54;}
+.dim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;}
+.dim{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fff;}
+.dim-h{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.dim-no{font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:5px;padding:1px 6px;letter-spacing:.3px;}
+.dim-no.new{background:var(--gold);} .dim-name{font-size:13.5px;font-weight:650;}
+.dim-why{font-size:12.5px;color:#3C4757;line-height:1.8;}
+.dim-meta{margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.8;border-top:1px dashed var(--line);padding-top:6px;}
+.dim-meta b{color:#3C4757;font-weight:600;}
+.mini-list{margin:4px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.9;}
+.mini-list li{padding-left:14px;position:relative;}
+.mini-list li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:#C4CCD8;}
+.mini-list li b{font-weight:650;color:#25324A;}
+.empty-row td{padding:20px 16px !important;text-align:center;color:#5B6676;background:#FAFBFD;font-size:12.5px;line-height:1.8;}
+.empty-box{border:1px dashed #C9D3E0;border-radius:10px;padding:16px 18px;background:#FAFBFD;font-size:12.5px;color:#44506A;line-height:1.85;}
+.empty-box b{color:#18212F;}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.tl-item{padding:11px 12px;border-right:1px solid var(--line);background:#fff;}
+.tl-item:last-child{border-right:none;}
+.tl-item .tm{font-size:11px;font-weight:650;color:var(--gold);letter-spacing:.3px;}
+.tl-item .tt{font-size:12.5px;font-weight:600;margin:4px 0 3px;}
+.tl-item .td{font-size:11.5px;color:var(--muted);line-height:1.65;}
+/* bond */
+.bond-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:10px 0 11px;}
+.bcard{border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:var(--soft);}
+.bcard .l{font-size:11px;color:var(--muted);}
+.bcard .v{font-size:21px;font-weight:670;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:-.2px;}
+.bcard .s{font-size:11px;color:#8B94A3;margin-top:3px;line-height:1.6;}
+.chart-wrap{border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px;background:#fff;}
+.chart-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#44506A;padding:0 4px 2px;}
+.chart-body svg{width:100%;height:auto;display:block;}
+.legend-inline{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#66707F;padding:2px 4px 4px;}
+.legend-inline i{display:inline-block;width:14px;height:2px;vertical-align:3px;margin-right:4px;}
+.bond-win{display:inline-flex;gap:5px;align-items:center;}
+.bond-win button{font:inherit;font-size:11px;line-height:1;padding:4px 10px;border:1px solid var(--line);background:#fff;border-radius:999px;color:#66707F;cursor:pointer;transition:.15s;}
+.bond-win button:hover{border-color:#B8892E;color:#B8892E;}
+.bond-win button.on{background:#1E3A5F;border-color:#1E3A5F;color:#fff;font-weight:600;}
+#bond-chart{position:relative;}
+.bond-tip{position:absolute;left:0;top:0;display:none;pointer-events:none;background:rgba(24,33,47,.94);color:#fff;font-size:11px;line-height:1.65;padding:7px 10px;border-radius:8px;white-space:nowrap;z-index:9;box-shadow:0 6px 18px rgba(15,25,40,.22);font-variant-numeric:tabular-nums;}
+.footer{font-size:11.5px;color:#8B94A3;line-height:1.9;padding:6px 4px 0;}
+.footer b{color:#5B6676;font-weight:600;}
+@media (max-width:1080px){
+  .gcards{grid-template-columns:repeat(2,1fr);}
+  .dim-grid,.rules{grid-template-columns:1fr;}
+  .tl{grid-template-columns:repeat(3,1fr);}
+  .bond-stats{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:680px){
+  .page{padding:12px 12px 30px;} .hero{padding:18px 16px 14px;} .hero h1{font-size:20px;}
+  .gcards,.themepair,.bond-stats{grid-template-columns:1fr;}
+  .tl{grid-template-columns:repeat(2,1fr);} .card{padding:13px 12px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="eyebrow">DAILY WATCHLIST BRIEF · v3</div>
+  <h1>自选股日报 · 2026-12-29（周二）</h1>
+  <p class="sub">
+    样本为 <b>东方财富自选最新 62 只</b>（R1 生成前妙想接口刷新；较上次 <b>剔除 1 只：滨江集团（002244）</b>，无新增；62 只全部已归类并并入六组统计）。<b>六个分组一视同仁</b>：科技组（TMT）/ 制造组 / 周期组 / 消费组 / 医药组 / 金融地产，逐组展示等权与中位涨跌、涨跌最大个股、换手率及其 10/20/60 日分位、创近一年新高比例；保留最强 / 最弱主题。阈值：单日 |涨跌|&gt;8%、振幅&gt;12%，三日累计 &gt;20%、振幅 &gt;30%。
+  </p>
+  <div class="hero-meta">
+    <span class="pill">交易日 <b>2026-12-29</b> 收盘</span>
+    <span class="pill">自选 <b>62 只</b>（-1）</span>
+    <span class="pill">六组 <b>科技/制造/周期/消费/医药/金融地产</b></span>
+    <span class="pill">融资数据日 <b>12-29</b>（降序）</span>
+    <span class="pill">股债利差 <b>周频 · 3.62%（12-25，周三沿用缓存）</b></span>
+    <span class="pill">情绪信源 <b>仅知识星球</b></span>
+  </div>
+</section>
+
+<nav class="nav">
+  <a href="#s0"><i>00</i>六组概况</a>
+  <a href="#s1"><i>01</i>增量基本面</a>
+  <a href="#s2"><i>02</i>情绪</a>
+  <a href="#s3"><i>03</i>交易</a>
+  <a href="#s4"><i>04</i>扩展跟踪点</a>
+  <a href="#s5"><i>05</i>异动</a>
+  <a href="#s6"><i>06</i>数据源与排程</a>
+  <a href="#s7"><i>07</i>事件日历</a>
+  <a href="#s8"><i>08</i>市场环境</a>
+</nav>
+
+<div class="callout ok" style="margin-top:12px;">
+  <span class="tagline">数据范围</span>
+  <b>真实数据：</b>自选清单（妙想自选接口 12-30 刷新，62 只）、12-29 收盘行情与近两年日线（同花顺 fuyao 历史日线）、12-29 融资（iFinD，T+1 早间披露）、12-29 龙虎榜筛选（全市场 75 只 / 89 条，交集 0 只）、<b>公告（妙想公告检索，12-29~12-30）、卖方观点（妙想新闻研报检索，仅近一周 12-23~12-30）、知识星球（2 个星球 60 条主题，命中 5 条 / 5 只）、事件日历（沿用 12-28 AlphaClue 缓存并滚动剔除已过期项 + 公告校验，新增绿盟科技 01-13 股东会）</b>、A/港股指数与 PE 分位（Wind 日线与基本面，数据日 12-29）、股债利差（iFinD 周频，数据日 12-25，周三沿用缓存）。<b>今日 AlphaClue MCP 仍未连通</b>，卖方检索改用妙想新闻、事件日历沿用缓存并按公告滚动；180K Research 星球无接口权限，未读取。<b>口径提示：</b>09:15 后妙想自选快照部分字段已切换为 12-30 集合竞价口径，本页 12-29 收盘行情统一取自同花顺 fuyao 前复权日线，换手率按流通股本折算并与妙想 12-29 字段核对一致。</div>
+
+<!-- ================= 00 六组概况 ================= -->
+<section class="card" id="s0">
+  <div class="card-h">
+    <div class="card-title"><span class="no">00</span>六组概况 · 科技 / 制造 / 周期 / 消费 / 医药 / 金融地产</div>
+    <div class="card-sub">2026-12-29 收盘 · 组内等权/中位 / 涨跌最大个股 / 换手率及三档分位 / 创近一年新高比例</div>
+  </div>
+  <div class="gcards" id="group-cards"></div>
+  <div class="gcards" id="extra-group-cards" style="margin-top:12px"></div>
+  <div id="auto-classify-note" style="margin-top:12px"></div>
+  <div class="themepair">
+    <div class="tcard" id="theme-strong"></div>
+    <div class="tcard" id="theme-weak"></div>
+  </div>
+  <div class="sum-lead" id="auto-lead"></div>
+  <div class="tbl-cap">口径：等权涨跌 = 组内涨跌幅算术平均；中位 = 涨跌幅中位数；换手率（中位）为组内换手率中位数，10/20/60 日分位为<b>组内个股换手率分位的中位数</b>（个股分位 = 当日换手率在过去 N 个交易日换手率中的百分位，0–100）；创近一年新高 = 当日最高价 ≥ 前 250 个交易日最高价，分母为组内上市满 250 个交易日的有效样本，上市不足一年者不计入分母（科技组 5 只：长鑫科技、高凯技术、联讯仪器、恒运昌、猎奇智能）。个股不设优先级，全部一视同仁。本次 R1 剔除 1 只（滨江集团 002244，原金融地产组），无新增；全部 62 只均在 mapping.json 中已归类，R1b 自动归类本次无新增条目，“未分组”0 只。</div>
+</section>
+
+<!-- ================= 规则 ================= -->
+<section class="card" id="rules">
+  <div class="card-h">
+    <div class="card-title"><span class="no">R</span>模板固定规则</div>
+    <div class="card-sub">抽样子样、阈值与时点固定在此</div>
+  </div>
+  <div class="rules">
+    <div class="rule"><span class="rn">R1</span><b>样本 = 最新自选清单。</b>每交易日生成前先调用<b>妙想自选接口（mx_zixuan）</b>刷新，以最新清单为唯一样本。<b>R1b：</b>读取清单后，未在 mapping.json 归类的标的由脚本按<b>申万行业分类（一级→组；二级/三级 + 主营业务→主题）</b>自动归组并写回 mapping.json（auto=true），不写死个股；仅当无申万行业缓存时才落“未分组”并提示。本次（12-30 刷新）：<b><span id="r1-n">62</span> 只</b>，较上次新增 <b id="r1-added">无</b>（剔除 1 只：滨江集团 002244）。</div>
+    <div class="rule"><span class="rn">R2</span><b>一视同仁。</b>不区分核心持仓/重仓，也不设 P0/P1/P2；能进自选即为核心观察池。所有标的按同一组规则与同一阈值展示；页面不读取、也不需要你的持仓数据。</div>
+    <div class="rule"><span class="rn">R3</span><b>触发阈值（任一命中即入报）。</b>单日 |涨跌幅| &gt; <b>8%</b>；单日振幅 &gt; <b>12%</b>；换手率 ≥ 10%；<b>三日累计 |涨跌幅| &gt; 20% 或 三日振幅 &gt; 30%</b>；融资净买入 / 成交额 ≥ 5%；A 类公告；评级/目标价变动；龙虎榜上榜。<b>量比不再作为触发条件</b>（仅展示）。</div>
+    <div class="rule"><span class="rn">R4</span><b>每条信息四要素。</b>事实（带来源与时间）→ 变化（相对昨日/上期）→ 归因（组级 β / 个股 α）→ 影响与置信度。缺项只入线索池。</div>
+    <div class="rule"><span class="rn">R5</span><b>无变化不入报。</b>不做自选池整体涨跌/成交额/换手率加总，不做全量全景；05 仅保留昨日异动与近三日异动个股。</div>
+    <div class="rule"><span class="rn">R6</span><b>情绪信源限制。</b>小作文仅接入<b>知识星球 MCP</b>；排除公众号、股吧、雪球等外部平台。未证实信息标注可信度，48 小时无公告跟进自动降级剔除。</div>
+  </div>
+</section>
+
+<!-- ================= 01 增量基本面 ================= -->
+<section class="card" id="s1">
+  <div class="card-h">
+    <div class="card-title"><span class="no">01</span>增量基本面 · 重要公告</div>
+    <div class="card-sub">只报改变盈利假设或持有逻辑的新增事实；A 类强制点评</div>
+  </div>
+  <div class="callout ok"><span class="tagline">真实数据</span>公告取自<b>妙想·公告检索</b>（东方财富公告库），检索窗口 2026-12-29 09:05 ~ 2026-12-30 09:15，命中自选股公告 9 条（去重 8 项 / 6 家次）；已按 A/B/C 分级并附原文链接。<b>本窗口无 A 类公告</b>：新增均为例行治理事项（独立董事补选、职工代表董事、募集资金专户注销、临时股东会安排、H 股回购翌日披露）与交易所科创板做市公告，归 C 级，不强制点评。</div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:145px">代码 / 名称</th><th style="width:130px">公告类型</th><th>事件要点（≤40 字）</th><th style="width:58px" class="num">影响</th><th style="width:80px">超预期</th><th style="width:90px">披露时点</th><th style="width:110px">来源</th></tr></thead>
+      <tbody>
+        <tr><td class="name-cell"><span class="nm">恒瑞医药</span><span class="cd">600276</span></td><td>H 股翌日披露（回购）</td><td>12-29 回购 A 股 23.0 万股（42.97~43.04 元，约 990 万元）用于员工持股计划</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-29 盘后</td><td>港交所披露易</td></tr>
+        <tr><td class="name-cell"><span class="nm">华峰测控</span><span class="cd">688200</span></td><td>募集资金专户注销</td><td>集成电路先进测试设备产业化基地项目尾款结清，注销专户结余 693.4 万元转永久补流</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-30 盘前</td><td>上交所</td></tr>
+        <tr><td class="name-cell"><span class="nm">科达利</span><span class="cd">002850</span></td><td>职工代表董事选举</td><td>石会峰（副总裁/财务总监）当选第六届董事会职工代表董事，将与股东会选出的 6 名董事共同组成</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-30 盘前</td><td>巨潮</td></tr>
+        <tr><td class="name-cell"><span class="nm">绿盟科技</span><span class="cd">300369</span></td><td>独立董事离任暨补选</td><td>独董沈朝晖辞职，提名曹富国为独董候选人；同时因股权激励归属总股本增至 8.2169 亿股</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-29 盘前</td><td>巨潮</td></tr>
+        <tr><td class="name-cell"><span class="nm">绿盟科技</span><span class="cd">300369</span></td><td>临时股东会通知</td><td>2027 年第一次临时股东会定于 2027-01-13 召开，股权登记日 01-06，审议补选独董及增资修订章程</td><td class="num"><span class="grade C">C</span></td><td>中性</td><td class="mono">12-29 盘前</td><td>巨潮</td></tr>
+        <tr><td class="name-cell"><span class="nm">华峰测控</span><span class="cd">688200</span></td><td>科创板做市</td><td>中泰证券自 12-30 起开展做市交易业务（上证公告〔2026〕202 号）</td><td class="num"><span class="grade C">C</span></td><td><span class="dir-pos">偏正面</span></td><td class="mono">12-29 盘后</td><td>上交所</td></tr>
+        <tr><td class="name-cell"><span class="nm">广钢气体</span><span class="cd">688548</span></td><td>科创板做市</td><td>中泰证券自 12-30 起开展做市交易业务（上证公告〔2026〕195 号）</td><td class="num"><span class="grade C">C</span></td><td><span class="dir-pos">偏正面</span></td><td class="mono">12-29 盘后</td><td>上交所</td></tr>
+        <tr><td class="name-cell"><span class="nm">长鑫科技</span><span class="cd">688825</span></td><td>科创板做市</td><td>华泰证券自 12-30 起开展做市交易业务（上证公告〔2026〕190 号）</td><td class="num"><span class="grade C">C</span></td><td><span class="dir-pos">偏正面</span></td><td class="mono">12-29 盘后</td><td>上交所</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">原文链接：恒瑞医药 H 股翌日披露 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833314625_1.pdf">pdf</a>；华峰测控募集资金专户注销 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833305465_1.pdf">pdf</a>；科达利职工代表董事 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833316475_1.PDF">pdf</a>；绿盟科技独董补选 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612281833225374_1.PDF">pdf</a>、股东会通知 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612281833225351_1.PDF">pdf</a>；做市公告 <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833306114_1.HTML">华峰测控</a> / <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833306150_1.HTML">广钢气体</a> / <a href="https://pdf.dfcfw.com/pdf/H2_AN202612291833306164_1.HTML">长鑫科技</a>。对照：12-28 已披露的恒瑞医药两项临床获批（A 类，见 12-29 版）不在本窗口，未重复列示。数据源：妙想 mx_finance_search_notice。</div>
+  <h3 class="sec">1.1 公告分级口径</h3>
+  <div class="rules">
+    <div class="rule"><span class="grade A">A</span> <b>改变盈利或持有逻辑：</b>业绩预告/快报、重大合同或中标、并购重组、回购与大股东增持、股权激励、定增、减持计划、创新药临床/获批、立案调查、监管问询。→ 强制点评。</div>
+    <div class="rule"><span class="grade B">B</span> <b>经营线索：</b>机构调研、互动易实质性回复（订单/客户/产能/价格）、专利授权、扩产、涨价函、招投标。→ 入线索池，连续两次升级。</div>
+    <div class="rule"><span class="grade C">C</span> <b>例行噪声：</b>会议通知、一般制度修订、非核心董事辞职、理财、担保。→ 默认不写。</div>
+    <div class="rule"><b>排版约束：</b>每条 ≤40 字；同日同公司多条合并取最高级别；“超预期”须有对照基准（一致预期/上年同期）。</div>
+  </div>
+</section>
+
+<!-- ================= 02 情绪 ================= -->
+<section class="card" id="s2">
+  <div class="card-h">
+    <div class="card-title"><span class="no">02</span>情绪 · 卖方观点 / 知识星球小作文</div>
+    <div class="card-sub">识别预期差与未经证实的扰动；小作文信源限定知识星球</div>
+  </div>
+  <h3 class="sec">2.1 卖方观点与评级变动（近一周：12-23~12-30）</h3>
+  <div class="chips">
+    <div class="chip">研报/评级命中（12-23~12-30）<b>9 条</b></div><div class="chip">涉及机构<b>8 家</b></div>
+    <div class="chip">评级上调<b class="up">0</b></div><div class="chip">评级下调<b class="dn">0</b></div>
+    <div class="chip">上调目标价<b>1 条</b></div><div class="chip">明确目标价<b>2 条</b></div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:145px">代码 / 名称</th><th style="width:175px">机构 / 分析师</th><th style="width:150px">动作</th><th class="num" style="width:82px">目标价</th><th>核心观点（一句话）</th><th style="width:80px">日期</th></tr></thead>
+      <tbody>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>中金公司 · 孙瑜等</td><td><span class="dir-pos">跑赢行业（维持）· 上调目标价</span></td><td class="num">1840 元</td><td>渠道商大会反馈积极：维持 26/27 年净利 831/869 亿元，上调目标价 10.1% 至 1840 元（27/28 年 26.5/25.0x PE，现价空间 20.1%）</td><td class="mono">12-28</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>财通证券 · 吴文德等</td><td><span class="dir-pos">买入（维持）</span></td><td class="num">—</td><td>改革深化、全面向 C：以 i 茅台为服务中台，2027 年代售引入赛马制与超额累进佣金</td><td class="mono">12-29</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>兴业证券 · 沈昊等</td><td><span class="dir-pos">买入（维持）</span></td><td class="num">—</td><td>从破局到立制：维持 26-28 年净利 835/879/929 亿元，分红率 75%+，股息率约 3.5% 的红利资产</td><td class="mono">12-28</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>国海证券 · 刘旭德</td><td><span class="dir-pos">买入（维持）</span></td><td class="num">—</td><td>2027 茅台酒/酱香酒渠道商会点评：渠道商向品牌运营商转型，酱香酒 27 年投放与费用与 26 年持平</td><td class="mono">12-27 / 12-28</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>浙商证券 · 张潇倩等</td><td><span class="dir-pos">买入（维持）</span></td><td class="num">—</td><td>预计 26-28 年净利 834/877/926 亿元，对应 27 年 PE 22x、股息率 3.7%，改革红利加速释放</td><td class="mono">12-28</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>中信建投 · 杨骥等</td><td><span class="dir-pos">买入（维持）</span></td><td class="num">—</td><td>四大亮点齐备：27 年代售按 5%/6.5%/8% 超额累进激励、合同以 26 年销量签订，业绩确定性提升</td><td class="mono">12-30</td></tr>
+        <tr><td class="name-cell"><span class="nm">贵州茅台</span><span class="cd">600519</span></td><td>华创证券 · 欧阳予等</td><td><span class="dir-pos">强推（维持）</span></td><td class="num">2030 元</td><td>26 年市场化改革成效兑现，27 年精细化运营更从容；维持 26-28 年 EPS 67.74/70.77/73.84 元</td><td class="mono">12-23</td></tr>
+        <tr><td class="name-cell"><span class="nm">中际旭创</span><span class="cd">300308</span></td><td>券商目标价统计（南财投研）</td><td>—（目标价事件）</td><td class="num">空间 35.49%</td><td>12-28 券商给予目标价，按最新收盘价空间 35.49%，为当日目标价空间第二</td><td class="mono">12-29</td></tr>
+        <tr><td class="name-cell"><span class="nm">朗姿股份</span><span class="cd">002612</span></td><td>国盛证券</td><td><span class="dir-pos">买入（首次覆盖）</span></td><td class="num">—</td><td>12-28 首次覆盖给予“买入”评级（南财投研统计当日 7 次首次覆盖之一）</td><td class="mono">12-29</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">来源：<b>妙想新闻研报检索</b>（mx_finance_search_news，<b>仅取 2026-12-23~12-30 窗口</b>，AlphaClue 研报库仍未连通）；超窗旧报告已全部剔除。窗口内研报高度集中于贵州茅台（7 条，2027 年渠道商会催化），另见中际旭创目标价空间统计与朗姿股份首次覆盖；<b>未见评级下调</b>，上调目标价 1 条（中金·茅台 1840 元）。目标价为机构观点，非本页预测。</div>
+  <h3 class="sec">2.2 小作文 / 舆情（信源：仅知识星球）</h3>
+  <div class="chips">
+    <div class="chip">覆盖星球<b>2 个</b></div><div class="chip">抓取主题<b>60 条</b></div>
+    <div class="chip">提及自选股<b>5 条 / 5 只</b></div><div class="chip">已排除信源<b>公众号 / 股吧 / 雪球</b></div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:120px">知识星球</th><th style="width:145px">代码 / 名称</th><th>帖文要点（≤40 字）</th><th style="width:96px">首次出现</th><th style="width:56px">可信度</th><th style="width:150px">证实状态</th><th style="width:160px">处置</th></tr></thead>
+      <tbody>
+        <tr><td>短评&amp;信息</td><td class="name-cell"><span class="nm">寒武纪</span><span class="cd">688256</span></td><td>AI 算力国产高端化：27 年底前有望规模放量，低端国产算力闲置率仍高</td><td class="mono">12-30 08:54</td><td>中</td><td>未证实（卖方观点）</td><td>入 B 类线索，跟踪国产高端放量节奏</td></tr>
+        <tr><td>短评&amp;信息</td><td class="name-cell"><span class="nm">科达利</span><span class="cd">002850</span></td><td>人形机器人：字节 SeedWorld 补齐仿真环境，关注灵巧手/结构件补涨机会</td><td class="mono">12-30 09:20</td><td>中</td><td>未证实（卖方观点）</td><td>入 B 类线索（结构件延伸逻辑）</td></tr>
+        <tr><td>短评&amp;信息</td><td class="name-cell"><span class="nm">宁德时代</span><span class="cd">300750</span></td><td>2027 以旧换新：新增新能源乘用车直接新购补贴 6%（上限 1.3 万元），报废/置换标准维持</td><td class="mono">12-30 09:20</td><td>中</td><td>部分被政策文件印证（发改委/财政部通知）</td><td>关注对 27 年需求端支撑</td></tr>
+        <tr><td>浑水调研Plus</td><td class="name-cell"><span class="nm">宁波银行</span><span class="cd">002142</span></td><td>GS 中国市场日报：12-29 上证 +0.25%、成交 1.17 万亿，网安领涨，多家大行拟上调 27 年网安预算</td><td class="mono">12-29 22:16</td><td>中</td><td>已被行情印证</td><td>作 §08 市场环境交叉验证</td></tr>
+        <tr><td>浑水调研Plus</td><td class="name-cell"><span class="nm">宁波东力</span><span class="cd">002164</span></td><td>ZX 制造刀具专家交流：机器人放量驱动刀具需求，高端设备供给紧张</td><td class="mono">12-30 08:42</td><td>低</td><td>未证实（专家交流，标的非直接主业）</td><td>仅线索，不入盈利预测</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">抓取范围：知识星球账号已加入 3 个星球，其中 <b>浑水调研Plus</b>、<b>短评&amp;信息（可接AI）</b> 可读（各取最近 30 条），<b>180K Research</b> 仍提示“未开通 Skill 权限”未能读取；12-29 22:13 ~ 12-30 09:21 共 60 条主题，命中自选股 5 条（涉及 5 只），上表为全部 5 条。星球内容多为卖方观点转贴与调研纪要，已按“可信度/证实状态/处置”标注，未证实信息不写入盈利预测。</div>
+  <div class="callout warn" style="margin-bottom:0;"><span class="tagline">信源与红线</span>只接入知识星球 MCP 的星球帖作为小作文来源；<b>不使用公众号、股吧、雪球等外部平台内容</b>。星球信息须标注星球名、首次出现时间与可信度，并与公告/互动易交叉验证；未证实传闻不得写入盈利预测或作为操作依据。</div>
+</section>
+
+<!-- ================= 03 交易 ================= -->
+<section class="card" id="s3">
+  <div class="card-h">
+    <div class="card-title"><span class="no">03</span>交易 · 融资净买入（全部自选，降序）与龙虎榜席位</div>
+    <div class="card-sub">融资数据日 2026-12-29（T+1 早间披露，最新可得）· 按“融资净买入 / 成交额”从高到低</div>
+  </div>
+  <div class="chips" id="margin-chips"></div>
+  <div class="tbl-wrap scroll">
+    <table class="tbl">
+      <thead><tr><th style="width:165px">代码 / 名称</th><th style="width:120px">组</th><th class="num" style="width:110px">融资净买入(万元)</th><th class="num" style="width:100px">占成交额</th><th class="num" style="width:100px">融资余额(亿)</th><th class="num" style="width:110px">占流通市值</th><th class="num" style="width:90px">成交额(亿)</th><th style="width:80px">数据日</th></tr></thead>
+      <tbody id="margin-body"></tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">口径：融资净买入 = 融资买入额 − 融资偿还额；占成交额 = 融资净买入 / 当日成交额（12-29 同花顺历史行情）；融资余额占流通市值 = 融资余额 / 流通市值（12-29，iFinD）；<b>按占成交额降序</b>，无数据者置底（非两融标的或接口未返回，共 <span id="m-missing"></span> 只）。正值红=杠杆资金净买入，负值绿=净偿还。</div>
+
+  <h3 class="sec">3.2 龙虎榜上榜与买卖席位（如有）</h3>
+  <div id="lhb-box"></div>
+  <div class="tbl-cap">口径：同花顺龙虎榜全市场榜单与自选清单取交集；命中后展示上榜原因、买方前五/卖方前五营业部、机构专用净额、游资净额；未上榜则留空。</div>
+</section>
+
+<!-- ================= 04 扩展跟踪点 ================= -->
+<section class="card" id="s4">
+  <div class="card-h">
+    <div class="card-title"><span class="no">04</span>扩展跟踪点（按 v3 意见保留 5 项 + 龙虎榜）</div>
+    <div class="card-sub">原编号对照：D1/D5/D7/D9/D10 已下线</div>
+  </div>
+  <div class="dim-grid">
+    <div class="dim">
+      <div class="dim-h"><span class="dim-no">D2</span><span class="dim-name">产业链高频代理变量</span></div>
+      <div class="dim-why">给每个主题绑定 1–2 个日频价格或景气变量，日报只画“代理变量昨日变动 → 对应标的”，常在公告前 1–2 个季度反映变化。</div>
+      <div class="dim-meta"><b>映射口径：</b>COMEX 金价 → 山东黄金 / 赤峰黄金 / 山金国际 / 西部黄金 / 兴业银锡；铜、钴、镍价 → 西部矿业 / 华友钴业；DRAM/NAND 现货价 → 长鑫科技；北美 CSP CapEx 与光芯片交期 → 中际旭创 / 天孚通信 / 源杰科技；锂价与电池排产 → 宁德时代 / 科达利；飞天茅台批价 → 贵州茅台；新造船价指数 → 中国船舶；半导体设备招标与出口管制 → 中微公司 / 中科飞测 / 华峰测控 / 长川科技；美债利率与生物安全政策 → 药明康德 / 康龙化成 / 凯莱英。<b>来源：</b>iFinD EDB / Wind / 公开报价。</div>
+    </div>
+    <div class="dim">
+      <div class="dim-h"><span class="dim-no">D3</span><span class="dim-name">事件日历与 T−N 倒计时（至少 T−10）</span></div>
+      <div class="dim-why">解禁、减持窗口、业绩预告期、股东大会、分红除权、指数调样、临床读出/审批节点。不解释昨天，但决定未来 10 个交易日是否有非基本面抛压。</div>
+      <div class="dim-meta"><b>窗口：</b>至少覆盖未来 10 个交易日（见 §07）。<br><b>字段：</b>事件 / 日期 / T−N / 规模或占流通比 / 影响级别。<br><b>来源：</b>Wind / iFinD 日历 + 公告。</div>
+    </div>
+    <div class="dim">
+      <div class="dim-h"><span class="dim-no">D4</span><span class="dim-name">拥挤度与筹码结构（仅三项）</span></div>
+      <div class="dim-why">回答“是不是都上车了”；只保留信噪比最高的三项，避免指标堆叠。</div>
+      <div class="dim-meta"><b>三项：</b>① 换手率分位（10 / 20 / 60 日，组卡已展示）；② 融资余额占流通市值分位；③ 成交额分位（当日成交额 / 20 日均额或 60 日分位）。<br><b>阈值口径：</b>换手率 60 日分位 &gt;90% 且股价处 20 日高位 → 兑现风险提示；三项同时低位且缩量止跌 → 观察企稳。<br><b>来源：</b>行情与融资历史自算。</div>
+    </div>
+    <div class="dim">
+      <div class="dim-h"><span class="dim-no">D6</span><span class="dim-name">尾部风险与合规扫描</span></div>
+      <div class="dim-why">低频但致命：监管问询/关注函、立案调查、交易所异常波动公告、业绩变脸、商誉减值、大股东质押与平仓线、可转债强赎、退市风险、重大诉讼。命中即置顶。</div>
+      <div class="dim-meta"><b>来源：</b>交易所公告 / 妙想公告检索 / iFinD 风险事件。<br><b>呈现：</b>独立风险条带，无命中显示“今日 0 命中”。</div>
+    </div>
+    <div class="dim">
+      <div class="dim-h"><span class="dim-no">D8</span><span class="dim-name">机构调研与互动易线索</span></div>
+      <div class="dim-why">频率低但含金量高：重点不是“调研了几家”，而是问答中是否出现新客户、新订单、新产能、价格调整、良率等具体表述。</div>
+      <div class="dim-meta"><b>字段：</b>近 7 日调研家数、互动易实质性问答数、摘要与链接。<br><b>来源：</b>交易所互动易 / 投资者关系活动记录表 / iFinD 机构调研。<br><b>处理：</b>入 B 类线索池，连续两次升级。</div>
+    </div>
+    <div class="dim">
+      <div class="dim-h"><span class="dim-no new">D11</span><span class="dim-name">龙虎榜买卖席位（新增）</span></div>
+      <div class="dim-why">只在自选股上榜时触发：识别买卖前五营业部性质（机构专用、游资、量化、沪深股通），判断异动是机构换手还是短线资金博弈。</div>
+      <div class="dim-meta"><b>字段：</b>上榜原因、榜单类型、买卖前五营业部及金额、机构净额、游资净额。<br><b>来源：</b>同花顺龙虎榜（special.dragon-tiger）+ 上榜个股席位明细。<br><b>今日结果：</b>全市场 75 只 / 89 条，自选交集 <b>0 只</b>（自选 62 只均未登上 12-29 龙虎榜，故无席位明细）。<br><b>原则：</b>仅作异动确认，不作为独立买卖信号。</div>
+    </div>
+  </div>
+  <h3 class="sec">慎用 / 不作为独立日频信号的项</h3>
+  <ul class="mini-list">
+    <li><b>主力资金净流入（超大单/大单）：</b>拆单算法导致口径漂移大，只作辅助验证。</li>
+    <li><b>股吧 / 雪球情绪分：</b>事件驱动噪声大；已按 R6 排除出小作文信源。</li>
+    <li><b>量比：</b>按 v3 意见已从触发阈值中移除，仅在异动表展示参考。</li>
+    <li><b>北向个股逐日持股：</b>先核实当前披露频率与可得性，若已非日频则不纳入。</li>
+    <li><b>盘中分时 / Level-2：</b>与盘后复盘定位冲突，放到盘中监控。</li>
+  </ul>
+</section>
+
+<!-- ================= 05 异动 ================= -->
+<section class="card" id="s5">
+  <div class="card-h">
+    <div class="card-title"><span class="no">05</span>异动跟踪（不做全景，仅昨日 + 近三日异动股）</div>
+    <div class="card-sub">昨日 12-29：|涨跌|&gt;8% · 振幅&gt;12% · 换手≥10%；近三日：累计|涨跌|&gt;20% 或 三日振幅&gt;30%</div>
+  </div>
+  <h3 class="sec">5.1 昨日异动（2026-12-29，命中 <span id="y-count"></span> 只）</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:165px">代码 / 名称</th><th style="width:110px">组</th><th class="num">收盘</th><th class="num">涨跌幅</th><th class="num">振幅</th><th class="num">换手率</th><th class="num">量比(参考)</th><th class="num">成交额(亿)</th><th style="width:190px">触发标记</th></tr></thead>
+      <tbody id="y-body"></tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">单日阈值：|涨跌幅| &gt; 8% · 振幅 &gt; 12% · 换手率 ≥ 10%（量比不触发，仅展示）。按涨跌幅升序。</div>
+
+  <h3 class="sec">5.2 近三日异动（2026-12-25 ~ 12-29，命中 <span id="t-count"></span> 只）</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:165px">代码 / 名称</th><th style="width:110px">组</th><th class="num">12-25</th><th class="num">12-28</th><th class="num">12-29</th><th class="num">三日累计</th><th class="num">三日振幅</th><th style="width:180px">触发标记</th></tr></thead>
+      <tbody id="t-body"></tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">三日阈值：|三日累计涨跌幅| &gt; 20% 或 三日振幅 &gt; 30%。三日累计 = 12-24 收盘至 12-29 收盘；三日振幅 =（12-25~12-29 最高价 − 最低价）/ 12-24 收盘。数据源：同花顺 fuyao 历史行情。</div>
+</section>
+
+<!-- ================= 06 数据源与排程 ================= -->
+<section class="card" id="s6">
+  <div class="card-h">
+    <div class="card-title"><span class="no">06</span>数据源映射与单班排程</div>
+    <div class="card-sub">优先级：同花顺 fuyao / iFinD → Wind → 妙想 → AlphaClue</div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:112px">模块</th><th style="width:190px">字段</th><th>本次实际来源</th><th style="width:110px">更新时点</th><th style="width:230px">备注</th></tr></thead>
+      <tbody>
+        <tr><td><b>自选清单</b></td><td>最新自选列表</td><td>妙想 · 自选接口（mx_zixuan，R1 生成前刷新）</td><td>生成前</td><td>本次 62 只（-1：剔除滨江集团 002244），无新增；全部已归类，R1b 自动归类本次无新增条目</td></tr>
+        <tr><td><b>行情快照</b></td><td>收盘、涨跌、振幅、换手、量比、成交额、PE/PB、市值</td><td>同花顺 fuyao 前复权日线 + 妙想自选接口（PE/市值/量比）</td><td>收盘后 15:05</td><td>12-29 收盘；09:15 后妙想字段含 12-30 集合竞价，已改用 fuyao 日线为准并交叉核对换手率</td></tr>
+        <tr><td><b>历史日线</b></td><td>近两年 OHLCV（算换手分位、一年新高、三日振幅）</td><td>同花顺 fuyao · market history-batch（7 批 ×≤10 只，前复权）</td><td>收盘后 15:05</td><td>12-29；换手率按 成交量 / 流通股本 折算，个股分位取当日换手率在过去 N 日（含当日）中位秩</td></tr>
+        <tr><td><b>融资融券</b></td><td>融资买入、偿还、净买入、余额、流通市值</td><td>iFinD · get_security_indicators（6 批 ×≤15 只）</td><td><b>T+1 早间</b></td><td>本页数据日 12-29；3 只无数据置底（地素时尚/雷赛智能/福莱新材）</td></tr>
+        <tr><td><b>龙虎榜</b></td><td>全市场榜单与自选交集、上榜席位</td><td>同花顺 fuyao · special.dragon-tiger</td><td>盘后 18:00 后</td><td>本次 12-29 全市场 75 只 / 89 条，交集 0 只</td></tr>
+        <tr><td><b>公告</b></td><td>标题、类型、摘要、链接</td><td>妙想 · 公告检索（mx_finance_search_notice）</td><td>盘后 17:00 后</td><td>已接入：12-29~12-30 命中 9 条（8 项 / 6 家次），A/B/C 分类，无 A 类</td></tr>
+        <tr><td><b>卖方观点</b></td><td>评级、目标价、观点、分析师</td><td>妙想 · 新闻研报检索（AlphaClue 仍不可用）</td><td>盘前 / 盘后</td><td>已接入：12-23~12-30 命中 9 条（仅近一周，超窗剔除）</td></tr>
+        <tr><td><b>小作文/舆情</b></td><td>星球、标的、要点、可信度、证实状态</td><td><b>知识星球（zsxq-cli）</b></td><td>盘后汇总</td><td>已接入：2 个星球各取 30 条共 60 条 / 命中 5 条（5 只）；180K Research 无权限；排除公众号/股吧/雪球</td></tr>
+        <tr><td><b>事件日历</b></td><td>解禁、减持、股东大会、分红、调样、审批</td><td>AlphaClue stock_events（12-28 缓存，滚动剔除）+ 妙想公告校验</td><td>盘后</td><td>窗口 12-30~01-13 命中 14 条（新增绿盟 01-13 股东会）；今日 AlphaClue 未连通，沿用缓存</td></tr>
+        <tr><td><b>指数与估值</b></td><td>上证/创业板/科创50/沪深300/中证1000/中证2000/微盘股/恒指/恒生科技 的涨跌、PE、3/5/10年分位</td><td>Wind · get_index_kline / get_index_fundamentals（A 股涨跌经 iFinD 交叉核对）</td><td>收盘后</td><td>A股、港股均取 12-29；微盘股 PE 为负不展示分位</td></tr>
+        <tr><td><b>股债利差</b></td><td>同花顺全A加权 PE 与 10Y 国债收益率 → 利差五年周频序列、滚动±1/2σ 通道（默认52周）、历史分位</td><td>iFinD 历史 PE 全量 CSV + iFinD EDB 中债 10Y</td><td><b>周更（每周一）</b></td><td>本周一（12-28）已重算（数据日 12-25，259 周）；今日周三沿用缓存</td></tr>
+        <tr><td><b>D2/D4/D6/D8</b></td><td>代理变量、拥挤度分位、风险事件、调研</td><td>iFinD EDB / Wind / 互动易（待接入）</td><td>每日</td><td>跟踪点保留，未接入数据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec">排程：为什么不必分两天？</h3>
+  <div class="tl">
+    <div class="tl-item"><div class="tm">15:05 后</div><div class="tt">行情 / 历史 / 指数</div><div class="td">收盘价、涨跌、振幅、换手、成交额；近两年日线；指数与 PE 分位。均可当日取。</div></div>
+    <div class="tl-item"><div class="tm">17:00 后</div><div class="tt">公告 / 日历</div><div class="td">盘后公告陆续披露；事件日历 T−10 可当日取。</div></div>
+    <div class="tl-item"><div class="tm">18:00 后</div><div class="tt">龙虎榜</div><div class="td">全市场龙虎榜盘后披露，与自选取交集。</div></div>
+    <div class="tl-item"><div class="tm">19:00</div><div class="tt">单班一次生成</div><div class="td"><b>唯一不能当日拿到的只有融资融券（T+1 早间）。</b>日报直接展示 T−1 数据并标数据日，不必等次日。</div></div>
+    <div class="tl-item"><div class="tm">周五 19:00</div><div class="tt">周频更新</div><div class="td">股债利差五年序列（全A PE 与 10Y 国债），更新滚动 ±σ 带与分位。</div></div>
+    <div class="tl-item"><div class="tm">可选 · 次日 08:30</div><div class="tt">只补融资增量</div><div class="td">若必须看当日融资，可不重跑全文，仅追加融资表；或把主任务整体改到 08:30 盘前单班。</div></div>
+  </div>
+  <div class="callout info" style="margin-top:10px;margin-bottom:0;"><span class="tagline">结论</span>不必分两天排任务：<b>收盘后 19:00 一次即可覆盖除融资外的全部数据</b>；融资融券为 T+1 早间披露，接受“T−1 数据日”标注就不需要第二天再跑。若业务上必须使用当日融资，则把整个日报统一挪到次日 08:30 盘前一次生成（而不是拆两班）。股债利差属周频低敏数据，每周五顺带更新。</div>
+  <div class="callout info" style="margin-top:8px;margin-bottom:0;"><span class="tagline">复用方式</span><code>python3 data/watchlist/build_v3.py</code>：默认先 R1 刷新自选 → 合并 mapping / 近两年特征 / 融资 / 龙虎榜 / 指数 / 股债利差 → 输出 <code>自选股日报_v3_YYYYMMDD.html</code>；<code>--no-refresh</code> 可离线重算。</div>
+</section>
+
+<!-- ================= 07 事件日历 ================= -->
+<section class="card" id="s7">
+  <div class="card-h">
+    <div class="card-title"><span class="no">07</span>未来 10 个交易日事件日历（至少 T−10）</div>
+    <div class="card-sub">窗口 2026-12-30 ~ 2027-01-13 · 数据源 AlphaClue stock_events（12-28 缓存，滚动剔除已过期项）+ 妙想公告校验</div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:110px">日期 / T</th><th style="width:165px">标的</th><th style="width:120px">事件类型</th><th>要点</th><th style="width:150px">规模 / 占比</th><th style="width:60px">级别</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">12-30 · T+1</td><td class="name-cell"><span class="nm">上纬新材</span><span class="cd">688585</span></td><td>临时股东大会</td><td>2026 年临时股东大会（机器人业务经营范围等议案）</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-30 · T+1</td><td class="name-cell"><span class="nm">中航成飞</span><span class="cd">302132</span></td><td>临时股东大会</td><td>2026 年第五次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-30 · T+1</td><td class="name-cell"><span class="nm">西部矿业</span><span class="cd">601168</span></td><td>临时股东大会</td><td>2026 年第四次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-30 · T+1</td><td class="name-cell"><span class="nm">中科飞测</span><span class="cd">688361</span></td><td>临时股东大会</td><td>2026 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">12-31 · T+2</td><td class="name-cell"><span class="nm">福莱新材</span><span class="cd">605488</span></td><td>可转债付息登记</td><td>福新转债第四年付息债权登记日；兑息日 2027-01-04</td><td class="mono">每张 1.80 元（含税）</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-01 · 生效</td><td class="name-cell"><span class="nm">山金国际</span><span class="cd">000975</span></td><td>对外担保额度</td><td>为资产负债率 70% 以上子公司提供担保额度（12-28 股东会通过）</td><td class="mono">≤ 30 亿元 / 12 个月</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-01 · 生效</td><td class="name-cell"><span class="nm">山东黄金</span><span class="cd">600547</span></td><td>子公司担保额度</td><td>控股子公司山金国际为境外子公司提供担保额度</td><td class="mono">≤ 10.9 亿元 / 12 个月</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-04 · T+3</td><td class="name-cell"><span class="nm">中微公司</span><span class="cd">688012</span></td><td>限售股解禁</td><td>发行股份购买资产配套融资限售股上市流通（4 名发行对象）</td><td class="mono">515.7 万股 / 占总股本 0.54%</td><td><span class="grade B">B</span></td></tr>
+        <tr><td class="mono">01-05 · T+4</td><td class="name-cell"><span class="nm">联讯仪器</span><span class="cd">688808</span></td><td>临时股东大会</td><td>2027 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-06 · T+5</td><td class="name-cell"><span class="nm">中国船舶</span><span class="cd">600150</span></td><td>临时股东大会</td><td>2027 年第一次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-07 · T+6</td><td class="name-cell"><span class="nm">奥浦迈</span><span class="cd">688293</span></td><td>临时股东大会</td><td>2027 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-11 · T+8</td><td class="name-cell"><span class="nm">山金国际</span><span class="cd">000975</span></td><td>临时股东大会</td><td>2027 年第一次临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-11 · T+8</td><td class="name-cell"><span class="nm">广钢气体</span><span class="cd">688548</span></td><td>临时股东大会</td><td>2027 年临时股东大会</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+        <tr><td class="mono">01-13 · T+10</td><td class="name-cell"><span class="nm">绿盟科技</span><span class="cd">300369</span></td><td>临时股东大会</td><td>2027 年第一次临时股东会（补选独董、增资并修订章程；登记日 01-06）</td><td class="mono">—</td><td><span class="grade C">C</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">窗口 2026-12-30 ~ 2027-01-13 内命中 14 条事件：临时股东大会 10 条（含公告新增绿盟科技 01-13）、可转债付息登记 1 条、担保额度生效 2 条、限售解禁 1 条（中微公司 01-04，由 12-24 公告补入）。12-29 当日 3 条（科达利/皓元医药临时股东会、高凯技术三季度分红除权除息）已随日期滚动剔除。<b>未检索到业绩预告、减持计划类事件</b>（不代表不存在，仅表示数据源在窗口内未返回）。今日 AlphaClue MCP 仍未连通，日历沿用 12-28 抓取结果并按公告滚动校验（新增绿盟科技股东会、剔除已过期项）。级别：A=可能改变供需/盈利，B=影响流动性或情绪，C=例行；股东大会按 C 级展示、不单独点评。</div>
+</section>
+
+<!-- ================= 08 市场环境 ================= -->
+<section class="card" id="s8">
+  <div class="card-h">
+    <div class="card-title"><span class="no">08</span>市场环境 · 主要指数与股债性价比</div>
+    <div class="card-sub">A股 2026-12-29 收盘 · 港股 2026-12-29 收盘· PE 分位为近 3 / 5 / 10 年</div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th style="width:165px">指数</th><th style="width:64px">市场</th><th style="width:80px">数据日</th><th class="num">昨日</th><th class="num">近5日</th><th class="num">近20日</th><th class="num">年初至今</th><th class="num">PE(TTM)</th><th class="num">分位 3年</th><th class="num">分位 5年</th><th class="num">分位 10年</th></tr></thead>
+      <tbody id="idx-body"></tbody>
+    </table>
+  </div>
+  <div class="tbl-cap">来源：Wind get_index_kline（收盘与涨跌幅/5日/20日/年初至今）与 get_index_fundamentals（PE 及 3/5/10 年分位），A 股指数涨跌经 iFinD 交叉核对。已剔除深证成指、中证500、恒生中国企业；新增中证2000、万得微盘股指数。微盘股指数整体法 PE 为负（约 −23 倍），PE 与历史分位不适用，以“—”展示。</div>
+
+  <h3 class="sec" style="margin-top:16px">股债利差 · 近五年周频走势与滚动 ±1σ / ±2σ 通道</h3>
+  <div class="bond-stats" id="bond-stats"></div>
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <span><b>股债利差</b> = 同花顺全A(加权) PE 倒数 − 10 年期国债到期收益率（单位：百分点）</span>
+      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="bond-meta">周频 · 截至 —</span>
+        <span class="bond-win" id="bond-win" role="group" aria-label="滚动窗口"><button type="button" data-w="26">26周</button><button type="button" data-w="52" class="on">52周</button><button type="button" data-w="104">104周</button></span>
+      </span>
+    </div>
+    <div class="legend-inline">
+      <span><i style="background:#1E3A5F"></i>股债利差（周）</span>
+      <span><i style="background:#B8892E"></i>滚动均值</span>
+      <span><i style="background:#D09E58;height:3px"></i>滚动 ±1σ 带 / 线</span>
+      <span><i style="background:#E6CFA6;height:3px"></i>滚动 ±2σ 带 / 线</span>
+      <span><i style="background:#C8403C;width:8px;height:8px;border-radius:50%"></i>当前</span>
+      <span style="color:#98A2B3">悬停曲线可查看任意一周读数</span>
+    </div>
+    <div class="chart-body" id="bond-chart"></div>
+  </div>
+  <div class="callout info" id="bond-note" style="margin-top:10px;margin-bottom:0;"></div>
+</section>
+
+<div class="footer">
+  <p><b>数据与口径说明：</b>自选清单为妙想自选接口 2026-12-30 刷新结果（62 只，较上次 -1：剔除滨江集团 002244）；行情快照为 2026-12-29 收盘（同花顺 fuyao 前复权日线，换手率按流通股本折算）；近两年日线与三日行情为同花顺 fuyao；融资融券为 iFinD 2026-12-29 数据（T+1 早间披露，最新可得）；龙虎榜为同花顺 2026-12-29 全市场榜单（75 只 / 89 条，交集 0）；指数、PE 与分位为 Wind（数据日 2026-12-29，A 股指数涨跌经 iFinD 核对）；股债利差由 iFinD 同花顺全A加权 PE 全量历史与中债 10 年期国债收益率构造，周频，截至 2026-12-25（周一重算，周三沿用缓存）；±1σ / ±2σ 为滚动窗口口径（默认 52 周，可切 26 / 104 周），非全样本固定值。</p>
+  <p><b>信源与局限：</b>公告为妙想（东财公告库）12-29~12-30 检索结果，附原文链接；卖方观点为妙想新闻研报检索近一周（12-23~12-30）结果（AlphaClue 仍未连通），超出一周的报告一律不展示，评级与目标价仅代表机构观点；知识星球仅取自有权限的 2 个星球（浑水调研Plus、短评&amp;信息，各 30 条），180K Research 因未开通 Skill 权限未读取，星球内容须经公告交叉验证；事件日历沿用 12-28 抓取的 AlphaClue stock_events 并滚动剔除已过期项、按公告补入绿盟科技 01-13 股东会，窗口内未返回业绩预告/减持计划类事件。</p>
+  <p><b>免责声明：</b>本页为个人研究模板，不构成投资建议。股市有风险，决策需独立判断。</p>
+</div>
+
+</div>
+<script>
+const DATA = {"date":"2026-12-29","weekday":"周二","n":62,"groups":[{"key":"tech","name":"科技组（TMT）","n":19,"mean":2.11,"median":0.63,"turn":3.45,"hot":1,"cold":0,"up":14,"down":5,"top":{"name":"绿盟科技","code":"300369","chg":13.97},"bottom":{"name":"鼎捷数智","code":"300378","chg":-1.64},"p10":45.0,"p20":27.5,"p60":39.2,"nh":1,"nhBase":14,"nhLess":5},{"key":"mfg","name":"制造组","n":10,"mean":1.62,"median":-0.48,"turn":4.44,"hot":1,"cold":0,"up":5,"down":5,"top":{"name":"科达利","code":"002850","chg":9.73},"bottom":{"name":"英杰电气","code":"300820","chg":-1.95},"p10":25.0,"p20":17.5,"p60":18.35,"nh":0,"nhBase":10,"nhLess":0},{"key":"cyc","name":"周期组","n":9,"mean":1.17,"median":1.45,"turn":1.24,"hot":0,"cold":0,"up":7,"down":2,"top":{"name":"赤峰黄金","code":"600988","chg":4.57},"bottom":{"name":"华友钴业","code":"603799","chg":-2.68},"p10":35.0,"p20":17.5,"p60":14.2,"nh":0,"nhBase":9,"nhLess":0},{"key":"cons","name":"消费组","n":8,"mean":0.8,"median":0.79,"turn":0.56,"hot":0,"cold":0,"up":6,"down":2,"top":{"name":"地素时尚","code":"603587","chg":2.28},"bottom":{"name":"华利集团","code":"300979","chg":-1.09},"p10":60.0,"p20":37.5,"p60":40.85,"nh":0,"nhBase":8,"nhLess":0},{"key":"pharma","name":"医药组","n":14,"mean":1.16,"median":0.31,"turn":1.48,"hot":0,"cold":0,"up":10,"down":4,"top":{"name":"益方生物-U","code":"688382","chg":6.72},"bottom":{"name":"诺思格","code":"301333","chg":-0.73},"p10":35.0,"p20":52.5,"p60":24.15,"nh":0,"nhBase":14,"nhLess":0},{"key":"fin","name":"金融地产","n":2,"mean":1.23,"median":1.23,"turn":0.49,"hot":0,"cold":0,"up":2,"down":0,"top":{"name":"宁波银行","code":"002142","chg":2.25},"bottom":{"name":"沪农商行","code":"601825","chg":0.2},"p10":85.0,"p20":77.5,"p60":63.3,"nh":2,"nhBase":2,"nhLess":0}],"extraGroups":[],"autoClassified":[],"themes":[{"key":"defense","name":"军工·船舶","n":2,"mean":-0.55,"median":-0.55},{"key":"pharma","name":"医药生物","n":14,"mean":1.16,"median":0.31},{"key":"semi","name":"半导体设备·材料","n":10,"mean":0.89,"median":0.39},{"key":"consumer","name":"消费·出口","n":8,"mean":0.8,"median":0.79},{"key":"finance","name":"金融·地产","n":2,"mean":1.23,"median":1.23},{"key":"robot","name":"锂电·机器人·软件","n":10,"mean":3.04,"median":1.3},{"key":"gold","name":"黄金·有色","n":8,"mean":1.26,"median":1.5},{"key":"compute","name":"AI算力·光通信","n":8,"mean":2.32,"median":2.5}],"strongest":{"key":"compute","name":"AI算力·光通信","n":8,"mean":2.32,"median":2.5},"weakest":{"key":"defense","name":"军工·船舶","n":2,"mean":-0.55,"median":-0.55},"stocks":[{"code":"688200","name":"华峰测控","mkt":"SH","price":219.61,"chg":0.11,"high":226.99,"low":218.11,"turn":1.57,"lb":0.78,"amt":7.02,"pe":50.99,"pb":6.9559,"mcap":441.67,"fcap":441.67,"amp":4.05,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":5.0,"20":2.5,"60":4.2},"newHigh":false,"covered":true,"cum3":-4.66,"amp3":7.6,"hist":[{"date":"2026-12-25","close":220.74,"chg":-4.17,"amp":5.37,"amt":9.13},{"date":"2026-12-28","close":219.37,"chg":-0.62,"amp":4.88,"amt":7.5},{"date":"2026-12-29","close":219.61,"chg":0.11,"amp":4.05,"amt":7.02}],"flags":[],"tflag":false,"margin":{"has":true,"net":-231.0,"ratio":-0.33,"balance":3.4945,"balRatio":0.79,"amt24":7.02,"date":"2026-12-29"}},{"code":"688835","name":"高凯技术","mkt":"SH","price":257,"chg":0.34,"high":265.5,"low":250.61,"turn":7.01,"lb":0.7,"amt":3.39,"pe":120.52,"pb":11.7684,"mcap":256.87,"fcap":48.27,"amp":5.81,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":15.0,"20":7.5,"60":17.5},"newHigh":null,"covered":false,"cum3":-3.96,"amp3":9.45,"hist":[{"date":"2026-12-25","close":256.17,"chg":-4.27,"amp":7.16,"amt":4.63},{"date":"2026-12-28","close":256.13,"chg":-0.02,"amp":6.75,"amt":2.91},{"date":"2026-12-29","close":257,"chg":0.34,"amp":5.81,"amt":3.39}],"flags":[],"tflag":false,"margin":{"has":true,"net":-446.0,"ratio":-1.32,"balance":1.7975,"balRatio":3.72,"amt24":3.39,"date":"2026-12-29"}},{"code":"301367","name":"瑞迈特","mkt":"SZ","price":38.6,"chg":-0.59,"high":39.29,"low":38,"turn":1.08,"lb":1.48,"amt":0.4,"pe":19.5,"pb":1.5766,"mcap":48.36,"fcap":37.09,"amp":3.32,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":95.0,"20":67.5,"60":25.8},"newHigh":false,"covered":true,"cum3":-4.81,"amp3":6.86,"hist":[{"date":"2026-12-25","close":39.27,"chg":-3.16,"amp":3.77,"amt":0.34},{"date":"2026-12-28","close":38.83,"chg":-1.12,"amp":1.99,"amt":0.21},{"date":"2026-12-29","close":38.6,"chg":-0.59,"amp":3.32,"amt":0.4}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1117.0,"ratio":-27.92,"balance":1.4038,"balRatio":3.78,"amt24":0.4,"date":"2026-12-29"}},{"code":"300979","name":"华利集团","mkt":"SZ","price":40.87,"chg":-1.09,"high":41.5,"low":40.51,"turn":0.27,"lb":1.16,"amt":1.28,"pe":22.74,"pb":3.2545,"mcap":476.95,"fcap":476.95,"amp":2.4,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":65.0,"20":42.5,"60":42.5},"newHigh":false,"covered":true,"cum3":-0.61,"amp3":5.33,"hist":[{"date":"2026-12-25","close":42.54,"chg":3.45,"amp":3.96,"amt":1.1},{"date":"2026-12-28","close":41.32,"chg":-2.87,"amp":4.4,"amt":1.39},{"date":"2026-12-29","close":40.87,"chg":-1.09,"amp":2.4,"amt":1.28}],"flags":[],"tflag":false,"margin":{"has":true,"net":62.0,"ratio":0.48,"balance":0.685,"balRatio":0.14,"amt24":1.28,"date":"2026-12-29"}},{"code":"688105","name":"诺唯赞","mkt":"SH","price":20.39,"chg":3.08,"high":20.85,"low":19.58,"turn":1.01,"lb":0.86,"amt":1.06,"pe":326.4,"pb":2.938,"mcap":105.41,"fcap":105.41,"amp":6.42,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":25.0,"20":37.5,"60":14.2},"newHigh":false,"covered":true,"cum3":-0.78,"amp3":7.98,"hist":[{"date":"2026-12-25","close":19.89,"chg":-3.21,"amp":5.79,"amt":1.11},{"date":"2026-12-28","close":19.78,"chg":-0.55,"amp":4.73,"amt":0.85},{"date":"2026-12-29","close":20.39,"chg":3.08,"amp":6.42,"amt":1.06}],"flags":[],"tflag":false,"margin":{"has":true,"net":128.0,"ratio":1.21,"balance":1.5537,"balRatio":1.47,"amt24":1.06,"date":"2026-12-29"}},{"code":"688322","name":"奥比中光-W","mkt":"SH","price":102.2,"chg":-0.29,"high":104.53,"low":100.27,"turn":3.2,"lb":0.81,"amt":10.79,"pe":428.49,"pb":10.5166,"mcap":421.99,"fcap":337.71,"amp":4.16,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":15.0,"20":12.5,"60":19.2},"newHigh":false,"covered":true,"cum3":-6.92,"amp3":9.03,"hist":[{"date":"2026-12-25","close":105.28,"chg":-4.12,"amp":6.09,"amt":12.99},{"date":"2026-12-28","close":102.5,"chg":-2.64,"amp":5.32,"amt":9.2},{"date":"2026-12-29","close":102.2,"chg":-0.29,"amp":4.16,"amt":10.79}],"flags":[],"tflag":false,"margin":{"has":true,"net":408.0,"ratio":0.38,"balance":12.1783,"balRatio":3.61,"amt24":10.79,"date":"2026-12-29"}},{"code":"300760","name":"迈瑞医疗","mkt":"SZ","price":182.12,"chg":-0.52,"high":184.84,"low":181.66,"turn":0.4,"lb":0.8,"amt":8.87,"pe":23.04,"pb":5.6114,"mcap":2206.93,"fcap":2204.86,"amp":1.74,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":15.0,"20":12.5,"60":4.2},"newHigh":false,"covered":true,"cum3":0.42,"amp3":3.14,"hist":[{"date":"2026-12-25","close":182.08,"chg":0.4,"amp":1.13,"amt":7.37},{"date":"2026-12-28","close":183.08,"chg":0.55,"amp":2.74,"amt":10.99},{"date":"2026-12-29","close":182.12,"chg":-0.52,"amp":1.74,"amt":8.87}],"flags":[],"tflag":false,"margin":{"has":true,"net":-868.0,"ratio":-0.98,"balance":22.7035,"balRatio":1.03,"amt24":8.87,"date":"2026-12-29"}},{"code":"688293","name":"奥浦迈","mkt":"SH","price":75.21,"chg":4.17,"high":75.74,"low":71.5,"turn":1.57,"lb":0.7,"amt":1.47,"pe":164.47,"pb":3.5768,"mcap":107.16,"fcap":95.28,"amp":5.87,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":25.0,"20":27.5,"60":9.2},"newHigh":false,"covered":true,"cum3":-2.77,"amp3":9.59,"hist":[{"date":"2026-12-25","close":77.42,"chg":0.09,"amp":7.21,"amt":1.94},{"date":"2026-12-28","close":72.2,"chg":-6.74,"amp":7.05,"amt":1.88},{"date":"2026-12-29","close":75.21,"chg":4.17,"amp":5.87,"amt":1.47}],"flags":[],"tflag":false,"margin":{"has":true,"net":-610.0,"ratio":-4.15,"balance":0.8133,"balRatio":0.85,"amt24":1.47,"date":"2026-12-29"}},{"code":"688548","name":"广钢气体","mkt":"SH","price":20.49,"chg":0.44,"high":20.95,"low":20.2,"turn":0.79,"lb":0.86,"amt":2.14,"pe":49.11,"pb":4.2907,"mcap":270.34,"fcap":270.34,"amp":3.68,"group":"cyc","groupName":"周期组","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":15.0,"20":7.5,"60":2.5},"newHigh":false,"covered":true,"cum3":-2.2,"amp3":6.06,"hist":[{"date":"2026-12-25","close":20.21,"chg":-3.53,"amp":5.82,"amt":2.75},{"date":"2026-12-28","close":20.4,"chg":0.94,"amp":3.66,"amt":2.69},{"date":"2026-12-29","close":20.49,"chg":0.44,"amp":3.68,"amt":2.14}],"flags":[],"tflag":false,"margin":{"has":true,"net":194.0,"ratio":0.91,"balance":4.035,"balRatio":1.49,"amt24":2.14,"date":"2026-12-29"}},{"code":"688256","name":"寒武纪","mkt":"SH","price":841.47,"chg":0.18,"high":872,"low":836.78,"turn":1.15,"lb":0.99,"amt":61.48,"pe":106.84,"pb":35.1773,"mcap":5291.62,"fcap":5291.62,"amp":4.19,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":45.0,"20":27.5,"60":10.8},"newHigh":false,"covered":true,"cum3":-5.33,"amp3":6.53,"hist":[{"date":"2026-12-25","close":854,"chg":-3.92,"amp":5.63,"amt":66.32},{"date":"2026-12-28","close":839.98,"chg":-1.64,"amp":2.74,"amt":49.1},{"date":"2026-12-29","close":841.47,"chg":0.18,"amp":4.19,"amt":61.48}],"flags":[],"tflag":false,"margin":{"has":true,"net":11575.0,"ratio":1.88,"balance":126.1902,"balRatio":2.38,"amt24":61.48,"date":"2026-12-29"}},{"code":"300750","name":"宁德时代","mkt":"SZ","price":206.71,"chg":-1.04,"high":210.5,"low":202.8,"turn":0.7,"lb":0.92,"amt":61.33,"pe":11.12,"pb":2.4843,"mcap":9564.99,"fcap":8807.12,"amp":3.69,"group":"mfg","groupName":"制造组","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":35.0,"20":17.5,"60":9.2},"newHigh":false,"covered":true,"cum3":0.15,"amp3":4.01,"hist":[{"date":"2026-12-25","close":206.4,"chg":-0.0,"amp":1.54,"amt":50.0},{"date":"2026-12-28","close":208.88,"chg":1.2,"amp":2.69,"amt":71.42},{"date":"2026-12-29","close":206.71,"chg":-1.04,"amp":3.69,"amt":61.33}],"flags":[],"tflag":false,"margin":{"has":true,"net":-20977.0,"ratio":-3.42,"balance":131.4037,"balRatio":1.49,"amt24":61.33,"date":"2026-12-29"}},{"code":"601825","name":"沪农商行","mkt":"SH","price":10.12,"chg":0.2,"high":10.19,"low":10.03,"turn":0.23,"lb":1.2,"amt":2.16,"pe":6.85,"pb":0.7315,"mcap":976.02,"fcap":954.55,"amp":1.58,"group":"fin","groupName":"金融地产","theme":"finance","themeName":"金融·地产","auto":false,"sw":null,"turnPct":{"10":75.0,"20":57.5,"60":30.8},"newHigh":true,"covered":true,"cum3":1.81,"amp3":3.12,"hist":[{"date":"2026-12-25","close":9.94,"chg":0.0,"amp":1.01,"amt":1.6},{"date":"2026-12-28","close":10.1,"chg":1.61,"amp":2.31,"amt":2.23},{"date":"2026-12-29","close":10.12,"chg":0.2,"amp":1.58,"amt":2.16}],"flags":[],"tflag":false,"margin":{"has":true,"net":348.0,"ratio":1.61,"balance":0.8079,"balRatio":0.08,"amt24":2.16,"date":"2026-12-29"}},{"code":"688825","name":"长鑫科技","mkt":"SH","price":36.67,"chg":0.63,"high":37.08,"low":36.38,"turn":2.32,"lb":0.66,"amt":38.42,"pe":14.14,"pb":9.6933,"mcap":24900.000000000004,"fcap":1651.26,"amp":1.92,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":5.0,"20":2.5,"60":0.8},"newHigh":null,"covered":false,"cum3":-1.98,"amp3":4.49,"hist":[{"date":"2026-12-25","close":36.98,"chg":-1.15,"amp":2.54,"amt":50.48},{"date":"2026-12-28","close":36.44,"chg":-1.46,"amp":2.92,"amt":47.16},{"date":"2026-12-29","close":36.67,"chg":0.63,"amp":1.92,"amt":38.42}],"flags":[],"tflag":false,"margin":{"has":true,"net":-2762.0,"ratio":-0.72,"balance":78.0507,"balRatio":4.73,"amt24":38.42,"date":"2026-12-29"}},{"code":"300369","name":"绿盟科技","mkt":"SZ","price":17.79,"chg":13.97,"high":18.6,"low":15.29,"turn":19.8,"lb":1.38,"amt":27.63,"pe":-59.93,"pb":5.6656,"mcap":146.18,"fcap":145.72,"amp":21.2,"group":"tech","groupName":"科技组（TMT）","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":85.0,"20":77.5,"60":85.8},"newHigh":true,"covered":true,"cum3":17.89,"amp3":24.78,"hist":[{"date":"2026-12-25","close":15.78,"chg":4.57,"amp":15.51,"amt":21.43},{"date":"2026-12-28","close":15.61,"chg":-1.08,"amp":11.85,"amt":21.14},{"date":"2026-12-29","close":17.79,"chg":13.97,"amp":21.2,"amt":27.63}],"flags":[["涨幅>8%","up"],["振幅>12%","a"],["换手≥10%","t"]],"tflag":false,"margin":{"has":true,"net":3803.0,"ratio":1.38,"balance":4.6795,"balRatio":3.21,"amt24":27.63,"date":"2026-12-29"}},{"code":"300811","name":"铂科新材","mkt":"SZ","price":52.7,"chg":1.54,"high":53.11,"low":51.44,"turn":1.53,"lb":0.86,"amt":2.68,"pe":38.68,"pb":6.2473,"mcap":214.41,"fcap":175.89,"amp":3.22,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":true,"sw":"有色金属/金属新材料/磁性材料","turnPct":{"10":15.0,"20":7.5,"60":2.5},"newHigh":false,"covered":true,"cum3":-0.94,"amp3":5.86,"hist":[{"date":"2026-12-25","close":51.63,"chg":-2.95,"amp":5.51,"amt":2.82},{"date":"2026-12-28","close":51.9,"chg":0.52,"amp":3.97,"amt":3.16},{"date":"2026-12-29","close":52.7,"chg":1.54,"amp":3.22,"amt":2.68}],"flags":[],"tflag":false,"margin":{"has":true,"net":-583.0,"ratio":-2.18,"balance":7.7335,"balRatio":4.4,"amt24":2.68,"date":"2026-12-29"}},{"code":"302132","name":"中航成飞","mkt":"SZ","price":54.4,"chg":-1.18,"high":55.16,"low":53.86,"turn":0.91,"lb":0.69,"amt":2.91,"pe":124.66,"pb":6.8985,"mcap":1453.62,"fcap":318.82,"amp":2.36,"group":"mfg","groupName":"制造组","theme":"defense","themeName":"军工·船舶","auto":false,"sw":null,"turnPct":{"10":25.0,"20":12.5,"60":7.5},"newHigh":false,"covered":true,"cum3":3.03,"amp3":4.72,"hist":[{"date":"2026-12-25","close":54.1,"chg":2.46,"amp":2.78,"amt":6.31},{"date":"2026-12-28","close":55.05,"chg":1.76,"amp":4.6,"amt":5.69},{"date":"2026-12-29","close":54.4,"chg":-1.18,"amp":2.36,"amt":2.91}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1025.0,"ratio":-3.52,"balance":9.2151,"balRatio":2.89,"amt24":2.91,"date":"2026-12-29"}},{"code":"600276","name":"恒瑞医药","mkt":"SH","price":43,"chg":0.02,"high":43.44,"low":42.68,"turn":0.61,"lb":0.9,"amt":16.68,"pe":30.92,"pb":4.2715,"mcap":2854.0,"fcap":2742.97,"amp":1.77,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":25.0,"20":52.5,"60":29.2},"newHigh":false,"covered":true,"cum3":-2.01,"amp3":3.71,"hist":[{"date":"2026-12-25","close":43.22,"chg":-1.5,"amp":2.12,"amt":15.17},{"date":"2026-12-28","close":42.99,"chg":-0.53,"amp":2.04,"amt":17.38},{"date":"2026-12-29","close":43,"chg":0.02,"amp":1.77,"amt":16.68}],"flags":[],"tflag":false,"margin":{"has":true,"net":1490.0,"ratio":0.89,"balance":45.1938,"balRatio":1.65,"amt24":16.68,"date":"2026-12-29"}},{"code":"600570","name":"恒生电子","mkt":"SH","price":25.09,"chg":0.48,"high":25.77,"low":24.82,"turn":1.91,"lb":0.94,"amt":9.19,"pe":61.99,"pb":4.7296,"mcap":475.87,"fcap":475.87,"amp":3.8,"group":"tech","groupName":"科技组（TMT）","theme":"robot","themeName":"锂电·机器人·软件","auto":true,"sw":"计算机/软件开发/垂直应用软件","turnPct":{"10":65.0,"20":47.5,"60":74.2},"newHigh":false,"covered":true,"cum3":2.83,"amp3":6.8,"hist":[{"date":"2026-12-25","close":25.24,"chg":3.44,"amp":6.8,"amt":13.82},{"date":"2026-12-28","close":24.97,"chg":-1.07,"amp":4.12,"amt":9.85},{"date":"2026-12-29","close":25.09,"chg":0.48,"amp":3.8,"amt":9.19}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1229.0,"ratio":-1.34,"balance":19.1341,"balRatio":4.02,"amt24":9.19,"date":"2026-12-29"}},{"code":"688498","name":"源杰科技","mkt":"SH","price":716.8,"chg":6.1,"high":727.99,"low":683.52,"turn":5.64,"lb":0.98,"amt":49.07,"pe":65.46,"pb":25.398,"mcap":893.56,"fcap":882.03,"amp":6.58,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":45.0,"20":47.5,"60":52.5},"newHigh":false,"covered":true,"cum3":-0.03,"amp3":11.11,"hist":[{"date":"2026-12-25","close":654,"chg":-8.79,"amp":8.11,"amt":42.25},{"date":"2026-12-28","close":675.59,"chg":3.3,"amp":8.97,"amt":40.98},{"date":"2026-12-29","close":716.8,"chg":6.1,"amp":6.58,"amt":49.07}],"flags":[],"tflag":false,"margin":{"has":true,"net":2977.0,"ratio":0.61,"balance":27.2986,"balRatio":3.1,"amt24":49.07,"date":"2026-12-29"}},{"code":"688808","name":"联讯仪器","mkt":"SH","price":609.1,"chg":1.86,"high":623,"low":602,"turn":6.15,"lb":0.77,"amt":11.43,"pe":34.6,"pb":19.1448,"mcap":925.51,"fcap":185.1,"amp":3.51,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":25.0,"20":17.5,"60":20.8},"newHigh":null,"covered":false,"cum3":-2.22,"amp3":7.19,"hist":[{"date":"2026-12-25","close":592,"chg":-4.96,"amp":6.71,"amt":14.84},{"date":"2026-12-28","close":598,"chg":1.01,"amp":6.25,"amt":9.61},{"date":"2026-12-29","close":609.1,"chg":1.86,"amp":3.51,"amt":11.43}],"flags":[],"tflag":false,"margin":{"has":true,"net":-5.0,"ratio":-0.0,"balance":9.6446,"balRatio":5.21,"amt24":11.43,"date":"2026-12-29"}},{"code":"002850","name":"科达利","mkt":"SZ","price":169.2,"chg":9.73,"high":169.61,"low":152.86,"turn":5.27,"lb":1.64,"amt":18.33,"pe":23.81,"pb":3.0993,"mcap":484.57,"fcap":354.84,"amp":10.86,"group":"mfg","groupName":"制造组","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":95.0,"20":97.5,"60":99.2},"newHigh":false,"covered":true,"cum3":2.34,"amp3":10.17,"hist":[{"date":"2026-12-25","close":161.6,"chg":-2.26,"amp":4.18,"amt":9.66},{"date":"2026-12-28","close":154.19,"chg":-4.59,"amp":5.17,"amt":10.77},{"date":"2026-12-29","close":169.2,"chg":9.73,"amp":10.86,"amt":18.33}],"flags":[["涨幅>8%","up"]],"tflag":false,"margin":{"has":true,"net":1006.0,"ratio":0.55,"balance":3.7595,"balRatio":1.06,"amt24":18.33,"date":"2026-12-29"}},{"code":"300378","name":"鼎捷数智","mkt":"SZ","price":35.95,"chg":-1.64,"high":37.8,"low":35.67,"turn":6.82,"lb":0.85,"amt":6.76,"pe":36.81,"pb":3.9883,"mcap":97.62,"fcap":96.89,"amp":5.83,"group":"tech","groupName":"科技组（TMT）","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":65.0,"20":82.5,"60":65.8},"newHigh":false,"covered":true,"cum3":-6.87,"amp3":8.11,"hist":[{"date":"2026-12-25","close":37.3,"chg":-3.37,"amp":4.84,"amt":6.64},{"date":"2026-12-28","close":36.55,"chg":-2.01,"amp":5.44,"amt":6.05},{"date":"2026-12-29","close":35.95,"chg":-1.64,"amp":5.83,"amt":6.76}],"flags":[],"tflag":false,"margin":{"has":true,"net":-997.0,"ratio":-1.47,"balance":4.9971,"balRatio":5.15,"amt24":6.76,"date":"2026-12-29"}},{"code":"002164","name":"宁波东力","mkt":"SZ","price":25.89,"chg":7.16,"high":25.99,"low":23.6,"turn":12.98,"lb":1.01,"amt":15.61,"pe":126.77,"pb":8.7797,"mcap":137.78,"fcap":124.21,"amp":9.89,"group":"mfg","groupName":"制造组","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":35.0,"20":22.5,"60":35.8},"newHigh":false,"covered":true,"cum3":1.41,"amp3":16.88,"hist":[{"date":"2026-12-25","close":24.16,"chg":-5.37,"amp":12.18,"amt":18.89},{"date":"2026-12-28","close":24.16,"chg":0.0,"amp":10.1,"amt":12.87},{"date":"2026-12-29","close":25.89,"chg":7.16,"amp":9.89,"amt":15.61}],"flags":[["换手≥10%","t"]],"tflag":false,"margin":{"has":true,"net":-1204.0,"ratio":-0.77,"balance":4.125,"balRatio":3.33,"amt24":15.61,"date":"2026-12-29"}},{"code":"002821","name":"凯莱英","mkt":"SZ","price":128.07,"chg":1.41,"high":130.75,"low":125.02,"turn":2.98,"lb":1.62,"amt":12.1,"pe":40.8,"pb":2.6017,"mcap":463.55,"fcap":405.82,"amp":4.54,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":85.0,"20":92.5,"60":84.2},"newHigh":false,"covered":true,"cum3":-13.38,"amp3":16.49,"hist":[{"date":"2026-12-25","close":140.32,"chg":-5.09,"amp":6.36,"amt":7.54},{"date":"2026-12-28","close":126.29,"chg":-10.0,"amp":11.3,"amt":13.28},{"date":"2026-12-29","close":128.07,"chg":1.41,"amp":4.54,"amt":12.1}],"flags":[],"tflag":false,"margin":{"has":true,"net":2124.0,"ratio":1.76,"balance":6.6305,"balRatio":1.63,"amt24":12.1,"date":"2026-12-29"}},{"code":"600415","name":"小商品城","mkt":"SH","price":13.06,"chg":1.32,"high":13.1,"low":12.76,"turn":0.43,"lb":0.88,"amt":3.04,"pe":15.52,"pb":3.1852,"mcap":716.15,"fcap":716.15,"amp":2.64,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":35.0,"20":22.5,"60":7.5},"newHigh":false,"covered":true,"cum3":1.16,"amp3":3.33,"hist":[{"date":"2026-12-25","close":12.85,"chg":-0.46,"amp":1.32,"amt":2.41},{"date":"2026-12-28","close":12.89,"chg":0.31,"amp":2.18,"amt":2.82},{"date":"2026-12-29","close":13.06,"chg":1.32,"amp":2.64,"amt":3.04}],"flags":[],"tflag":false,"margin":{"has":true,"net":-395.0,"ratio":-1.3,"balance":9.6605,"balRatio":1.35,"amt24":3.04,"date":"2026-12-29"}},{"code":"002668","name":"TCL智家","mkt":"SZ","price":10.83,"chg":1.79,"high":10.9,"low":10.47,"turn":1.24,"lb":0.96,"amt":1.44,"pe":11.36,"pb":2.8636,"mcap":117.41,"fcap":117.41,"amp":4.04,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":65.0,"20":52.5,"60":55.8},"newHigh":false,"covered":true,"cum3":6.07,"amp3":7.54,"hist":[{"date":"2026-12-25","close":10.48,"chg":2.64,"amp":4.41,"amt":1.92},{"date":"2026-12-28","close":10.64,"chg":1.53,"amp":4.01,"amt":1.92},{"date":"2026-12-29","close":10.83,"chg":1.79,"amp":4.04,"amt":1.44}],"flags":[],"tflag":false,"margin":{"has":true,"net":-185.0,"ratio":-1.28,"balance":3.5583,"balRatio":3.04,"amt24":1.44,"date":"2026-12-29"}},{"code":"600150","name":"中国船舶","mkt":"SH","price":36.83,"chg":0.08,"high":36.96,"low":36.6,"turn":0.54,"lb":0.88,"amt":15.03,"pe":15.47,"pb":1.8393,"mcap":2771.69,"fcap":2771.69,"amp":0.98,"group":"mfg","groupName":"制造组","theme":"defense","themeName":"军工·船舶","auto":false,"sw":null,"turnPct":{"10":25.0,"20":17.5,"60":5.8},"newHigh":false,"covered":true,"cum3":1.52,"amp3":3.22,"hist":[{"date":"2026-12-25","close":36.01,"chg":-0.74,"amp":2.07,"amt":15.87},{"date":"2026-12-28","close":36.8,"chg":2.19,"amp":2.8,"amt":19.52},{"date":"2026-12-29","close":36.83,"chg":0.08,"amp":0.98,"amt":15.03}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1635.0,"ratio":-1.09,"balance":56.2173,"balRatio":2.03,"amt24":15.03,"date":"2026-12-29"}},{"code":"603259","name":"药明康德","mkt":"SH","price":156.35,"chg":0.87,"high":159.66,"low":154,"turn":0.97,"lb":1.26,"amt":37.9,"pe":18.35,"pb":4.8849,"mcap":4745.07,"fcap":3866.97,"amp":3.65,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":75.0,"20":57.5,"60":22.5},"newHigh":false,"covered":true,"cum3":-0.33,"amp3":4.79,"hist":[{"date":"2026-12-25","close":154.5,"chg":-1.5,"amp":2.12,"amt":19.28},{"date":"2026-12-28","close":155,"chg":0.32,"amp":3.44,"amt":29.84},{"date":"2026-12-29","close":156.35,"chg":0.87,"amp":3.65,"amt":37.9}],"flags":[],"tflag":false,"margin":{"has":true,"net":1962.0,"ratio":0.52,"balance":39.2696,"balRatio":1.02,"amt24":37.9,"date":"2026-12-29"}},{"code":"600519","name":"贵州茅台","mkt":"SH","price":1532,"chg":0.26,"high":1542,"low":1523,"turn":0.18,"lb":0.84,"amt":35.41,"pe":22.28,"pb":7.9802,"mcap":19200.0,"fcap":19200.0,"amp":1.24,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":25.0,"20":12.5,"60":5.8},"newHigh":false,"covered":true,"cum3":0.34,"amp3":2.0,"hist":[{"date":"2026-12-25","close":1531.49,"chg":0.31,"amp":1.29,"amt":31.67},{"date":"2026-12-28","close":1528,"chg":-0.23,"amp":1.93,"amt":42.49},{"date":"2026-12-29","close":1532,"chg":0.26,"amp":1.24,"amt":35.41}],"flags":[],"tflag":false,"margin":{"has":true,"net":-914.0,"ratio":-0.26,"balance":142.0776,"balRatio":0.74,"amt24":35.41,"date":"2026-12-29"}},{"code":"300820","name":"英杰电气","mkt":"SZ","price":49.28,"chg":-1.95,"high":50.85,"low":48.92,"turn":3.61,"lb":0.51,"amt":2.0,"pe":55.16,"pb":4.1474,"mcap":109.5,"fcap":55.09,"amp":3.84,"group":"mfg","groupName":"制造组","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":5.0,"20":2.5,"60":5.8},"newHigh":false,"covered":true,"cum3":-7.23,"amp3":9.86,"hist":[{"date":"2026-12-25","close":50.42,"chg":-5.08,"amp":7.59,"amt":3.42},{"date":"2026-12-28","close":50.26,"chg":-0.32,"amp":3.83,"amt":2.35},{"date":"2026-12-29","close":49.28,"chg":-1.95,"amp":3.84,"amt":2.0}],"flags":[],"tflag":false,"margin":{"has":true,"net":404.0,"ratio":2.02,"balance":2.1415,"balRatio":3.89,"amt24":2.0,"date":"2026-12-29"}},{"code":"601168","name":"西部矿业","mkt":"SH","price":25.4,"chg":-1.28,"high":25.88,"low":25.01,"turn":1.08,"lb":0.93,"amt":6.54,"pe":6.69,"pb":2.402,"mcap":605.28,"fcap":605.28,"amp":3.38,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":35.0,"20":17.5,"60":9.2},"newHigh":false,"covered":true,"cum3":-2.5,"amp3":4.95,"hist":[{"date":"2026-12-25","close":25.91,"chg":-0.54,"amp":2.11,"amt":6.16},{"date":"2026-12-28","close":25.73,"chg":-0.69,"amp":3.4,"amt":7.11},{"date":"2026-12-29","close":25.4,"chg":-1.28,"amp":3.38,"amt":6.54}],"flags":[],"tflag":false,"margin":{"has":true,"net":743.0,"ratio":1.14,"balance":20.8743,"balRatio":3.45,"amt24":6.54,"date":"2026-12-29"}},{"code":"000333","name":"美的集团","mkt":"SZ","price":95.16,"chg":-0.08,"high":95.95,"low":94.68,"turn":0.29,"lb":0.88,"amt":18.63,"pe":12.9,"pb":3.2301,"mcap":7119.98,"fcap":6412.69,"amp":1.33,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":15.0,"20":7.5,"60":4.2},"newHigh":false,"covered":true,"cum3":0.89,"amp3":2.3,"hist":[{"date":"2026-12-25","close":95.7,"chg":1.46,"amp":1.95,"amt":18.81},{"date":"2026-12-28","close":95.24,"chg":-0.48,"amp":1.7,"amt":21.32},{"date":"2026-12-29","close":95.16,"chg":-0.08,"amp":1.33,"amt":18.63}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1060.0,"ratio":-0.57,"balance":21.7368,"balRatio":0.34,"amt24":18.63,"date":"2026-12-29"}},{"code":"002008","name":"大族激光","mkt":"SZ","price":47,"chg":4.47,"high":48.63,"low":44.93,"turn":6.75,"lb":1.68,"amt":30.47,"pe":16.67,"pb":2.1548,"mcap":483.91,"fcap":449.67,"amp":8.22,"group":"mfg","groupName":"制造组","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":95.0,"20":92.5,"60":89.2},"newHigh":false,"covered":true,"cum3":1.47,"amp3":10.25,"hist":[{"date":"2026-12-25","close":44.33,"chg":-4.3,"amp":4.47,"amt":14.01},{"date":"2026-12-28","close":44.99,"chg":1.49,"amp":5.32,"amt":14.3},{"date":"2026-12-29","close":47,"chg":4.47,"amp":8.22,"amt":30.47}],"flags":[],"tflag":false,"margin":{"has":true,"net":-4524.0,"ratio":-1.48,"balance":22.2188,"balRatio":4.94,"amt24":30.47,"date":"2026-12-29"}},{"code":"002142","name":"宁波银行","mkt":"SZ","price":36.31,"chg":2.25,"high":36.51,"low":35.31,"turn":0.75,"lb":2.01,"amt":17.92,"pe":7.15,"pb":0.9707,"mcap":2397.76,"fcap":2397.63,"amp":3.38,"group":"fin","groupName":"金融地产","theme":"finance","themeName":"金融·地产","auto":false,"sw":null,"turnPct":{"10":95.0,"20":97.5,"60":95.8},"newHigh":true,"covered":true,"cum3":1.99,"amp3":3.54,"hist":[{"date":"2026-12-25","close":35.69,"chg":0.25,"amp":1.49,"amt":6.6},{"date":"2026-12-28","close":35.51,"chg":-0.5,"amp":2.27,"amt":7.2},{"date":"2026-12-29","close":36.31,"chg":2.25,"amp":3.38,"amt":17.92}],"flags":[],"tflag":false,"margin":{"has":true,"net":-2785.0,"ratio":-1.55,"balance":20.7233,"balRatio":0.86,"amt24":17.92,"date":"2026-12-29"}},{"code":"300765","name":"石药创新","mkt":"SZ","price":32.39,"chg":0.03,"high":32.89,"low":32.01,"turn":0.31,"lb":0.6,"amt":1.39,"pe":28.2,"pb":11.5964,"mcap":454.95,"fcap":454.95,"amp":2.72,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":5.0,"20":2.5,"60":0.8},"newHigh":false,"covered":true,"cum3":-4.99,"amp3":7.3,"hist":[{"date":"2026-12-25","close":33.05,"chg":-3.05,"amp":4.69,"amt":1.82},{"date":"2026-12-28","close":32.38,"chg":-2.03,"amp":4.27,"amt":2.32},{"date":"2026-12-29","close":32.39,"chg":0.03,"amp":2.72,"amt":1.39}],"flags":[],"tflag":false,"margin":{"has":true,"net":4.0,"ratio":0.03,"balance":4.1963,"balRatio":0.92,"amt24":1.39,"date":"2026-12-29"}},{"code":"300347","name":"泰格医药","mkt":"SZ","price":41.39,"chg":-0.67,"high":42.32,"low":40.85,"turn":1.94,"lb":0.82,"amt":4.51,"pe":-97.58,"pb":1.7662,"mcap":353.94,"fcap":231.92,"amp":3.53,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":35.0,"20":62.5,"60":59.2},"newHigh":false,"covered":true,"cum3":-4.12,"amp3":7.76,"hist":[{"date":"2026-12-25","close":43.03,"chg":-0.32,"amp":3.45,"amt":5.65},{"date":"2026-12-28","close":41.67,"chg":-3.16,"amp":5.41,"amt":5.41},{"date":"2026-12-29","close":41.39,"chg":-0.67,"amp":3.53,"amt":4.51}],"flags":[],"tflag":false,"margin":{"has":true,"net":890.0,"ratio":1.97,"balance":5.923,"balRatio":2.55,"amt24":4.51,"date":"2026-12-29"}},{"code":"300759","name":"康龙化成","mkt":"SZ","price":47.69,"chg":0.13,"high":49.15,"low":47.11,"turn":1.57,"lb":0.76,"amt":10.73,"pe":52.69,"pb":5.1637,"mcap":876.2,"fcap":677.21,"amp":4.28,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":15.0,"20":22.5,"60":9.2},"newHigh":false,"covered":true,"cum3":-1.73,"amp3":6.18,"hist":[{"date":"2026-12-25","close":47.72,"chg":-1.67,"amp":3.09,"amt":11.71},{"date":"2026-12-28","close":47.63,"chg":-0.19,"amp":6.29,"amt":16.38},{"date":"2026-12-29","close":47.69,"chg":0.13,"amp":4.28,"amt":10.73}],"flags":[],"tflag":false,"margin":{"has":true,"net":2014.0,"ratio":1.88,"balance":7.1906,"balRatio":1.06,"amt24":10.73,"date":"2026-12-29"}},{"code":"688131","name":"皓元医药","mkt":"SH","price":103,"chg":0.49,"high":106.66,"low":101.87,"turn":2.68,"lb":0.49,"amt":5.93,"pe":53.34,"pb":6.5083,"mcap":219.63,"fcap":219.63,"amp":4.67,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":35.0,"20":67.5,"60":72.5},"newHigh":false,"covered":true,"cum3":-3.56,"amp3":8.6,"hist":[{"date":"2026-12-25","close":105.01,"chg":-1.68,"amp":5.74,"amt":8.5},{"date":"2026-12-28","close":102.5,"chg":-2.39,"amp":4.05,"amt":6.42},{"date":"2026-12-29","close":103,"chg":0.49,"amp":4.67,"amt":5.93}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1049.0,"ratio":-1.77,"balance":6.4965,"balRatio":2.96,"amt24":5.93,"date":"2026-12-29"}},{"code":"300308","name":"中际旭创","mkt":"SZ","price":382.32,"chg":3.6,"high":393,"low":373.61,"turn":3.45,"lb":1.07,"amt":145.56,"pe":15.12,"pb":4.702,"mcap":4481.77,"fcap":4221.9,"amp":5.25,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":55.0,"20":57.5,"60":47.5},"newHigh":false,"covered":true,"cum3":1.25,"amp3":9.0,"hist":[{"date":"2026-12-25","close":361.74,"chg":-4.2,"amp":4.72,"amt":112.69},{"date":"2026-12-28","close":369.02,"chg":2.01,"amp":5.58,"amt":113.2},{"date":"2026-12-29","close":382.32,"chg":3.6,"amp":5.25,"amt":145.56}],"flags":[],"tflag":false,"margin":{"has":true,"net":21407.0,"ratio":1.47,"balance":162.2646,"balRatio":3.84,"amt24":145.56,"date":"2026-12-29"}},{"code":"688012","name":"中微公司","mkt":"SH","price":237.21,"chg":-0.91,"high":243.29,"low":234.44,"turn":1.39,"lb":0.81,"amt":31.17,"pe":41.22,"pb":7.161,"mcap":2272.1,"fcap":2236.21,"amp":3.7,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":15.0,"20":7.5,"60":7.5},"newHigh":false,"covered":true,"cum3":-6.27,"amp3":7.93,"hist":[{"date":"2026-12-25","close":244.33,"chg":-3.46,"amp":5.14,"amt":38.6},{"date":"2026-12-28","close":239.4,"chg":-2.02,"amp":3.39,"amt":32.71},{"date":"2026-12-29","close":237.21,"chg":-0.91,"amp":3.7,"amt":31.17}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1159.0,"ratio":-0.37,"balance":40.6556,"balRatio":1.82,"amt24":31.17,"date":"2026-12-29"}},{"code":"603799","name":"华友钴业","mkt":"SH","price":31.19,"chg":-2.68,"high":32.46,"low":30.65,"turn":1.7,"lb":1.39,"amt":10.03,"pe":10.28,"pb":1.1585,"mcap":590.59,"fcap":588.74,"amp":5.65,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":85.0,"20":52.5,"60":37.5},"newHigh":false,"covered":true,"cum3":-5.17,"amp3":10.73,"hist":[{"date":"2026-12-25","close":32.65,"chg":-0.73,"amp":4.65,"amt":8.57},{"date":"2026-12-28","close":32.05,"chg":-1.84,"amp":3.92,"amt":7.7},{"date":"2026-12-29","close":31.19,"chg":-2.68,"amp":5.65,"amt":10.03}],"flags":[],"tflag":false,"margin":{"has":true,"net":622.0,"ratio":0.62,"balance":38.3228,"balRatio":6.51,"amt24":10.03,"date":"2026-12-29"}},{"code":"603587","name":"地素时尚","mkt":"SH","price":15.68,"chg":2.28,"high":15.69,"low":15.23,"turn":0.75,"lb":1.37,"amt":0.55,"pe":19.67,"pb":1.9654,"mcap":74.12,"fcap":74.12,"amp":3.0,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":75.0,"20":37.5,"60":39.2},"newHigh":false,"covered":true,"cum3":1.62,"amp3":3.18,"hist":[{"date":"2026-12-25","close":15.43,"chg":0.0,"amp":2.2,"amt":0.53},{"date":"2026-12-28","close":15.33,"chg":-0.65,"amp":2.27,"amt":0.34},{"date":"2026-12-29","close":15.68,"chg":2.28,"amp":3.0,"amt":0.55}],"flags":[],"tflag":false,"margin":{"has":false,"net":null,"ratio":null,"balance":null,"balRatio":null,"amt24":0.55,"date":"2026-12-29"}},{"code":"688369","name":"致远互联","mkt":"SH","price":14.65,"chg":2.81,"high":15.21,"low":14.13,"turn":4.51,"lb":1.42,"amt":0.77,"pe":-6.32,"pb":2.4807,"mcap":16.88,"fcap":16.88,"amp":7.58,"group":"tech","groupName":"科技组（TMT）","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":95.0,"20":97.5,"60":92.5},"newHigh":false,"covered":true,"cum3":-4.56,"amp3":9.84,"hist":[{"date":"2026-12-25","close":14.46,"chg":-5.8,"amp":7.49,"amt":0.69},{"date":"2026-12-28","close":14.25,"chg":-1.45,"amp":5.95,"amt":0.61},{"date":"2026-12-29","close":14.65,"chg":2.81,"amp":7.58,"amt":0.77}],"flags":[],"tflag":false,"margin":{"has":true,"net":141.0,"ratio":1.83,"balance":1.2582,"balRatio":7.45,"amt24":0.77,"date":"2026-12-29"}},{"code":"002612","name":"朗姿股份","mkt":"SZ","price":17.45,"chg":1.87,"high":17.52,"low":16.82,"turn":3.1,"lb":1.12,"amt":1.39,"pe":28.51,"pb":2.5657,"mcap":77.21,"fcap":45.61,"amp":4.09,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":55.0,"20":37.5,"60":45.8},"newHigh":false,"covered":true,"cum3":-1.91,"amp3":6.46,"hist":[{"date":"2026-12-25","close":17.64,"chg":-0.84,"amp":3.65,"amt":1.22},{"date":"2026-12-28","close":17.13,"chg":-2.89,"amp":4.48,"amt":1.49},{"date":"2026-12-29","close":17.45,"chg":1.87,"amp":4.09,"amt":1.39}],"flags":[],"tflag":false,"margin":{"has":true,"net":-81.0,"ratio":-0.58,"balance":1.2004,"balRatio":2.63,"amt24":1.39,"date":"2026-12-29"}},{"code":"002444","name":"巨星科技","mkt":"SZ","price":27.21,"chg":0.04,"high":27.3,"low":26.73,"turn":0.7,"lb":1.03,"amt":2.18,"pe":11.93,"pb":1.6433,"mcap":325.02,"fcap":312.14,"amp":2.1,"group":"cons","groupName":"消费组","theme":"consumer","themeName":"消费·出口","auto":false,"sw":null,"turnPct":{"10":75.0,"20":72.5,"60":50.8},"newHigh":false,"covered":true,"cum3":-1.98,"amp3":5.37,"hist":[{"date":"2026-12-25","close":27.64,"chg":-0.43,"amp":2.38,"amt":1.87},{"date":"2026-12-28","close":27.2,"chg":-1.59,"amp":4.34,"amt":3.42},{"date":"2026-12-29","close":27.21,"chg":0.04,"amp":2.1,"amt":2.18}],"flags":[],"tflag":false,"margin":{"has":true,"net":-61.0,"ratio":-0.28,"balance":2.7207,"balRatio":0.87,"amt24":2.18,"date":"2026-12-29"}},{"code":"600547","name":"山东黄金","mkt":"SH","price":23.76,"chg":1.45,"high":23.96,"low":23.25,"turn":1.16,"lb":1.03,"amt":9.93,"pe":25.83,"pb":3.3669,"mcap":1095.32,"fcap":858.79,"amp":3.03,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":55.0,"20":32.5,"60":14.2},"newHigh":false,"covered":true,"cum3":-2.9,"amp3":5.6,"hist":[{"date":"2026-12-25","close":24.18,"chg":-1.19,"amp":1.76,"amt":6.63},{"date":"2026-12-28","close":23.42,"chg":-3.14,"amp":5.05,"amt":11.91},{"date":"2026-12-29","close":23.76,"chg":1.45,"amp":3.03,"amt":9.93}],"flags":[],"tflag":false,"margin":{"has":true,"net":-4807.0,"ratio":-4.84,"balance":20.1137,"balRatio":2.34,"amt24":9.93,"date":"2026-12-29"}},{"code":"002979","name":"雷赛智能","mkt":"SZ","price":62,"chg":2.12,"high":62.46,"low":59.26,"turn":8.45,"lb":0.88,"amt":11.65,"pe":49.13,"pb":9.0944,"mcap":195.97,"fcap":140.31,"amp":5.27,"group":"mfg","groupName":"制造组","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":25.0,"20":62.5,"60":69.2},"newHigh":false,"covered":true,"cum3":-0.75,"amp3":7.99,"hist":[{"date":"2026-12-25","close":61.02,"chg":-2.32,"amp":5.19,"amt":15.78},{"date":"2026-12-28","close":60.71,"chg":-0.51,"amp":6.83,"amt":13.4},{"date":"2026-12-29","close":62,"chg":2.12,"amp":5.27,"amt":11.65}],"flags":[],"tflag":false,"margin":{"has":false,"net":null,"ratio":null,"balance":null,"balRatio":null,"amt24":11.65,"date":"2026-12-29"}},{"code":"300394","name":"天孚通信","mkt":"SZ","price":131.1,"chg":3.15,"high":136.1,"low":125.5,"turn":4.08,"lb":1.05,"amt":58.11,"pe":51.42,"pb":21.371,"mcap":1428.51,"fcap":1425.31,"amp":8.34,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":45.0,"20":32.5,"60":44.2},"newHigh":false,"covered":true,"cum3":1.08,"amp3":10.24,"hist":[{"date":"2026-12-25","close":125.25,"chg":-3.43,"amp":6.48,"amt":42.06},{"date":"2026-12-28","close":127.1,"chg":1.48,"amp":6.37,"amt":45.94},{"date":"2026-12-29","close":131.1,"chg":3.15,"amp":8.34,"amt":58.11}],"flags":[],"tflag":false,"margin":{"has":true,"net":6588.0,"ratio":1.13,"balance":44.1225,"balRatio":3.1,"amt24":58.11,"date":"2026-12-29"}},{"code":"688382","name":"益方生物-U","mkt":"SH","price":11.12,"chg":6.72,"high":11.41,"low":10.24,"turn":6.81,"lb":2.27,"amt":4.37,"pe":-19.83,"pb":4.827,"mcap":64.45,"fcap":64.45,"amp":11.23,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":85.0,"20":92.5,"60":95.8},"newHigh":false,"covered":true,"cum3":5.7,"amp3":12.64,"hist":[{"date":"2026-12-25","close":10.16,"chg":-3.42,"amp":9.51,"amt":1.51},{"date":"2026-12-28","close":10.42,"chg":2.56,"amp":11.91,"amt":4.23},{"date":"2026-12-29","close":11.12,"chg":6.72,"amp":11.23,"amt":4.37}],"flags":[],"tflag":false,"margin":{"has":true,"net":823.0,"ratio":1.88,"balance":1.333,"balRatio":2.07,"amt24":4.37,"date":"2026-12-29"}},{"code":"300604","name":"长川科技","mkt":"SZ","price":180.8,"chg":1.14,"high":186.6,"low":176.9,"turn":2.82,"lb":0.86,"amt":25.34,"pe":49.86,"pb":12.2315,"mcap":1173.28,"fcap":890.96,"amp":5.43,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":25.0,"20":12.5,"60":5.8},"newHigh":false,"covered":true,"cum3":-5.93,"amp3":8.87,"hist":[{"date":"2026-12-25","close":176.94,"chg":-7.94,"amp":7.87,"amt":36.05},{"date":"2026-12-28","close":178.76,"chg":1.03,"amp":4.41,"amt":28.35},{"date":"2026-12-29","close":180.8,"chg":1.14,"amp":5.43,"amt":25.34}],"flags":[],"tflag":false,"margin":{"has":true,"net":5269.0,"ratio":2.08,"balance":24.0244,"balRatio":2.7,"amt24":25.34,"date":"2026-12-29"}},{"code":"688041","name":"海光信息","mkt":"SH","price":184,"chg":4.48,"high":187.95,"low":176.55,"turn":0.92,"lb":1.16,"amt":38.93,"pe":112.66,"pb":15.9182,"mcap":4275.83,"fcap":4275.83,"amp":6.47,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":55.0,"20":32.5,"60":42.5},"newHigh":false,"covered":true,"cum3":0.64,"amp3":6.65,"hist":[{"date":"2026-12-25","close":181,"chg":-1.0,"amp":3.76,"amt":32.82},{"date":"2026-12-28","close":176.11,"chg":-2.7,"amp":3.53,"amt":23.73},{"date":"2026-12-29","close":184,"chg":4.48,"amp":6.47,"amt":38.93}],"flags":[],"tflag":false,"margin":{"has":true,"net":-15432.0,"ratio":-3.96,"balance":74.6098,"balRatio":1.74,"amt24":38.93,"date":"2026-12-29"}},{"code":"605488","name":"福莱新材","mkt":"SH","price":46.53,"chg":-1.44,"high":47.88,"low":45.82,"turn":5.53,"lb":0.57,"amt":7.73,"pe":186.65,"pb":6.0662,"mcap":139.59,"fcap":138.88,"amp":4.36,"group":"mfg","groupName":"制造组","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":5.0,"20":2.5,"60":17.5},"newHigh":false,"covered":true,"cum3":-11.54,"amp3":14.24,"hist":[{"date":"2026-12-25","close":47.34,"chg":-10.0,"amp":10.21,"amt":13.32},{"date":"2026-12-28","close":47.21,"chg":-0.27,"amp":6.51,"amt":9.04},{"date":"2026-12-29","close":46.53,"chg":-1.44,"amp":4.36,"amt":7.73}],"flags":[],"tflag":false,"margin":{"has":false,"net":null,"ratio":null,"balance":null,"balRatio":null,"amt24":7.73,"date":"2026-12-29"}},{"code":"301661","name":"猎奇智能","mkt":"SZ","price":466,"chg":-0.5,"high":474.6,"low":455,"turn":17.02,"lb":0.58,"amt":7.23,"pe":51.15,"pb":10.7933,"mcap":256.3,"fcap":42.6,"amp":4.18,"group":"tech","groupName":"科技组（TMT）","theme":"compute","themeName":"AI算力·光通信","auto":false,"sw":null,"turnPct":{"10":5.0,"20":3.1,"60":3.1},"newHigh":null,"covered":false,"cum3":-2.23,"amp3":11.87,"hist":[{"date":"2026-12-25","close":433.37,"chg":-9.08,"amp":7.33,"amt":11.36},{"date":"2026-12-28","close":468.35,"chg":8.07,"amp":13.06,"amt":11.32},{"date":"2026-12-29","close":466,"chg":-0.5,"amp":4.18,"amt":7.23}],"flags":[["换手≥10%","t"]],"tflag":false,"margin":{"has":true,"net":-162.0,"ratio":-0.22,"balance":3.1442,"balRatio":7.38,"amt24":7.23,"date":"2026-12-29"}},{"code":"601069","name":"西部黄金","mkt":"SH","price":20.48,"chg":1.69,"high":20.55,"low":19.93,"turn":1.07,"lb":0.83,"amt":1.92,"pe":12.37,"pb":3.2071,"mcap":186.57,"fcap":181.7,"amp":3.08,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":25.0,"20":17.5,"60":9.2},"newHigh":false,"covered":true,"cum3":-5.49,"amp3":8.17,"hist":[{"date":"2026-12-25","close":21.22,"chg":-2.08,"amp":2.81,"amt":1.57},{"date":"2026-12-28","close":20.14,"chg":-5.09,"amp":6.36,"amt":2.99},{"date":"2026-12-29","close":20.48,"chg":1.69,"amp":3.08,"amt":1.92}],"flags":[],"tflag":false,"margin":{"has":true,"net":-412.0,"ratio":-2.15,"balance":2.9007,"balRatio":1.6,"amt24":1.92,"date":"2026-12-29"}},{"code":"000426","name":"兴业银锡","mkt":"SZ","price":20,"chg":1.16,"high":20.1,"low":19.47,"turn":1.99,"lb":0.8,"amt":7.0,"pe":10.53,"pb":2.9749,"mcap":355.13,"fcap":355.04,"amp":3.19,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":15.0,"20":7.5,"60":19.2},"newHigh":false,"covered":true,"cum3":-6.37,"amp3":9.22,"hist":[{"date":"2026-12-25","close":20.54,"chg":-3.84,"amp":4.96,"amt":9.06},{"date":"2026-12-28","close":19.77,"chg":-3.75,"amp":4.38,"amt":8.61},{"date":"2026-12-29","close":20,"chg":1.16,"amp":3.19,"amt":7.0}],"flags":[],"tflag":false,"margin":{"has":true,"net":-923.0,"ratio":-1.32,"balance":29.2611,"balRatio":8.24,"amt24":7.0,"date":"2026-12-29"}},{"code":"000975","name":"山金国际","mkt":"SZ","price":24.93,"chg":3.66,"high":25.1,"low":24.06,"turn":1.24,"lb":1.42,"amt":7.72,"pe":16.19,"pb":4.0356,"mcap":691.19,"fcap":629.04,"amp":4.32,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":75.0,"20":47.5,"60":24.2},"newHigh":false,"covered":true,"cum3":-2.46,"amp3":7.98,"hist":[{"date":"2026-12-25","close":25.3,"chg":-1.02,"amp":2.66,"amt":4.05},{"date":"2026-12-28","close":24.05,"chg":-4.94,"amp":6.64,"amt":9.18},{"date":"2026-12-29","close":24.93,"chg":3.66,"amp":4.32,"amt":7.72}],"flags":[],"tflag":false,"margin":{"has":true,"net":-3330.0,"ratio":-4.31,"balance":6.7821,"balRatio":1.08,"amt24":7.72,"date":"2026-12-29"}},{"code":"688361","name":"中科飞测","mkt":"SH","price":282,"chg":6.14,"high":288.77,"low":265,"turn":2.6,"lb":1.13,"amt":25.58,"pe":-782.7,"pb":18.7869,"mcap":992.79,"fcap":992.79,"amp":8.95,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":85.0,"20":52.5,"60":39.2},"newHigh":false,"covered":true,"cum3":1.08,"amp3":11.39,"hist":[{"date":"2026-12-25","close":262.94,"chg":-5.75,"amp":5.96,"amt":20.68},{"date":"2026-12-28","close":265.68,"chg":1.04,"amp":4.79,"amt":17.54},{"date":"2026-12-29","close":282,"chg":6.14,"amp":8.95,"amt":25.58}],"flags":[],"tflag":false,"margin":{"has":true,"net":-4839.0,"ratio":-1.89,"balance":7.1619,"balRatio":0.72,"amt24":25.58,"date":"2026-12-29"}},{"code":"600988","name":"赤峰黄金","mkt":"SH","price":33.2,"chg":4.57,"high":33.49,"low":31.85,"turn":3.19,"lb":1.26,"amt":17.38,"pe":24.09,"pb":4.8157,"mcap":734.16,"fcap":552.42,"amp":5.17,"group":"cyc","groupName":"周期组","theme":"gold","themeName":"黄金·有色","auto":false,"sw":null,"turnPct":{"10":75.0,"20":77.5,"60":67.5},"newHigh":false,"covered":true,"cum3":-1.16,"amp3":5.54,"hist":[{"date":"2026-12-25","close":32.65,"chg":-2.8,"amp":3.04,"amt":11.34},{"date":"2026-12-28","close":31.75,"chg":-2.76,"amp":3.49,"amt":12.64},{"date":"2026-12-29","close":33.2,"chg":4.57,"amp":5.17,"amt":17.38}],"flags":[],"tflag":false,"margin":{"has":true,"net":-4839.0,"ratio":-2.78,"balance":12.3936,"balRatio":2.24,"amt24":17.38,"date":"2026-12-29"}},{"code":"688585","name":"上纬新材","mkt":"SH","price":154.5,"chg":-1.78,"high":157.57,"low":151.55,"turn":1.47,"lb":0.68,"amt":9.16,"pe":-110.76,"pb":64.1647,"mcap":623.19,"fcap":623.19,"amp":3.83,"group":"mfg","groupName":"制造组","theme":"robot","themeName":"锂电·机器人·软件","auto":false,"sw":null,"turnPct":{"10":5.0,"20":2.5,"60":19.2},"newHigh":false,"covered":true,"cum3":-11.13,"amp3":15.82,"hist":[{"date":"2026-12-25","close":151.27,"chg":-12.98,"amp":13.75,"amt":17.11},{"date":"2026-12-28","close":157.3,"chg":3.99,"amp":10.8,"amt":12.95},{"date":"2026-12-29","close":154.5,"chg":-1.78,"amp":3.83,"amt":9.16}],"flags":[],"tflag":false,"margin":{"has":true,"net":-1561.0,"ratio":-1.7,"balance":7.333,"balRatio":1.18,"amt24":9.16,"date":"2026-12-29"}},{"code":"688137","name":"近岸蛋白","mkt":"SH","price":114,"chg":1.79,"high":118,"low":110,"turn":6.95,"lb":0.67,"amt":5.53,"pe":-124.79,"pb":3.8488,"mcap":79.71,"fcap":79.71,"amp":7.14,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":35.0,"20":52.5,"60":22.5},"newHigh":false,"covered":true,"cum3":-7.84,"amp3":11.9,"hist":[{"date":"2026-12-25","close":114.56,"chg":-7.39,"amp":8.32,"amt":7.73},{"date":"2026-12-28","close":112,"chg":-2.23,"amp":5.36,"amt":4.61},{"date":"2026-12-29","close":114,"chg":1.79,"amp":7.14,"amt":5.53}],"flags":[],"tflag":false,"margin":{"has":true,"net":1707.0,"ratio":3.09,"balance":1.7003,"balRatio":2.13,"amt24":5.53,"date":"2026-12-29"}},{"code":"301333","name":"诺思格","mkt":"SZ","price":50.43,"chg":-0.73,"high":51.7,"low":49.9,"turn":1.4,"lb":0.9,"amt":0.69,"pe":48.59,"pb":2.4398,"mcap":48.71,"fcap":48.64,"amp":3.54,"group":"pharma","groupName":"医药组","theme":"pharma","themeName":"医药生物","auto":false,"sw":null,"turnPct":{"10":45.0,"20":52.5,"60":27.5},"newHigh":false,"covered":true,"cum3":-1.6,"amp3":8.55,"hist":[{"date":"2026-12-25","close":51.68,"chg":0.84,"amp":6.77,"amt":1.17},{"date":"2026-12-28","close":50.8,"chg":-1.7,"amp":3.66,"amt":0.69},{"date":"2026-12-29","close":50.43,"chg":-0.73,"amp":3.54,"amt":0.69}],"flags":[],"tflag":false,"margin":{"has":true,"net":259.0,"ratio":3.75,"balance":0.8414,"balRatio":1.73,"amt24":0.69,"date":"2026-12-29"}},{"code":"688785","name":"恒运昌","mkt":"SH","price":242.23,"chg":-1.53,"high":250,"low":237.9,"turn":5.77,"lb":0.79,"amt":1.9,"pe":134.41,"pb":7.2798,"mcap":163.99,"fcap":32.81,"amp":4.92,"group":"tech","groupName":"科技组（TMT）","theme":"semi","themeName":"半导体设备·材料","auto":false,"sw":null,"turnPct":{"10":15.0,"20":7.5,"60":45.8},"newHigh":null,"covered":false,"cum3":-9.45,"amp3":13.26,"hist":[{"date":"2026-12-25","close":245.06,"chg":-8.39,"amp":9.88,"amt":2.55},{"date":"2026-12-28","close":246,"chg":0.38,"amp":9.3,"amt":1.93},{"date":"2026-12-29","close":242.23,"chg":-1.53,"amp":4.92,"amt":1.9}],"flags":[],"tflag":false,"margin":{"has":true,"net":387.0,"ratio":2.04,"balance":1.3282,"balRatio":4.05,"amt24":1.9,"date":"2026-12-29"}}],"yAnom":["301661","002164","002850","300369"],"tAnom":[],"tNear":{"amp":{"name":"绿盟科技","code":"300369","amp3":24.78,"cum3":17.89}},"marginRows":["301333","688137","300604","688785","300820","300347","688256","300759","688382","688369","002821","601825","300308","300369","688105","601168","300394","688548","600276","603799","688498","002850","603259","300979","688322","300765","688808","301661","600519","002444","688200","688012","000333","002612","688825","002164","300760","600150","002668","600415","688835","000426","600570","300378","002008","002142","688585","688131","688361","601069","300811","600988","300750","302132","688041","688293","000975","600547","301367","603587","002979","605488"],"marginSummary":{"n":62,"has":59,"missing":3,"net_total_yi":-1.49,"buyers":26,"sellers":33,"date":"2026-12-29"},"lhb":{"date":"2026-12-29","total_stocks":75,"total_items":89,"matched":[]},"indices":[{"code":"000001.SH","name":"上证指数","mkt":"A股","date":"2026-12-29","chg":0.25,"d5":-1.13,"d20":-2.48,"ytd":-10.24,"pe":15.7352,"p3":58.21,"p5":74.98,"p10":76.06},{"code":"399006.SZ","name":"创业板指","mkt":"A股","date":"2026-12-29","chg":0.23,"d5":-3.74,"d20":-10.92,"ytd":-31.33,"pe":25.5435,"p3":9.93,"p5":5.95,"p10":2.97},{"code":"000688.SH","name":"科创50","mkt":"A股","date":"2026-12-29","chg":0.38,"d5":-4.98,"d20":-11.3,"ytd":-9.49,"pe":39.7694,"p3":1.24,"p5":7.18,"p10":5.13},{"code":"000300.SH","name":"沪深300","mkt":"A股","date":"2026-12-29","chg":0.31,"d5":-1.13,"d20":-4.17,"ytd":-15.51,"pe":13.1167,"p3":51.31,"p5":67.63,"p10":57.31},{"code":"000852.SH","name":"中证1000","mkt":"A股","date":"2026-12-29","chg":0.61,"d5":-3.24,"d20":-4.22,"ytd":-21.88,"pe":34.4733,"p3":21.38,"p5":38.98,"p10":30.33},{"code":"932000.CSI","name":"中证2000","mkt":"A股","date":"2026-12-29","chg":1.15,"d5":-4.3,"d20":-4.24,"ytd":-22.08,"pe":125.2656,"p3":58.76,"p5":63.49,"p10":63.49},{"code":"868008.WI","name":"万得微盘股指数","mkt":"A股","date":"2026-12-29","chg":2.23,"d5":-7.69,"d20":-5.55,"ytd":-14.87,"pe":null,"p3":null,"p5":null,"p10":null,"note":"整体法 PE 为负，分位不适用"},{"code":"HSI.HI","name":"恒生指数","mkt":"港股","date":"2026-12-29","chg":0.5,"d5":1.19,"d20":-1.34,"ytd":-12.23,"pe":10.2127,"p3":43.75,"p5":58.76,"p10":43.8},{"code":"HSTECH.HI","name":"恒生科技","mkt":"港股","date":"2026-12-29","chg":0.48,"d5":-0.94,"d20":-2.08,"ytd":-36.32,"pe":16.8551,"p3":4.48,"p5":2.77,"p10":2.15}],"bond":{"date":"2026-12-25","index":"同花顺全A(加权) 700001.TI","pe":19.3488,"earn_yield":5.17,"cgb10":1.5497,"spread":3.62,"chg":-1.64,"ytd":-17.45},"bondHist":{"date":"2026-12-25","freq":"周频（每周最后交易日）","points":[{"d":"2021-12-31","s":2.18,"pe":20.18,"y":2.775},{"d":"2022-01-07","s":2.239,"pe":19.78,"y":2.818},{"d":"2022-01-14","s":2.319,"pe":19.56,"y":2.793},{"d":"2022-01-21","s":2.496,"pe":19.21,"y":2.71},{"d":"2022-01-30","s":2.758,"pe":18.32,"y":2.7},{"d":"2022-02-11","s":2.557,"pe":18.71,"y":2.789},{"d":"2022-02-18","s":2.475,"pe":18.97,"y":2.797},{"d":"2022-02-25","s":2.536,"pe":18.83,"y":2.775},{"d":"2022-03-04","s":2.539,"pe":18.69,"y":2.812},{"d":"2022-03-11","s":2.779,"pe":17.95,"y":2.79},{"d":"2022-03-18","s":2.839,"pe":17.76,"y":2.793},{"d":"2022-03-25","s":2.908,"pe":17.53,"y":2.797},{"d":"2022-04-02","s":2.883,"pe":17.68,"y":2.771},{"d":"2022-04-08","s":2.983,"pe":17.43,"y":2.753},{"d":"2022-04-15","s":3.119,"pe":17.02,"y":2.758},{"d":"2022-04-24","s":3.282,"pe":16.35,"y":2.833},{"d":"2022-04-29","s":3.381,"pe":16.08,"y":2.839},{"d":"2022-05-07","s":3.396,"pe":16.07,"y":2.826},{"d":"2022-05-13","s":3.274,"pe":16.43,"y":2.814},{"d":"2022-05-20","s":3.158,"pe":16.81,"y":2.79},{"d":"2022-05-27","s":3.299,"pe":16.68,"y":2.697},{"d":"2022-06-02","s":3.093,"pe":17.09,"y":2.76},{"d":"2022-06-10","s":2.937,"pe":17.57,"y":2.753},{"d":"2022-06-17","s":2.846,"pe":17.79,"y":2.775},{"d":"2022-06-24","s":2.744,"pe":18.04,"y":2.798},{"d":"2022-07-01","s":2.663,"pe":18.22,"y":2.825},{"d":"2022-07-08","s":2.68,"pe":18.12,"y":2.838},{"d":"2022-07-15","s":2.925,"pe":17.51,"y":2.786},{"d":"2022-07-22","s":2.848,"pe":17.75,"y":2.787},{"d":"2022-07-29","s":2.901,"pe":17.68,"y":2.756},{"d":"2022-08-05","s":2.958,"pe":17.57,"y":2.734},{"d":"2022-08-12","s":2.877,"pe":17.82,"y":2.735},{"d":"2022-08-19","s":3.049,"pe":17.74,"y":2.587},{"d":"2022-08-26","s":3.107,"pe":17.39,"y":2.643},{"d":"2022-09-02","s":3.179,"pe":17.24,"y":2.623},{"d":"2022-09-09","s":3.047,"pe":17.6,"y":2.635},{"d":"2022-09-16","s":3.267,"pe":16.84,"y":2.673},{"d":"2022-09-23","s":3.334,"pe":16.63,"y":2.68},{"d":"2022-09-30","s":3.391,"pe":16.26,"y":2.76},{"d":"2022-10-09","s":3.406,"pe":16.26,"y":2.745},{"d":"2022-10-14","s":3.31,"pe":16.65,"y":2.698},{"d":"2022-10-21","s":3.354,"pe":16.44,"y":2.728},{"d":"2022-10-28","s":3.709,"pe":15.69,"y":2.665},{"d":"2022-11-04","s":3.254,"pe":16.79,"y":2.702},{"d":"2022-11-11","s":3.206,"pe":16.83,"y":2.735},{"d":"2022-11-18","s":3.09,"pe":16.91,"y":2.825},{"d":"2022-11-25","s":3.113,"pe":16.83,"y":2.83},{"d":"2022-12-02","s":2.949,"pe":17.19,"y":2.868},{"d":"2022-12-09","s":2.837,"pe":17.46,"y":2.89},{"d":"2022-12-16","s":2.925,"pe":17.21,"y":2.886},{"d":"2022-12-23","s":3.222,"pe":16.54,"y":2.825},{"d":"2022-12-31","s":3.13,"pe":16.76,"y":2.835},{"d":"2023-01-06","s":2.971,"pe":17.23,"y":2.833},{"d":"2023-01-13","s":2.826,"pe":17.46,"y":2.901},{"d":"2023-01-20","s":2.646,"pe":17.92,"y":2.933},{"d":"2023-01-29","s":2.657,"pe":17.92,"y":2.922},{"d":"2023-02-03","s":2.646,"pe":18.05,"y":2.894},{"d":"2023-02-10","s":2.643,"pe":18.04,"y":2.9},{"d":"2023-02-17","s":2.73,"pe":17.79,"y":2.892},{"d":"2023-02-24","s":2.646,"pe":17.99,"y":2.913},{"d":"2023-03-03","s":2.567,"pe":18.28,"y":2.903},{"d":"2023-03-10","s":2.773,"pe":17.74,"y":2.863},{"d":"2023-03-17","s":2.746,"pe":17.84,"y":2.86},{"d":"2023-03-24","s":2.676,"pe":18.04,"y":2.868},{"d":"2023-03-31","s":2.7,"pe":18.01,"y":2.853},{"d":"2023-04-07","s":2.588,"pe":18.4,"y":2.846},{"d":"2023-04-14","s":2.612,"pe":18.38,"y":2.828},{"d":"2023-04-23","s":2.663,"pe":18.23,"y":2.822},{"d":"2023-04-28","s":2.733,"pe":18.14,"y":2.779},{"d":"2023-05-06","s":2.743,"pe":18.27,"y":2.731},{"d":"2023-05-12","s":2.865,"pe":17.95,"y":2.706},{"d":"2023-05-19","s":2.823,"pe":18.06,"y":2.715},{"d":"2023-05-26","s":2.914,"pe":17.75,"y":2.72},{"d":"2023-06-02","s":2.892,"pe":17.9,"y":2.695},{"d":"2023-06-09","s":2.961,"pe":17.76,"y":2.67},{"d":"2023-06-16","s":2.869,"pe":18.08,"y":2.663},{"d":"2023-06-25","s":3.003,"pe":17.67,"y":2.658},{"d":"2023-06-30","s":3.023,"pe":17.67,"y":2.635},{"d":"2023-07-07","s":3.055,"pe":17.56,"y":2.64},{"d":"2023-07-14","s":2.982,"pe":17.77,"y":2.644},{"d":"2023-07-21","s":3.152,"pe":17.36,"y":2.608},{"d":"2023-07-28","s":2.957,"pe":17.82,"y":2.653},{"d":"2023-08-04","s":2.929,"pe":17.93,"y":2.647},{"d":"2023-08-11","s":3.12,"pe":17.37,"y":2.638},{"d":"2023-08-18","s":3.303,"pe":17.05,"y":2.564},{"d":"2023-08-25","s":3.419,"pe":16.7,"y":2.57},{"d":"2023-09-01","s":3.102,"pe":17.59,"y":2.585},{"d":"2023-09-08","s":3.08,"pe":17.49,"y":2.638},{"d":"2023-09-15","s":3.095,"pe":17.44,"y":2.64},{"d":"2023-09-22","s":3.035,"pe":17.5,"y":2.678},{"d":"2023-09-28","s":3.068,"pe":17.41,"y":2.675},{"d":"2023-10-08","s":3.081,"pe":17.41,"y":2.663},{"d":"2023-10-13","s":3.088,"pe":17.37,"y":2.67},{"d":"2023-10-20","s":3.287,"pe":16.69,"y":2.705},{"d":"2023-10-27","s":3.21,"pe":16.88,"y":2.713},{"d":"2023-11-03","s":3.216,"pe":17.01,"y":2.661},{"d":"2023-11-10","s":3.194,"pe":17.13,"y":2.644},{"d":"2023-11-17","s":3.153,"pe":17.23,"y":2.652},{"d":"2023-11-24","s":3.135,"pe":17.12,"y":2.705},{"d":"2023-12-01","s":3.199,"pe":17.06,"y":2.663},{"d":"2023-12-08","s":3.31,"pe":16.74,"y":2.664},{"d":"2023-12-15","s":3.404,"pe":16.59,"y":2.623},{"d":"2023-12-22","s":3.518,"pe":16.38,"y":2.588},{"d":"2023-12-31","s":3.401,"pe":16.79,"y":2.555},{"d":"2024-01-05","s":3.564,"pe":16.44,"y":2.518},{"d":"2024-01-12","s":3.667,"pe":16.17,"y":2.517},{"d":"2024-01-19","s":3.818,"pe":15.82,"y":2.503},{"d":"2024-01-26","s":3.708,"pe":16.11,"y":2.499},{"d":"2024-02-04","s":4.302,"pe":14.91,"y":2.405},{"d":"2024-02-09","s":3.992,"pe":15.57,"y":2.43},{"d":"2024-02-18","s":3.983,"pe":15.57,"y":2.439},{"d":"2024-02-23","s":3.699,"pe":16.39,"y":2.401},{"d":"2024-03-01","s":3.648,"pe":16.62,"y":2.368},{"d":"2024-03-08","s":3.693,"pe":16.74,"y":2.283},{"d":"2024-03-15","s":3.6,"pe":16.89,"y":2.32},{"d":"2024-03-22","s":3.62,"pe":16.88,"y":2.305},{"d":"2024-03-29","s":3.692,"pe":16.72,"y":2.29},{"d":"2024-04-07","s":3.654,"pe":16.81,"y":2.294},{"d":"2024-04-12","s":3.807,"pe":16.42,"y":2.284},{"d":"2024-04-19","s":3.795,"pe":16.53,"y":2.254},{"d":"2024-04-28","s":3.621,"pe":16.82,"y":2.324},{"d":"2024-04-30","s":3.543,"pe":17.11,"y":2.303},{"d":"2024-05-11","s":3.428,"pe":17.35,"y":2.336},{"d":"2024-05-17","s":3.463,"pe":17.33,"y":2.308},{"d":"2024-05-24","s":3.59,"pe":16.94,"y":2.313},{"d":"2024-05-31","s":3.606,"pe":16.95,"y":2.293},{"d":"2024-06-07","s":3.708,"pe":16.69,"y":2.283},{"d":"2024-06-14","s":3.733,"pe":16.7,"y":2.256},{"d":"2024-06-21","s":3.815,"pe":16.47,"y":2.257},{"d":"2024-06-28","s":3.933,"pe":16.29,"y":2.206},{"d":"2024-07-05","s":3.912,"pe":16.16,"y":2.275},{"d":"2024-07-12","s":3.88,"pe":16.29,"y":2.26},{"d":"2024-07-19","s":3.874,"pe":16.3,"y":2.261},{"d":"2024-07-26","s":4.133,"pe":15.8,"y":2.194},{"d":"2024-08-02","s":4.17,"pe":15.88,"y":2.128},{"d":"2024-08-09","s":4.222,"pe":15.57,"y":2.199},{"d":"2024-08-16","s":4.194,"pe":15.64,"y":2.198},{"d":"2024-08-23","s":4.34,"pe":15.4,"y":2.155},{"d":"2024-08-30","s":4.303,"pe":15.45,"y":2.17},{"d":"2024-09-06","s":4.461,"pe":15.15,"y":2.139},{"d":"2024-09-14","s":4.697,"pe":14.84,"y":2.042},{"d":"2024-09-20","s":4.607,"pe":15.04,"y":2.043},{"d":"2024-09-29","s":3.62,"pe":17.03,"y":2.253},{"d":"2024-09-30","s":3.243,"pe":18.54,"y":2.152},{"d":"2024-10-12","s":3.45,"pe":17.87,"y":2.144},{"d":"2024-10-18","s":3.354,"pe":18.27,"y":2.121},{"d":"2024-10-25","s":3.273,"pe":18.43,"y":2.154},{"d":"2024-11-01","s":3.367,"pe":18.16,"y":2.141},{"d":"2024-11-08","s":3.089,"pe":19.25,"y":2.107},{"d":"2024-11-15","s":3.286,"pe":18.58,"y":2.095},{"d":"2024-11-22","s":3.404,"pe":18.22,"y":2.083},{"d":"2024-11-29","s":3.357,"pe":18.59,"y":2.021},{"d":"2024-12-06","s":3.3,"pe":19.03,"y":1.954},{"d":"2024-12-13","s":3.486,"pe":19.0,"y":1.777},{"d":"2024-12-20","s":3.597,"pe":18.87,"y":1.702},{"d":"2024-12-27","s":3.585,"pe":18.95,"y":1.693},{"d":"2025-01-03","s":4.012,"pe":17.81,"y":1.604},{"d":"2025-01-10","s":4.052,"pe":17.59,"y":1.634},{"d":"2025-01-17","s":3.861,"pe":18.12,"y":1.659},{"d":"2025-01-26","s":3.834,"pe":18.22,"y":1.654},{"d":"2025-01-27","s":3.88,"pe":18.15,"y":1.63},{"d":"2025-02-08","s":3.774,"pe":18.59,"y":1.606},{"d":"2025-02-14","s":3.636,"pe":18.9,"y":1.655},{"d":"2025-02-21","s":3.489,"pe":19.2,"y":1.72},{"d":"2025-02-28","s":3.615,"pe":18.76,"y":1.715},{"d":"2025-03-07","s":3.444,"pe":19.07,"y":1.8},{"d":"2025-03-14","s":3.336,"pe":19.35,"y":1.832},{"d":"2025-03-21","s":3.438,"pe":18.92,"y":1.846},{"d":"2025-03-28","s":3.587,"pe":18.52,"y":1.813},{"d":"2025-04-03","s":3.692,"pe":18.48,"y":1.718},{"d":"2025-04-11","s":3.965,"pe":17.79,"y":1.657},{"d":"2025-04-18","s":3.92,"pe":17.96,"y":1.649},{"d":"2025-04-27","s":3.8,"pe":18.31,"y":1.661},{"d":"2025-04-30","s":3.762,"pe":18.57,"y":1.624},{"d":"2025-05-09","s":3.638,"pe":18.96,"y":1.635},{"d":"2025-05-16","s":3.557,"pe":19.1,"y":1.679},{"d":"2025-05-23","s":3.541,"pe":19.01,"y":1.721},{"d":"2025-05-30","s":3.594,"pe":18.99,"y":1.671},{"d":"2025-06-06","s":3.543,"pe":19.24,"y":1.655},{"d":"2025-06-13","s":3.527,"pe":19.34,"y":1.644},{"d":"2025-06-20","s":3.558,"pe":19.24,"y":1.64},{"d":"2025-06-27","s":3.411,"pe":19.77,"y":1.646},{"d":"2025-07-04","s":3.35,"pe":20.03,"y":1.643},{"d":"2025-07-11","s":3.266,"pe":20.28,"y":1.665},{"d":"2025-07-18","s":3.221,"pe":20.46,"y":1.665},{"d":"2025-07-25","s":3.074,"pe":20.81,"y":1.732},{"d":"2025-08-01","s":3.2,"pe":20.38,"y":1.706},{"d":"2025-08-08","s":3.126,"pe":20.77,"y":1.689},{"d":"2025-08-15","s":2.974,"pe":21.18,"y":1.746},{"d":"2025-08-22","s":2.774,"pe":21.95,"y":1.782},{"d":"2025-08-29","s":2.655,"pe":22.26,"y":1.838},{"d":"2025-09-05","s":2.724,"pe":21.98,"y":1.826},{"d":"2025-09-12","s":2.615,"pe":22.31,"y":1.867},{"d":"2025-09-19","s":2.629,"pe":22.18,"y":1.879},{"d":"2025-09-28","s":2.625,"pe":22.21,"y":1.878},{"d":"2025-09-30","s":2.941,"pe":20.83,"y":1.861},{"d":"2025-10-11","s":2.614,"pe":22.55,"y":1.821},{"d":"2025-10-17","s":2.713,"pe":22.04,"y":1.825},{"d":"2025-10-24","s":2.786,"pe":21.57,"y":1.849},{"d":"2025-10-31","s":2.721,"pe":22.14,"y":1.795},{"d":"2025-11-07","s":2.664,"pe":22.33,"y":1.814},{"d":"2025-11-14","s":2.664,"pe":22.33,"y":1.814},{"d":"2025-11-21","s":2.856,"pe":21.4,"y":1.817},{"d":"2025-11-28","s":2.743,"pe":21.81,"y":1.841},{"d":"2025-12-05","s":2.716,"pe":21.91,"y":1.848},{"d":"2025-12-12","s":2.736,"pe":21.86,"y":1.84},{"d":"2025-12-19","s":2.732,"pe":21.92,"y":1.831},{"d":"2025-12-26","s":2.628,"pe":22.39,"y":1.838},{"d":"2026-01-04","s":2.612,"pe":22.45,"y":1.843},{"d":"2026-01-09","s":2.406,"pe":23.34,"y":1.878},{"d":"2026-01-16","s":2.427,"pe":23.42,"y":1.842},{"d":"2026-01-23","s":2.393,"pe":23.68,"y":1.83},{"d":"2026-01-30","s":2.448,"pe":23.48,"y":1.811},{"d":"2026-02-06","s":2.505,"pe":23.18,"y":1.81},{"d":"2026-02-14","s":2.495,"pe":23.34,"y":1.79},{"d":"2026-02-28","s":2.416,"pe":23.86,"y":1.775},{"d":"2026-03-06","s":2.461,"pe":23.57,"y":1.781},{"d":"2026-03-13","s":2.45,"pe":23.45,"y":1.814},{"d":"2026-03-20","s":2.572,"pe":22.72,"y":1.83},{"d":"2026-03-27","s":2.613,"pe":22.57,"y":1.817},{"d":"2026-04-03","s":2.641,"pe":22.41,"y":1.82},{"d":"2026-04-10","s":2.488,"pe":23.25,"y":1.813},{"d":"2026-04-17","s":2.456,"pe":23.7,"y":1.762},{"d":"2026-04-24","s":2.444,"pe":23.79,"y":1.76},{"d":"2026-04-30","s":2.429,"pe":23.95,"y":1.747},{"d":"2026-05-09","s":2.314,"pe":24.51,"y":1.767},{"d":"2026-05-15","s":2.344,"pe":24.33,"y":1.766},{"d":"2026-05-22","s":2.368,"pe":24.27,"y":1.752},{"d":"2026-05-29","s":2.464,"pe":23.97,"y":1.709},{"d":"2026-06-05","s":2.497,"pe":23.71,"y":1.721},{"d":"2026-06-12","s":2.513,"pe":23.5,"y":1.743},{"d":"2026-06-18","s":2.416,"pe":24.12,"y":1.73},{"d":"2026-06-26","s":2.438,"pe":23.98,"y":1.731},{"d":"2026-07-03","s":2.465,"pe":23.75,"y":1.746},{"d":"2026-07-10","s":2.54,"pe":23.37,"y":1.74},{"d":"2026-07-17","s":2.792,"pe":22.06,"y":1.74},{"d":"2026-07-24","s":2.822,"pe":21.98,"y":1.728},{"d":"2026-07-31","s":2.836,"pe":21.98,"y":1.714},{"d":"2026-08-07","s":2.682,"pe":22.76,"y":1.711},{"d":"2026-08-14","s":2.606,"pe":23.24,"y":1.696},{"d":"2026-08-21","s":2.707,"pe":22.77,"y":1.684},{"d":"2026-08-28","s":2.806,"pe":22.22,"y":1.695},{"d":"2026-09-04","s":2.899,"pe":21.84,"y":1.68},{"d":"2026-09-11","s":2.939,"pe":21.6,"y":1.69},{"d":"2026-09-20","s":2.953,"pe":21.58,"y":1.682},{"d":"2026-09-24","s":2.944,"pe":21.66,"y":1.674},{"d":"2026-09-30","s":3.013,"pe":21.3,"y":1.682},{"d":"2026-10-10","s":3.113,"pe":20.84,"y":1.685},{"d":"2026-10-16","s":3.338,"pe":20.06,"y":1.648},{"d":"2026-10-23","s":3.404,"pe":19.82,"y":1.64},{"d":"2026-10-30","s":3.542,"pe":19.26,"y":1.65},{"d":"2026-11-06","s":3.363,"pe":20.2,"y":1.587},{"d":"2026-11-13","s":3.37,"pe":20.07,"y":1.612},{"d":"2026-11-20","s":3.622,"pe":19.22,"y":1.58},{"d":"2026-11-27","s":3.393,"pe":20.04,"y":1.597},{"d":"2026-12-04","s":3.433,"pe":20.04,"y":1.558},{"d":"2026-12-11","s":3.459,"pe":20.1,"y":1.517},{"d":"2026-12-18","s":3.552,"pe":19.77,"y":1.505},{"d":"2026-12-25","s":3.619,"pe":19.35,"y":1.55}],"stats":{"mean":3.147,"sd":0.499,"cur":3.619,"pct":81.9,"z":0.95,"m1":2.65,"p1":3.65,"m2":2.15,"p2":4.15,"n":259,"vmin":2.18,"vmax":4.7}},"deltas":{"added":[]}};
+const $ = (s)=>document.querySelector(s);
+const fmt = (v,d=2)=> (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(d);
+const pct = (v,d=2)=> (v===null||v===undefined||isNaN(v)) ? '—' : (v>0?'+':'') + Number(v).toFixed(d)+'%';
+const cls = (v)=> v>0?'up':(v<0?'dn':'');
+const esc = (s)=> String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byCode = {}; DATA.stocks.forEach(s=>byCode[s.code]=s);
+const GROUP_COLOR = {tech:'#2563EB',mfg:'#475467',cyc:'#B8892E',cons:'#DC6803',pharma:'#0E9F6E',fin:'#7C3AED'};
+const GROUP_SHORT = {tech:'科技组',mfg:'制造组',cyc:'周期组',cons:'消费组',pharma:'医药组',fin:'金融地产'};
+
+/* ---------- 00 six groups ---------- */
+function gcard(g){
+  const c = GROUP_COLOR[g.key] || '#1E3A5F';
+  const top = g.top ? `${esc(g.top.name)} <span class="${cls(g.top.chg)}" style="margin-left:auto">${pct(g.top.chg)}</span>` : '—';
+  const bot = g.bottom ? `${esc(g.bottom.name)} <span class="${cls(g.bottom.chg)}" style="margin-left:auto">${pct(g.bottom.chg)}</span>` : '—';
+  const less = g.nhLess ? `· ${g.nhLess} 只上市不足一年不计` : '';
+  return `<div class="gcard" style="--gc:${c}">
+    <div class="g-h"><span class="g-name">${esc(g.name)}</span><span class="g-n">${g.n} 只 · 涨${g.up}/跌${g.down}</span></div>
+    <div class="g-main"><span class="g-big ${cls(g.mean)}">${pct(g.mean)}</span><span class="g-lab">等权涨跌 · 中位 <b class="${cls(g.median)}">${pct(g.median)}</b></span></div>
+    <div class="g-ext">
+      <div class="row"><span class="lb u">涨最大</span><span class="nm">${top}</span></div>
+      <div class="row"><span class="lb d">跌最大</span><span class="nm">${bot}</span></div>
+    </div>
+    <div class="g-turn">换手率(中位) <b>${fmt(g.turn,2)}%</b>
+      <span class="pcts">· 分位 10日 <b>${fmt(g.p10,1)}</b> / 20日 <b>${fmt(g.p20,1)}</b> / 60日 <b>${fmt(g.p60,1)}</b></span>
+    </div>
+    <div class="g-foot">
+      <div><label>创近一年新高比例</label><b>${g.nh} / ${g.nhBase}</b><small>有效样本 ${g.nhBase} 只${g.nhLess ? `，另 ${g.nhLess} 只上市不足一年未计` : ''}</small></div>
+      <div><label>涨跌 &gt;8% 个股</label><b><span class="up">↑${g.hot}</span> / <span class="dn">↓${g.cold}</span></b><small>涨幅&gt;8% / 跌幅&gt;8%</small></div>
+    </div>
+  </div>`;
+}
+(function(){
+  $('#group-cards').innerHTML = DATA.groups.map(gcard).join('');
+  const st = DATA.strongest, wk = DATA.weakest;
+  $('#theme-strong').innerHTML = `<span class="lab">最强主题</span><span class="nm">${esc(st.name)}<span class="sm"> · ${st.n} 只</span></span><span class="val ${cls(st.median)}">${pct(st.median)}</span><span class="sm">中位</span>`;
+  $('#theme-weak').innerHTML = `<span class="lab">最弱主题</span><span class="nm">${esc(wk.name)}<span class="sm"> · ${wk.n} 只</span></span><span class="val ${cls(wk.median)}">${pct(wk.median)}</span><span class="sm">中位</span>`;
+
+  const gs = DATA.groups.slice().sort((a,b)=>a.mean-b.mean);
+  const w = gs[0], b = gs[gs.length-1];
+  const dn = DATA.groups.filter(g=>g.mean<0).length;
+  const others = gs.slice(1,-1).map(g=>`${g.name.replace('（TMT）','')} ${pct(g.mean)}`).join('、');
+  const nhs = DATA.stocks.filter(s=>s.newHigh===true).map(s=>`${s.name}（${GROUP_SHORT[s.group]||s.groupName}）`);
+  const extra = nhs.length ? `全自选仅 <b>${nhs.length}</b> 只创近一年新高：${nhs.join('、')}；` : '全自选无个股创近一年新高；';
+  $('#auto-lead').innerHTML = `<b>一句话：</b>六组中 ${dn} 组等权收跌、${6-dn} 组收涨；最弱 <b class="${cls(w.mean)}">${esc(w.name)}</b>（等权 ${pct(w.mean)}、中位 ${pct(w.median)}），${others}，最强 <b class="${cls(b.mean)}">${esc(b.name)}</b>（${pct(b.mean)}）。${extra}主题层面最强【${esc(st.name)}】中位 ${pct(st.median)}，最弱【${esc(wk.name)}】中位 ${pct(wk.median)}。`;
+})();
+
+/* ---------- 00b ungrouped ---------- */
+(function(){
+  const box = document.getElementById('extra-group-cards');
+  if(!box) return;
+  const eg = (DATA.extraGroups||[])[0];
+  if(!eg || !eg.n){ box.style.display='none'; return; }
+  const names = DATA.stocks.filter(s=>s.group==='ungrouped').map(s=>`${s.name}（${s.code}）`).join('、');
+  box.innerHTML = `<div class="callout warn" style="margin-bottom:10px"><span class="tagline">未分组提示</span>本次 R1 刷新新增 <b>${eg.n}</b> 只未在 mapping.json 归类的标的：<b>${esc(names)}</b>，按 R1 规则归入“未分组”，<b>不并入六组统计</b>（六组 ${DATA.n-eg.n} 只 + 未分组 ${eg.n} 只 = 最新自选 ${DATA.n} 只）。请确认其 group / theme 后补入 mapping.json。</div>` + gcard(eg);
+})();
+
+/* ---------- 00c R1b auto-classified ---------- */
+(function(){
+  const box = document.getElementById('auto-classify-note');
+  if(!box) return;
+  const ac = DATA.autoClassified || [];
+  if(!ac.length){ box.style.display='none'; return; }
+  const items = ac.map(x=>`<b>${esc(x.name)}（${x.code}）</b>申万 ${esc(x.sw)}${x.main_business?`，主营：${esc(x.main_business)}`:''} → <b>${esc(x.groupName)}</b> / ${esc(x.themeName)}`).join('；');
+  box.innerHTML = `<div class="callout info"><span class="tagline">R1b 自动归类</span>本次 R1 刷新新增 <b>${ac.length}</b> 只未在 mapping.json 的标的，按<b>申万行业分类（一级→组；二级/三级 + 主营业务→主题）</b>自动归组并写回 mapping.json（auto=true），已并入六组统计：${items}。分类源：iFinD 所属申万行业；如与您的判断不同，可在 mapping.json 手工覆盖后重跑。</div>`;
+})();
+
+/* ---------- R1 ---------- */
+(function(){
+  $('#r1-n').textContent = DATA.n;
+  const a = (DATA.deltas && DATA.deltas.added && DATA.deltas.added.length) ? DATA.deltas.added.map(x=>`${x.name}（${x.code}）`).join('、') : '无';
+  $('#r1-added').textContent = a;
+})();
+
+/* ---------- 03 margin (desc) ---------- */
+(function(){
+  const ms = DATA.marginSummary;
+  $('#margin-chips').innerHTML = `
+    <div class="chip">融资净买入合计<b class="${cls(ms.net_total_yi)}">${ms.net_total_yi>0?'+':''}${fmt(ms.net_total_yi,2)} 亿</b></div>
+    <div class="chip">净买入 / 净偿还<b><span class="up">${ms.buyers}</span> / <span class="dn">${ms.sellers}</span> 只</b></div>
+    <div class="chip">全自选展示<b>${ms.n} 只</b></div>
+    <div class="chip">无数据（置底）<b>${ms.missing} 只</b></div>
+    <div class="chip">数据日<b>${ms.date}</b></div>
+    <div class="chip">排序<b>占成交额 降序</b></div>`;
+  $('#m-missing').textContent = ms.missing;
+  $('#margin-body').innerHTML = DATA.marginRows.map(code=>{
+    const s = byCode[code], m = s.margin, short = GROUP_SHORT[s.group] || s.groupName;
+    if(!m.has){
+      return `<tr style="color:#98A2B3">
+        <td class="name-cell"><span class="nm" style="color:#66707F">${esc(s.name)}</span><span class="cd">${s.code}</span></td>
+        <td><span class="gtag">${esc(short)}</span></td>
+        <td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">${fmt(m.amt24,1)}</td>
+        <td class="mono">${m.date} <span class="sample-tag" style="background:#EEF1F5;border-color:#DDE3EC;color:#7B8798">无数据</span></td></tr>`;
+    }
+    return `<tr>
+      <td class="name-cell"><span class="nm">${esc(s.name)}</span><span class="cd">${s.code}</span></td>
+      <td><span class="gtag">${esc(short)}</span></td>
+      <td class="num ${cls(m.net)}"><b>${m.net>0?'+':''}${Number(m.net).toLocaleString('zh-CN')}</b></td>
+      <td class="num ${cls(m.ratio)}"><b>${pct(m.ratio)}</b></td>
+      <td class="num">${fmt(m.balance,1)}</td><td class="num">${fmt(m.balRatio,2)}%</td><td class="num">${fmt(m.amt24,1)}</td>
+      <td class="mono">${m.date}</td></tr>`;
+  }).join('');
+})();
+
+/* ---------- 03.2 LHB ---------- */
+(function(){
+  const L = DATA.lhb;
+  if(!L.matched || L.matched.length===0){
+    $('#lhb-box').innerHTML = `<div class="empty-box"><b>今日（${L.date}）自选股无龙虎榜上榜（交集 0 只）。</b> 全市场龙虎榜 ${L.total_stocks} 只 / ${L.total_items} 条记录（同花顺 special.dragon-tiger），与自选 ${DATA.n} 只比对无命中，故不展示席位。<br><b>上榜时展示：</b>上榜原因 · 榜单类型 · 买方前五/卖方前五营业部及金额 · 机构专用净额 · 游资净额 · 次日处置建议。</div>`;
+  } else {
+    $('#lhb-box').innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>代码 / 名称</th><th class="num">涨跌幅</th><th class="num">净买入(万元)</th><th class="num">买入(万元)</th><th class="num">卖出(万元)</th><th class="num">机构净额(万元)</th><th class="num">游资净额(万元)</th></tr></thead><tbody>'
+      + L.matched.map(it=>`<tr><td class="name-cell"><span class="nm">${esc(it.name)}</span><span class="cd">${it.ticker}</span></td><td class="num ${cls(it.change*100)}">${pct(it.change*100)}</td><td class="num">${fmt(it.net_value/1e4,0)}</td><td class="num">${fmt(it.buy_value/1e4,0)}</td><td class="num">${fmt(it.sell_value/1e4,0)}</td><td class="num">${fmt(it.org_net_value/1e4,0)}</td><td class="num">${fmt(it.hot_money_net_value/1e4,0)}</td></tr>`).join('')
+      + '</tbody></table></div><div class="tbl-cap">席位明细需上榜后逐股拉取。</div>';
+  }
+})();
+
+/* ---------- 05 anomalies ---------- */
+(function(){
+  const ys = DATA.yAnom.map(c=>byCode[c]);
+  $('#y-count').textContent = ys.length;
+  $('#y-body').innerHTML = ys.map(s=>{
+    const short = GROUP_SHORT[s.group] || s.groupName;
+    return `<tr>
+      <td class="name-cell"><span class="nm">${esc(s.name)}</span><span class="cd">${s.code}</span></td>
+      <td><span class="gtag">${esc(short)}</span></td>
+      <td class="num">${fmt(s.price,2)}</td>
+      <td class="num ${cls(s.chg)}"><b>${pct(s.chg)}</b></td>
+      <td class="num">${fmt(s.amp,1)}%</td><td class="num">${fmt(s.turn,2)}%</td><td class="num">${fmt(s.lb,2)}</td><td class="num">${fmt(s.amt,1)}</td>
+      <td>${s.flags.map(f=>`<span class="flag ${f[1]}">${f[0]}</span>`).join('')}</td></tr>`;
+  }).join('');
+
+  const ts = DATA.tAnom.map(c=>byCode[c]);
+  $('#t-count').textContent = ts.length;
+  if(ts.length===0){
+    const n = DATA.tNear && DATA.tNear.amp;
+    const txt = n ? `按三日阈值（|三日累计| &gt;20% 或 三日振幅 &gt;30%）今日 <b>0 只</b>命中。最接近：<b>${esc(n.name)}</b> 三日振幅 ${fmt(n.amp3,1)}%、三日累计 ${pct(n.cum3)}；其余个股三日振幅均低于该值。` : '按三日阈值今日 0 只命中。';
+    $('#t-body').innerHTML = `<tr class="empty-row"><td colspan="8">${txt}</td></tr>`;
+  } else {
+    $('#t-body').innerHTML = ts.map(s=>{
+      const short = GROUP_SHORT[s.group] || s.groupName;
+      const days = (s.hist||[]).map(r=>`<td class="num ${cls(r.chg)}">${pct(r.chg)}</td>`).join('');
+      const tags=[];
+      if(Math.abs(s.cum3)>20) tags.push(s.cum3>0?'三日涨>20%':'三日跌>20%');
+      if(s.amp3>30) tags.push('三日振幅>30%');
+      return `<tr>
+        <td class="name-cell"><span class="nm">${esc(s.name)}</span><span class="cd">${s.code}</span></td>
+        <td><span class="gtag">${esc(short)}</span></td>${days}
+        <td class="num ${cls(s.cum3)}"><b>${pct(s.cum3)}</b></td>
+        <td class="num">${fmt(s.amp3,1)}%</td>
+        <td>${tags.map(t=>`<span class="flag ${s.cum3>0?'up':'dn'}">${t}</span>`).join('')}</td></tr>`;
+    }).join('');
+  }
+})();
+
+/* ---------- 08 indices ---------- */
+(function(){
+  $('#idx-body').innerHTML = DATA.indices.map(x=>`<tr>
+    <td class="name-cell"><span class="nm">${esc(x.name)}</span><span class="cd">${x.code}</span></td>
+    <td><span class="gtag">${esc(x.mkt)}</span></td>
+    <td class="mono">${x.date.slice(5)}</td>
+    <td class="num ${cls(x.chg)}"><b>${pct(x.chg)}</b></td>
+    <td class="num ${cls(x.d5)}">${pct(x.d5)}</td>
+    <td class="num ${cls(x.d20)}">${pct(x.d20)}</td>
+    <td class="num ${cls(x.ytd)}">${pct(x.ytd)}</td>
+    <td class="num">${x.pe===null? '—' : fmt(x.pe,2)}</td>
+    <td class="num">${x.p3===null? '—' : fmt(x.p3,1)+'%'}</td>
+    <td class="num">${x.p5===null? '—' : fmt(x.p5,1)+'%'}</td>
+    <td class="num">${x.p10===null? '—' : fmt(x.p10,1)+'%'}</td>
+  </tr>`).join('');
+})();
+
+/* ---------- 08 bond spread chart（滚动 ±σ 通道） ---------- */
+(function(){
+  const H = DATA.bondHist, S = H.stats, P = H.points;
+  const W=1160,Ht=350,L=54,R=16,T=16,Bm=30, pw=W-L-R, ph=Ht-T-Bm;
+  const $chart = $('#bond-chart');
+
+  function rollStats(w){
+    const out = new Array(P.length).fill(null);
+    for(let i=w-1;i<P.length;i++){
+      const arr = P.slice(i-w+1,i+1).map(x=>x.s);
+      const m = arr.reduce((a,b)=>a+b,0)/arr.length;
+      const sd = Math.sqrt(arr.reduce((a,b)=>a+(b-m)*(b-m),0)/(arr.length-1));
+      out[i] = {m:m, sd:sd, u1:m+sd, l1:m-sd, u2:m+2*sd, l2:m-2*sd, z: sd>0?(P[i].s-m)/sd:0};
+    }
+    return out;
+  }
+
+  function render(w){
+    const R = rollStats(w);
+    const last = R[R.length-1];
+    const cNow = P[P.length-1];
+    const grade = S.pct>=90?'极高':S.pct>=75?'偏高':S.pct>=50?'中性偏高':S.pct>=25?'中性偏低':'偏低';
+    const z = last.z;
+    const zone = z>=2?'已进入 +2σ 以上极端区':z>=1?'位于 +1σ 至 +2σ 之间':z>=0?'位于滚动均值与 +1σ 之间':z>=-1?'位于滚动均值与 −1σ 之间':z>-2?'位于 −1σ 至 −2σ 之间':'已跌破 −2σ 极端区';
+
+    $('#bond-stats').innerHTML = `
+      <div class="bcard"><div class="l">当前股债利差（${H.date}）</div><div class="v up">${fmt(S.cur,2)}%</div><div class="s">近五年 ${fmt(S.pct,1)}% 分位 · ${grade}区间</div></div>
+      <div class="bcard"><div class="l">滚动均值 / 标准差（${w}周）</div><div class="v">${fmt(last.m,2)}% <span style="font-size:13px;color:#66707F;font-weight:500">± ${fmt(last.sd,2)}pct</span></div><div class="s">全样本 5 年均值 ${fmt(S.mean,2)}% / σ ${fmt(S.sd,2)}（仅作参照）</div></div>
+      <div class="bcard"><div class="l">滚动 ±1σ 通道（${w}周）</div><div class="v" style="font-size:17px">${fmt(last.l1,2)}% ~ ${fmt(last.u1,2)}%</div><div class="s">滚动均值 ± 1×滚动标准差</div></div>
+      <div class="bcard"><div class="l">滚动 ±2σ 通道（${w}周）</div><div class="v" style="font-size:17px">${fmt(last.l2,2)}% ~ ${fmt(last.u2,2)}%</div><div class="s">五年极值区间 ${fmt(S.vmin,2)}% ~ ${fmt(S.vmax,2)}%</div></div>`;
+    $('#bond-meta').textContent = `周频 · 截至 ${H.date} · 共 ${S.n} 周 · 滚动 ${w} 周`;
+
+    const valid = R.filter(r=>r);
+    const lows = Math.min(S.vmin, ...valid.map(r=>r.l2));
+    const highs = Math.max(S.vmax, ...valid.map(r=>r.u2));
+    const lo = Math.floor((lows-0.15)*2)/2, hi = Math.ceil((highs+0.15)*2)/2;
+    const X = i => L + i/(P.length-1)*pw;
+    const Y = v => T + (hi-v)/(hi-lo)*ph;
+    const seg = []; R.forEach((r,i)=>{ if(r) seg.push(i); });
+
+    const bandPath = (topK,botK,fill)=>{
+      let d='';
+      seg.forEach((i,k)=>{ d += (k?'L':'M') + X(i).toFixed(1) + ' ' + Y(R[i][topK]).toFixed(1) + ' '; });
+      for(let k=seg.length-1;k>=0;k--){ const i=seg[k]; d += 'L' + X(i).toFixed(1) + ' ' + Y(R[i][botK]).toFixed(1) + ' '; }
+      return `<path d="${d}Z" fill="${fill}"/>`;
+    };
+    const linePath = (key,color,dash,width)=>{
+      let d='';
+      seg.forEach((i,k)=>{ d += (k?'L':'M') + X(i).toFixed(1) + ' ' + Y(R[i][key]).toFixed(1) + ' '; });
+      return d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linejoin="round"/>` : '';
+    };
+
+    let svg = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="近五年股债利差周频走势（滚动通道）">`;
+    for(let v=lo; v<=hi+1e-9; v+=0.5){
+      const y = Y(v).toFixed(1);
+      svg += `<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="#E8ECF2" stroke-width="1"/>`;
+      svg += `<text x="${L-8}" y="${(+y+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#8B94A3">${v.toFixed(1)}</text>`;
+    }
+    svg += bandPath('u2','l2','#FBF3E4') + bandPath('u1','l1','#F5E6C6');
+    svg += linePath('u2','#C9A45E','4 3',1) + linePath('l2','#C9A45E','4 3',1);
+    svg += linePath('u1','#C09A4E','4 3',1) + linePath('l1','#C09A4E','4 3',1);
+    svg += linePath('m','#B8892E','',1.3);
+
+    const tag = (v,label,color)=>{
+      const y = Y(v);
+      return `<text x="${L+pw-4}" y="${(y-4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${color}">${label} ${fmt(v,2)}%</text>`;
+    };
+    svg += tag(last.u2,'+2σ','#C9A45E') + tag(last.u1,'+1σ','#C09A4E') + tag(last.m,'滚动均值','#B8892E') + tag(last.l1,'−1σ','#C09A4E') + tag(last.l2,'−2σ','#C9A45E');
+
+    const pts = P.map((p,i)=>`${X(i).toFixed(1)},${Y(p.s).toFixed(1)}`).join(' ');
+    svg += `<polyline points="${pts}" fill="none" stroke="#1E3A5F" stroke-width="1.7" stroke-linejoin="round"/>`;
+
+    let seen = {};
+    P.forEach((p,i)=>{
+      const yr = p.d.slice(0,4);
+      if(!seen[yr]){ seen[yr]=true;
+        svg += `<line x1="${X(i).toFixed(1)}" y1="${T+ph}" x2="${X(i).toFixed(1)}" y2="${T+ph+4}" stroke="#C4CCD8"/>`;
+        svg += `<text x="${X(i).toFixed(1)}" y="${T+ph+17}" text-anchor="${i===0?'start':'middle'}" font-size="10.5" fill="#8B94A3">${yr}</text>`;
+      }
+    });
+
+    const ci = P.length-1, cx = X(ci).toFixed(1), cy = Y(P[ci].s).toFixed(1);
+    svg += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="#C8403C" stroke="#fff" stroke-width="1.5"/>`;
+    svg += `<text x="${(+cx-8).toFixed(1)}" y="${(+cy-9).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="650" fill="#C8403C">当前 ${fmt(P[ci].s,2)}%</text>`;
+    svg += `<text x="${L+6}" y="${T+12}" font-size="10.5" fill="#98A2B3">单位：百分点（pct）· 阴影为滚动 ${w} 周 ±1σ / ±2σ 通道</text>`;
+
+    svg += `<line id="bond-guide" x1="0" y1="${T}" x2="0" y2="${T+ph}" stroke="#8B94A3" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+    svg += `<circle id="bond-hdot" cx="0" cy="0" r="3.4" fill="#1E3A5F" stroke="#fff" stroke-width="1.2" opacity="0"/>`;
+    svg += `<rect id="bond-hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair"/>`;
+    svg += `</svg><div class="bond-tip" id="bond-tip"></div>`;
+    $chart.innerHTML = svg;
+
+    const svgEl = $chart.querySelector('svg');
+    const guide = $chart.querySelector('#bond-guide'), hdot = $chart.querySelector('#bond-hdot');
+    const tip = $chart.querySelector('#bond-tip'), hit = $chart.querySelector('#bond-hit');
+    hit.addEventListener('mousemove', (ev)=>{
+      const rect = svgEl.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) / rect.width * W;
+      let idx = Math.round((sx - L)/pw*(P.length-1));
+      idx = Math.max(0, Math.min(P.length-1, idx));
+      const x = X(idx), pp = P[idx], r = R[idx];
+      guide.setAttribute('x1', x.toFixed(1)); guide.setAttribute('x2', x.toFixed(1)); guide.setAttribute('opacity','1');
+      hdot.setAttribute('cx', x.toFixed(1)); hdot.setAttribute('cy', Y(pp.s).toFixed(1)); hdot.setAttribute('opacity','1');
+      const rtxt = r
+        ? `滚动均值 ${fmt(r.m,2)}% · σ ${fmt(r.sd,2)}<br>±1σ ${fmt(r.l1,2)}~${fmt(r.u1,2)} · ±2σ ${fmt(r.l2,2)}~${fmt(r.u2,2)}<br>z = ${r.z>=0?'+':''}${fmt(r.z,2)}σ`
+        : `滚动窗口不足 ${w} 周，暂不计算通道`;
+      tip.innerHTML = `<b>${pp.d}</b><br>股债利差 <b>${fmt(pp.s,2)}%</b><br>${rtxt}`;
+      tip.style.display = 'block';
+      const wrap = $chart.getBoundingClientRect();
+      const px = ev.clientX - wrap.left, py = ev.clientY - wrap.top;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = px + 14; if(left + tw > wrap.width - 4) left = Math.max(4, px - tw - 14);
+      const top = Math.max(4, py - th - 10);
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    });
+    hit.addEventListener('mouseleave', ()=>{
+      guide.setAttribute('opacity','0'); hdot.setAttribute('opacity','0'); tip.style.display='none';
+    });
+
+    $('#bond-note').innerHTML = `<span class="tagline">当前处于什么分位</span>截至 <b>${H.date}</b>（周频，共 ${S.n} 周）：股债利差 <b>${fmt(S.cur,2)}%</b>，处于近五年 <b>${fmt(S.pct,1)}% 分位（${grade}）</b>；滚动 ${w} 周均值 ${fmt(last.m,2)}%、标准差 ${fmt(last.sd,2)}pct，当前较滚动均值 <b>${z>=0?'+':''}${fmt(z,2)} 倍标准差</b>，${zone}（滚动 +1σ=${fmt(last.u1,2)}%，+2σ=${fmt(last.u2,2)}%）。通道已改为滚动口径：每新增一周，均值与 σ 随窗口两端同步滑动重算，不再使用全样本固定值（全样本均值 ${fmt(S.mean,2)}%、σ ${fmt(S.sd,2)} 仅作参照）；默认 52 周，可切换 26 / 104 周，悬停曲线可查看任意一周的通道读数。读法：利差越高，股票相对债券的补偿越厚、性价比越高。`;
+  }
+
+  $('#bond-win').addEventListener('click', (e)=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    document.querySelectorAll('#bond-win button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    render(+btn.dataset.w);
+  });
+  render(52);
+})();
+</script>
+</body>
+</html>

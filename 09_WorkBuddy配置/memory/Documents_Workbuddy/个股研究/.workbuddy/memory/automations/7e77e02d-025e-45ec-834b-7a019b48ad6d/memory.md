@@ -39,3 +39,12 @@
 - 自动化 prompt 已更新为 R1b 规则；模板备份 raw/template_v3_before_r1b.html。
 - 注意：规则与现有 61 只人工归类 52 只一致、9 只为人工按主线/概念覆盖（如猎奇智能 tech/compute、巨星科技 cons、广钢气体 cyc/semi），人工 mapping 不被覆盖。
 - 幂等：auto_classified.json（按交易日记录 R1b 自动归类条目）、report_deltas.json（按交易日记录“较上次新增”），同日重跑不丢页内 R1b 提示与 +2 口径；build 结束后 sync_meta 回写 watchlist_meta.json。
+
+## 2026-12-30（周三）09:17 批次
+- D=2026-12-29（周二）收盘；样本 62 只（R1 妙想 12-30 刷新，较上次 -1：剔除滨江集团 002244；无新增，无未分组，R1b 无新归类）。
+- 关键口径问题：09:15 后妙想自选快照切换为 12-30 集合竞价字段（PEAK/BOTTOM/VOLUME=0、CHG 为竞价），不可作 D 收盘快照。处理：新增 data/watchlist/snapshot_1229.json，由 fuyao history-batch（7 批，2024-12-01~12-29，前复权）计算 12-29 收盘价/涨跌/振幅/换手（换手=量/流通股本，与妙想 12-29 TURNOVER_RATE 字段吻合），PE/PB/市值/量比取妙想 12-29 标签字段；build_v3.py parse_snapshot 优先读 snapshot_MMDD.json。新增 prep_1230.py 生成 stock_features.json / history_3d.json / snapshot_1229.json；换手分位 = (低于+0.5*等于)/N（含当日），yhigh=近250日最高，covered=nhist>=250，amp3 用 3 日前收。
+- 更新：margin_1229.json（iFinD 6 批，59/62 有数据，3 只无数据置底 地素/雷赛/福莱，净买入合计 -1.49 亿，26 买/33 卖）；lhb_1229.json（fuyao dragon-tiger，全市场 75 只/89 条，交集 0）；indices.json（Wind kline count=-22 算涨跌/5日/20日/ytd(用前日 ytd 复利) + Wind fundamentals 取 PE 与 3/5/10 年分位，均 12-29；A股涨跌经 iFinD 交叉核对；微盘股 PE 负置空）；股债利差周三沿用缓存 12-25（3.62%）。
+- 模板 template_v3.html 改造：先做 05 三日前置 + 保护 5.2 表头中间日 12-28，再全局 12-28→12-29；重写 01 公告（妙想 12-29~12-30，9 条/8 项/6 家次，无 A 类）、02.1 卖方（妙想新闻，窗口 12-23~12-30，9 条）、02.2 知识星球（zsxq-cli 2 星球各 30 条=60 条，命中 5 条/5 只）、07 事件（滚动剔除 12-29 过期项，新增绿盟 01-13 股东会，14 条）、06 数据源表、页脚、hero/数据范围。备份 raw/template_v3_before_1230.html、raw/build_v3_before_1230.py。
+- 注意：模板先插入新文本再全局替换会把新写的“12-28 缓存/本周一（12-28）”误改，须在替换后写入新文本或事后核对；"本周一（12-28）"正确。
+- 结果：科技 +2.11/-0.63 中位、制造 +1.62/-0.48、周期 +1.17/+1.45、消费 +0.80/+0.79、医药 +1.16/+0.31、金融地产 +1.23/+1.23；最强 AI算力·光通信 +2.50，最弱 军工·船舶 -0.55；昨日异动 4 只（猎奇智能/宁波东力/科达利/绿盟科技），三日异动 0；龙虎榜 0。
+- 产出：自选股日报_v3_20261229.html（145KB，JS 校验通过，无占位符/示例标签）。调用量：妙想 3（自选1+公告1+新闻1）、fuyao 8（history-batch 7 + dragon-tiger 1）、iFinD 10（融资 6 + 指数 2 其中港股空结果 + …）、Wind 13（kline 9+price 1+fundamentals 3）、知识星球 4、AlphaClue 0。

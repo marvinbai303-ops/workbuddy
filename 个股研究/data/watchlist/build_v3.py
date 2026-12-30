@@ -26,7 +26,7 @@ THEMES = {
     "ungrouped": "未分组",
 }
 SIX_GROUPS = ["tech", "mfg", "cyc", "cons", "pharma", "fin"]
-REPORT_DATE = "2026-12-28"  # 交易日 D（09:00 批次取上一交易日收盘）
+REPORT_DATE = "2026-12-29"  # 交易日 D（09:00 批次取上一交易日收盘）
 
 # ---------- R1b：未归类标的按“申万行业分类 + 主营业务”自动归组 ----------
 # 申万一级行业 → 六组（默认规则；个股已有 mapping.json 记录时不覆盖）
@@ -170,6 +170,9 @@ def pick(r, sub):
 
 
 def parse_snapshot():
+    sp = HERE / f"snapshot_{REPORT_DATE[5:7]}{REPORT_DATE[8:10]}.json"
+    if sp.exists():
+        return json.loads(sp.read_text(encoding="utf-8"))
     d = json.loads(RAW.read_text(encoding="utf-8"))
     dl = d["data"]["allResults"]["result"]["dataList"]
     out = {}
@@ -226,9 +229,9 @@ def main():
     snap = parse_snapshot()
     mapping = json.loads((HERE / "mapping.json").read_text(encoding="utf-8"))
     hist3 = json.loads((HERE / "history_3d.json").read_text(encoding="utf-8"))
-    margin = json.loads((HERE / "margin_1228.json").read_text(encoding="utf-8"))
+    margin = json.loads((HERE / "margin_1229.json").read_text(encoding="utf-8"))
     idxdata = json.loads((HERE / "indices.json").read_text(encoding="utf-8"))
-    lhb = json.loads((HERE / "lhb_1228.json").read_text(encoding="utf-8"))["data"]
+    lhb = json.loads((HERE / "lhb_1229.json").read_text(encoding="utf-8"))["data"]
     feat_all = json.loads((HERE / "stock_features.json").read_text(encoding="utf-8"))
     feats, three_all = feat_all["features"], feat_all["three"]
     bond = json.loads((HERE / "bond_history.json").read_text(encoding="utf-8"))
@@ -286,14 +289,14 @@ def main():
         s["tflag"] = bool((s["cum3"] is not None and abs(s["cum3"]) > 20) or (s["amp3"] is not None and s["amp3"] > 30))
         # 融资
         m = margin.get(code, {})
-        amt24 = next((r["amt"] for r in s["hist"] if r["date"] == "2026-12-28"), None)
+        amt24 = next((r["amt"] for r in s["hist"] if r["date"] == "2026-12-29"), None)
         net_yi = (m["buy"] - m["repay"]) if m.get("buy") is not None else None
         s["margin"] = dict(has=net_yi is not None,
                            net=round(net_yi * 10000, 0) if net_yi is not None else None,
                            ratio=round(net_yi / amt24 * 100, 2) if (net_yi is not None and amt24) else None,
                            balance=m.get("balance"),
                            balRatio=round(m["balance"] / m["fcap"] * 100, 2) if (m.get("balance") and m.get("fcap")) else None,
-                           amt24=amt24, date="2026-12-28")
+                           amt24=amt24, date="2026-12-29")
         stocks.append(s)
 
     def gstat(key):
@@ -340,14 +343,14 @@ def main():
     msum = dict(n=len(stocks), has=len(has_m), missing=len(stocks) - len(has_m),
                 net_total_yi=round(sum(s["margin"]["net"] for s in has_m) / 10000, 2),
                 buyers=sum(1 for s in has_m if s["margin"]["net"] > 0),
-                sellers=sum(1 for s in has_m if s["margin"]["net"] < 0), date="2026-12-28")
+                sellers=sum(1 for s in has_m if s["margin"]["net"] < 0), date="2026-12-29")
 
     codes = set(snap)
     matched = {it["ticker"]: it for it in lhb["stock_items"] if it["ticker"] in codes}
     lhb_sum = dict(date=lhb["trade_date"], total_stocks=lhb.get("stock_count"),
                    total_items=lhb.get("count"), matched=list(matched.values()))
 
-    payload = dict(date=REPORT_DATE, weekday="周一", n=len(stocks),
+    payload = dict(date=REPORT_DATE, weekday="周二", n=len(stocks),
                    groups=main_groups, extraGroups=extra_groups, autoClassified=auto_cls,
                    themes=sorted(theme_stats, key=lambda x: x["median"]), strongest=strongest, weakest=weakest,
                    stocks=stocks, yAnom=[s["code"] for s in y_anom], tAnom=[s["code"] for s in t_anom], tNear=near,
