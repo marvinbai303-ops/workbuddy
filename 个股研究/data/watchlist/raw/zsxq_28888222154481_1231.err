@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "type": "network",
+    "message": "call get_group_topics: MCP tool error: 该星球暂未开通 Skill 权限，如需使用，可联系星主申请开通。",
+    "hint": "check your network connection and try again"
+  }
+}

@@ -22,5 +22,40 @@
    "main_business": "为金融机构提供IT软件产品与服务。",
    "source": "iFinD get_security_indicators（所属申万行业）"
   }
+ },
+ "2026-12-30": {
+  "603026": {
+   "code": "603026",
+   "name": "石大胜华",
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "sw": "电力设备/电池/电池化学品",
+   "main_business": "碳酸酯类溶剂、锂盐、添加剂及硅基负极等锂电材料产品，聚焦新能源、新材料领域。",
+   "source": "iFinD get_security_indicators（所属申万行业）"
+  },
+  "002812": {
+   "code": "002812",
+   "name": "恩捷股份",
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "sw": "电力设备/电池/电池化学品",
+   "main_business": "提供多种包装印刷产品、包装制品及服务；锂电池隔离膜、铝塑膜、水处理膜等领域",
+   "source": "iFinD get_security_indicators（所属申万行业）"
+  },
+  "603200": {
+   "code": "603200",
+   "name": "上海洗霸",
+   "group": "mfg",
+   "groupName": "制造组",
+   "theme": "robot",
+   "themeName": "锂电·机器人·软件",
+   "sw": "环保/环境治理/水务及水治理",
+   "main_business": "水处理化学品技术服务业务和闭式空间与风管清洗服务",
+   "source": "iFinD get_security_indicators（所属申万行业）"
+  }
  }
 }

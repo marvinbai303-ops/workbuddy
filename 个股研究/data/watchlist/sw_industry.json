@@ -1,7 +1,7 @@
 {
  "source": "iFinD get_security_indicators：所属申万行业（一级/二级/三级）+ 主营业务",
- "updated": "2026-12-29",
- "n": 63,
+ "updated": "2026-12-30",
+ "n": 66,
  "stocks": {
   "301661": {
    "name": "猎奇智能",
@@ -508,6 +508,33 @@
    "sw_l3": "医疗研发外包",
    "source": "iFinD get_security_indicators（所属申万行业）",
    "date": "2026-12-29"
+  },
+  "002812": {
+   "name": "恩捷股份",
+   "sw_l1": "电力设备",
+   "sw_l2": "电池",
+   "sw_l3": "电池化学品",
+   "source": "iFinD get_security_indicators（所属申万行业）",
+   "date": "2026-12-30",
+   "main_business": "提供多种包装印刷产品、包装制品及服务；锂电池隔离膜、铝塑膜、水处理膜等领域"
+  },
+  "603026": {
+   "name": "石大胜华",
+   "sw_l1": "电力设备",
+   "sw_l2": "电池",
+   "sw_l3": "电池化学品",
+   "source": "iFinD get_security_indicators（所属申万行业）",
+   "date": "2026-12-30",
+   "main_business": "碳酸酯类溶剂、锂盐、添加剂及硅基负极等锂电材料产品，聚焦新能源、新材料领域。"
+  },
+  "603200": {
+   "name": "上海洗霸",
+   "sw_l1": "环保",
+   "sw_l2": "环境治理",
+   "sw_l3": "水务及水治理",
+   "source": "iFinD get_security_indicators（所属申万行业）",
+   "date": "2026-12-30",
+   "main_business": "水处理化学品技术服务业务和闭式空间与风管清洗服务"
   }
  }
 }

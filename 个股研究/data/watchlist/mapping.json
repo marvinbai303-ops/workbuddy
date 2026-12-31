@@ -264,5 +264,38 @@
   "main_business": "为金融机构提供IT软件产品与服务。",
   "classify_source": "iFinD get_security_indicators（所属申万行业）",
   "classified_at": "2026-12-29"
+ },
+ "603026": {
+  "group": "mfg",
+  "theme": "robot",
+  "auto": true,
+  "sw_l1": "电力设备",
+  "sw_l2": "电池",
+  "sw_l3": "电池化学品",
+  "main_business": "碳酸酯类溶剂、锂盐、添加剂及硅基负极等锂电材料产品，聚焦新能源、新材料领域。",
+  "classify_source": "iFinD get_security_indicators（所属申万行业）",
+  "classified_at": "2026-12-30"
+ },
+ "002812": {
+  "group": "mfg",
+  "theme": "robot",
+  "auto": true,
+  "sw_l1": "电力设备",
+  "sw_l2": "电池",
+  "sw_l3": "电池化学品",
+  "main_business": "提供多种包装印刷产品、包装制品及服务；锂电池隔离膜、铝塑膜、水处理膜等领域",
+  "classify_source": "iFinD get_security_indicators（所属申万行业）",
+  "classified_at": "2026-12-30"
+ },
+ "603200": {
+  "group": "mfg",
+  "theme": "robot",
+  "auto": true,
+  "sw_l1": "环保",
+  "sw_l2": "环境治理",
+  "sw_l3": "水务及水治理",
+  "main_business": "水处理化学品技术服务业务和闭式空间与风管清洗服务",
+  "classify_source": "iFinD get_security_indicators（所属申万行业）",
+  "classified_at": "2026-12-30"
  }
 }
